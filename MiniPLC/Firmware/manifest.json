@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "https://isystemsautomation.github.io/homemaster-dev/MiniPLC/Firmware/homemaster-miniplc-firmware.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "path": "https://isystemsautomation.github.io/homemaster-dev/MiniPLC/Firmware/homemaster-miniplc-firmware.ota.bin",
         "md5": "e6a3138947d68cc46046c4e7756a5e67",

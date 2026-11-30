@@ -6,6 +6,7 @@ Firmware release history. OTA binaries and `manifest.json` live in this folder.
 
 - Project version bumped to **1.2.0**.
 - Removed the Wi-Fi fallback access point (`wifi.ap`) and `captive_portal:` from `miniplc.yaml` for RED Art. 3(3)(d) / EN 18031-1 (no unauthenticated open AP after first boot). Ethernet (`config-eth.yaml`) is unchanged aside from the version bump.
+- Published factory image for USB recovery.
 
 ### v1.1.0
 

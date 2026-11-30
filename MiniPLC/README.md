@@ -72,6 +72,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - [Optional Ethernet (LAN8720)](#optional-ethernet-lan8720)
 - [Home Assistant Integration](#home-assistant-integration)
 - [Firmware Updates](#firmware-updates)
+- [USB recovery / factory firmware](#usb-recovery--factory-firmware)
 - [Device Behaviour Reference](#device-behaviour-reference)
 - [Troubleshooting](#troubleshooting)
 - [Entity Reference](#entity-reference)
@@ -880,6 +881,18 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 > ℹ️ **OTA security:** OTA updates are downloaded over HTTPS from GitHub Pages. Trust depends on the security of the HomeMaster GitHub account; firmware files are not separately signed. If you need a stricter trust model, take control in ESPHome Dashboard and manage updates yourself.
 
 > ⚠️ **OTA safety:** Do not interrupt a firmware update once started. If an OTA update is interrupted mid-flash, the device may fail to boot. If this occurs, reflash via USB-C using ESPHome or the ESP flashing tool. ESPHome safe mode is active for the first 10 boot attempts after a failed OTA — connect via USB and reflash to recover.
+
+## USB recovery / factory firmware
+
+Use this when the flash has been erased, or when the unit ran other firmware and OTA alone cannot restore the factory image. The factory binary is a full image (bootloader + partition table + app) flashed at offset `0x0`.
+
+1. In **Chrome** or **Edge**, open <https://espressif.github.io/esptool-js/>.
+2. Connect a USB-C cable from the MiniPLC to the computer → **Connect** → select **CP2102N USB to UART Bridge Controller**.
+3. Choose [`homemaster-miniplc-firmware.factory.bin`](https://isystemsautomation.github.io/homemaster-dev/MiniPLC/Firmware/homemaster-miniplc-firmware.factory.bin).
+4. Set **Flash Address** to `0x0` → **Program**.
+5. After reboot, provision Wi-Fi with Improv (BLE or USB) within **15 minutes** — see [First Boot & Wi-Fi Setup](#first-boot--wi-fi-setup).
+
+The OTA app image (`homemaster-miniplc-firmware.ota.bin`) remains for managed HTTP updates and does not replace a missing bootloader or partition table.
 
 ## Device Behaviour Reference
 
