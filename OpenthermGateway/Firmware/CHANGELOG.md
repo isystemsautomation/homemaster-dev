@@ -2,7 +2,15 @@
 
 Firmware release history. OTA binaries and `manifest.json` live in this folder.
 
-### v1.2.0 — current
+### v1.3.0 — current
+
+- Project version bumped to **1.3.0**.
+- Heating schedule on the device: weekday and weekend comfort windows. Inside the window the flow follows the weather curve, or **Fixed Flow Setpoint** when compensation is off or no outside temperature is available. Outside the window the flow is **Eco Flow Setpoint** and central heating stays enabled. **Heating Automatic** off leaves **Boiler CH Setpoint** and **Boiler CH Enable** under manual control.
+- Weather compensation from an outside temperature. Default source order: boiler OpenTherm, then 1-Wire (D2, then D1), then a value written from Home Assistant. The Home Assistant value expires after 30 minutes. **Boiler Outside Temperature** is shown by default.
+- D1 can be an external dry contact (**D1 External Contact**). A closed contact disables central heating and domestic hot water on the device, including at boot and with no Wi-Fi. D2 is unchanged. The contact state is filtered by 5 seconds.
+- Clock: Home Assistant supplies the UTC time while connected; SNTP otherwise. The time zone is **UTC Offset** and **Summer Time** on the device. Home Assistant does not replace the zone, because the Home Assistant time platform has its own timezone set. Factory default is UTC+1 with the Europe daylight-saving rule.
+
+### v1.2.0
 
 - Project version bumped to **1.2.0**.
 - Removed the Wi-Fi fallback access point (`wifi.ap` / SSID `HomeMaster OT Fallback`) and `captive_portal:` for RED Art. 3(3)(d) / EN 18031-1.

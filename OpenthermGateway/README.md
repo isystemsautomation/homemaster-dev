@@ -8,7 +8,7 @@
 
 ## Description
 
-The HomeMaster OpenTherm Gateway is an ESP32 **OpenTherm master** (not a Modbus slave) for OpenTherm®-compatible boilers. It exposes full boiler telemetry and modulating / weather-compensated control in Home Assistant via pre-installed ESPHome, with a dry-contact relay and two 1-Wire buses for local temperature sensing.
+The HomeMaster OpenTherm Gateway is an ESP32 **OpenTherm master** (not a Modbus slave) for OpenTherm®-compatible boilers. It exposes full boiler telemetry in Home Assistant via pre-installed ESPHome, and from firmware **1.3.0** it runs the heating schedule and the weather-compensation curve on the device itself. A dry-contact relay and two 1-Wire buses are included. Terminal D1 can be switched from a temperature sensor to an external contact that disables central heating and domestic hot water while it is closed.
 
 The device initiates all OpenTherm communication with the boiler (boiler must be OpenTherm slave — standard for OT-capable boilers). If no boiler is connected, OpenTherm entities are unavailable but the relay and 1-Wire functions continue to operate. Observe the relay **cross-mains** restriction on hardware rev V1.0 (see Wiring).
 
@@ -16,8 +16,9 @@ This repository includes the full ESPHome configuration used on shipped devices 
 
 ## Key advantages
 
-- ESP32 **OpenTherm master** (not a Modbus slave) exposing full boiler telemetry — modulation, flame, temperatures, faults — in Home Assistant, with modulating / weather-compensated heating.
-- Includes a dry-contact **relay** (observe the cross-mains restriction on hardware rev V1.0) and **2× 1-Wire** buses.
+- ESP32 **OpenTherm master** (not a Modbus slave) exposing full boiler telemetry — modulation, flame, temperatures, faults — in Home Assistant.
+- **Heating schedule and weather compensation run on the device.** Weekday and weekend comfort windows, a flow-temperature curve from the outside temperature, and a manual mode that leaves the boiler setpoint alone. The schedule keeps running with no Home Assistant connection.
+- Includes a dry-contact **relay** (observe the cross-mains restriction on hardware rev V1.0) and **2× 1-Wire** buses. D1 can instead be an external dry contact.
 - **ESPHome pre-installed**; native Home Assistant API — no MQTT, no register mapping.
 - **Improv** Wi-Fi onboarding; runs local and offline.
 - Open hardware (**CERN-OHL-W v2**) and firmware (**MIT**) — no vendor lock-in.
@@ -62,6 +63,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - [First Boot & Wi-Fi Setup](#first-boot--wi-fi-setup)
 - [USB Serial Driver & Port Access](#usb-serial-driver--port-access)
 - [Home Assistant Integration](#home-assistant-integration)
+- [Heating control](#heating-control)
 - [Firmware Updates](#firmware-updates)
 - [Device Behaviour Reference](#device-behaviour-reference)
 - [Troubleshooting](#troubleshooting)
@@ -76,7 +78,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - ESP32-WROOM-32U-N16 (16 MB flash)
 - OpenTherm interface (OT+ / OT-)
 - Relay output: 1 × SPDT relay (component), only **C and NC** terminals exposed externally — functionally **SPST-NC**. System limit: 3 A @ 250 VAC (resistive), 750 VA @ 250 VAC max, 90 W @ 30 VDC max. *Relay output insulation from mains primary on the PCB is rated Basic; see use restriction in the Relay Output Wiring section.*
-- Two 1-Wire buses
+- Two 1-Wire buses. D1 can be switched to an external dry contact (see [Heating control](#heating-control))
 - Power input options: 24 V DC or 85-265 V AC
 - USB Type-C
 - Wi-Fi 2.4 GHz (pre-certified radio module) and Bluetooth
@@ -253,6 +255,7 @@ Two independent 1-Wire channels support DS18B20-compatible temperature sensors.
 - For multiple sensors on one bus: assign explicit `address` values
   via ESPHome YAML. Addresses are visible in ESPHome logs at boot.
   See [ESPHome Dallas Temperature docs](https://esphome.io/components/sensor/dallas_temp.html).
+- **D1 as a contact.** With **D1 External Contact** on, D1 is no longer a temperature bus. Wire a dry contact between D1 and Gnd. The board already pulls D1 up with 2.2 kΩ to +5 V; do not add another pull-up. D2 stays a temperature input. GPIO5 (D2) is a strapping pin and must not be used as a contact.
 
 ## Pinout
 
@@ -313,6 +316,8 @@ Two independent 1-Wire channels support DS18B20-compatible temperature sensors.
 > The +5V terminal is an auxiliary output for powering 1-Wire sensors only.
 > Do not connect other loads to this terminal.
 
+> **D1** is 1-Wire bus 1 in the factory configuration. **D1 External Contact** turns it into a dry contact to Gnd. **D2** stays a temperature input.
+
 ## LED and Button Behaviour
 
 ### LEDs
@@ -357,7 +362,7 @@ Do not reassign reserved GPIOs in custom ESPHome YAML.
 
 | GPIO | Function | User-configurable |
 |---|---|---|
-| GPIO4 | 1-Wire Bus 1 (D1 terminal) | No — reserved |
+| GPIO4 | 1-Wire Bus 1 (D1 terminal), or an external dry contact when **D1 External Contact** is on | No — reserved |
 | GPIO5 | 1-Wire Bus 2 (D2 terminal) — strapping pin, pulled HIGH via 10 kΩ at boot | No — reserved |
 | GPIO21 | OpenTherm IN (OT−) via optocoupler | No — reserved |
 | GPIO26 | OpenTherm OUT (OT+) via optocoupler | No — reserved |
@@ -484,7 +489,110 @@ If you remove these blocks, update via ESPHome OTA or USB instead.
 ⚠️ `import_full_config: true` in the `dashboard_import:` block will overwrite any local edits to your YAML on every dashboard import. After your first successful import, set it to `false` (or remove the `dashboard_import:` block entirely) if you want to keep custom changes.
 
 ### ESPHome Compatibility
-- Minimum ESPHome version for firmware **1.1.0**: **2026.7.0** (`esphome.min_version`)
+- Minimum ESPHome version for firmware **1.1.0** and **1.3.0**: **2026.7.0** (`esphome.min_version`)
+
+## Heating control
+
+From firmware **1.3.0** the gateway writes the central-heating flow setpoint itself. The loop starts 20 seconds after boot and then runs every 30 seconds. Domestic hot water is not part of the schedule. A closed external contact is the only thing that turns DHW off.
+
+### Clock
+
+Home Assistant supplies the **UTC clock** while an API client is connected. The device asks every 15 minutes and sets its clock from the instant Home Assistant returns. **SNTP** is the clock when Home Assistant is absent; that needs outbound NTP (UDP port 123).
+
+Home Assistant does **not** set the time zone. ESPHome applies a zone from Home Assistant only when the Home Assistant time platform has no timezone of its own. This firmware sets `Europe/Berlin` so a factory image never inherits the zone of the machine that built it. At boot, and whenever either setting changes, **UTC Offset** and **Summer Time** replace that default.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| UTC Offset | +1 h | Standard-time offset from UTC, in quarter hours, from −12 to +14 |
+| Summer Time | Europe | Daylight-saving rule: Off, Europe, North America, Australia, New Zealand |
+
+`Off` is standard time all year. Europe moves one hour forward on the last Sunday in March and back on the last Sunday in October. The factory pair (UTC+1, Europe) is central European time.
+
+If neither clock is valid yet, the gateway stays inside the comfort window. An unknown time does not turn the heating off.
+
+![UTC Offset and Summer Time in Home Assistant](https://config.home-master.eu/OpenthermGateway/Images/ha-time-zone.png)
+
+*UTC Offset 2.0 h and Summer Time set to Europe. Home Assistant does not replace these.*
+
+### Schedule
+
+Monday to Friday use the weekday window. Saturday and Sunday use the weekend window. A window that starts later than it ends runs through midnight. **Comfort Window** is on inside the window.
+
+| Setting | Default |
+|---|---|
+| Weekday Comfort Start | 17:00 |
+| Weekday Comfort End | 23:00 |
+| Weekend Comfort Start | 09:00 |
+| Weekend Comfort End | 23:00 |
+
+Inside the window, with **Weather Compensation** on and an outside temperature available, the flow follows the curve. With compensation off, or with no outside reading, the flow is **Fixed Flow Setpoint** (default 55 °C).
+
+Outside the window the flow is **Eco Flow Setpoint** (default 35 °C) and central heating stays enabled. The schedule changes the setpoint. It does not switch the boiler off.
+
+![Outside the comfort window: CH on, setpoint 35 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-gateway-overview.png)
+
+*Outside the comfort window the flow setpoint is the eco value, 35 °C, and central heating stays on.*
+
+![Comfort window on, fixed flow setpoint 55 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-comfort-window.png)
+
+*Inside the comfort window, with no outside temperature, the flow setpoint is the fixed value, 55 °C.*
+
+**Heating Automatic** off: the gateway stops writing **Boiler CH Setpoint** and stops turning **Boiler CH Enable** on. Set both by hand. A closed external contact still forces them off.
+
+![Heating Automatic off, setpoint held at 40 °C, CH off](https://config.home-master.eu/OpenthermGateway/Images/ha-manual-setpoint.png)
+
+*Heating Automatic off: the setpoint stays at 40 °C and central heating stays off.*
+
+### Weather compensation
+
+**Weather Compensation** is on by default. The curve is a straight line between two points, then clamped to 20–80 °C and to **Boiler Max CH Setpoint** when that value is known (default 80 °C).
+
+| Point | Outside | Flow |
+|---|---|---|
+| Cold | −15 °C | 65 °C |
+| Warm | +15 °C | 35 °C |
+
+The four numbers are **Curve Cold Outside**, **Curve Cold Flow**, **Curve Warm Outside** and **Curve Warm Flow**.
+
+**Outside Temperature Source** chooses the reading. The default, **Boiler, then 1-Wire, then Home Assistant**, uses the first one that has a value:
+
+1. **Boiler Outside Temperature**, from the boiler over OpenTherm. Shown by default from 1.3.0.
+2. A 1-Wire sensor. Bus 2 (D2) is preferred. Bus 1 (D1) is used only when D1 is not an external contact.
+3. **Outside Temperature Input**, a number written by Home Assistant or by hand. It expires 30 minutes after the last write and is not kept across a restart.
+
+The other options are **Boiler**, **1-Wire Bus 1**, **1-Wire Bus 2** and **Home Assistant**. **1-Wire Bus 1** has no reading while D1 is an external contact.
+
+**Outside Temperature In Use** is the value the curve is using. **Flow Setpoint By Curve** is the curve result, before the schedule substitutes the eco setpoint.
+
+![Outside temperature 0 °C from Home Assistant, curve flow 50 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-outside-ha.png)
+
+*Outside temperature 0 °C written from Home Assistant. The curve sets the flow to 50 °C.*
+
+![Outside temperature from 1-Wire bus 2, curve flow 35 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-outside-1wire.png)
+
+*Outside temperature from 1-Wire bus 2. At the warm end of the curve the flow is 35 °C.*
+
+### External contact on D1
+
+**D1 External Contact** is off by default, so D1 is 1-Wire bus 1. Turning it on stores the mode and reboots the device. D1 is then a dry contact to ground.
+
+Wire the contact between D1 and Gnd. Closed is ground. The board already has a 2.2 kΩ pull-up to +5 V. D2 is unchanged.
+
+**External Contact** reports the filtered state. It is unknown while D1 is a 1-Wire input. The filter is 5 seconds in each direction; a bounce restarts the timer.
+
+![D1 external contact enabled and open, CH and DHW on](https://config.home-master.eu/OpenthermGateway/Images/ha-contact-open.png)
+
+*D1 External Contact on and the contact open. Central heating and domestic hot water stay on.*
+
+Closed: **Boiler CH Enable** and **Boiler DHW Enable** are turned off. If the contact is already closed at boot, that happens immediately, before the 5 second filter. Turning either enable back on while the contact is closed turns it off again. This runs on the device, with or without Wi-Fi and Home Assistant.
+
+![External contact closed, CH and DHW off](https://config.home-master.eu/OpenthermGateway/Images/ha-contact-closed.png)
+
+*External contact closed. Central heating and domestic hot water are off.*
+
+Open again: domestic hot water is turned back on if it was off. Central heating follows **Heating Automatic** and the schedule. It is not forced on.
+
+1-Wire bus 1 is not read while contact mode is on.
 
 ## Firmware Updates
 
@@ -531,7 +639,11 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 | Device not in HA or ESPHome Dashboard | PWR LED solid ON? U.2 slow-blinking? Same subnet as HA? Within 15 min of power-on? | Wait for Wi-Fi. Slow-blink U.2 usually means no API client yet — finish [commissioning](#commissioning-firmware-110). If Wi-Fi itself failed, power-cycle to reopen the 15-minute provisioning window and re-run Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com). If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
 | U.2 slow-blinks after flashing 1.1.0, device otherwise works | Has the device been adopted in Home Assistant or ESPHome Device Builder? | Slow blink means no API client is connected. Complete **Take control** and add the device to Home Assistant. The LED goes out once Home Assistant connects. |
 | No OpenTherm communication — all OT entities unavailable | OT+ / OT− connected? Boiler OpenTherm enabled in boiler settings? Short circuit on OT terminals? | - Check OT+ / OT− are firmly connected at both ends (no loose ferrules in the screw terminals).<br>- Verify OpenTherm is enabled in the boiler installer menu (often disabled by default).<br>- Confirm the boiler is OT-compliant. Some Vaillant models use eBus (e.g. VR66) and are not OpenTherm; most Worcester models do not support OT. Check the boiler manual.<br>- Look at ESPHome logs:<br>&nbsp;&nbsp;- `[opentherm] Timeout` → no response from boiler. Recheck wiring and that boiler-side OT is enabled.<br>&nbsp;&nbsp;- `[opentherm] Invalid response` → electrical noise. Re-route OT cable away from mains and use shielded twisted pair. |
-| 1-Wire sensor shows unknown or no value | Sensor wired correctly (+5V, DATA, Gnd)? Stubs ≤ 0.5 m? Daisy-chain topology? | If multiple sensors on one bus, assign explicit addresses in YAML. |
+| 1-Wire sensor shows unknown or no value | Sensor wired correctly (+5V, DATA, Gnd)? Stubs ≤ 0.5 m? Daisy-chain topology? **D1 External Contact** on? | Contact mode stops reading bus 1. Bus 2 is unaffected. If multiple sensors on one bus, assign explicit addresses in YAML. |
+| Schedule is an hour or two off | **UTC Offset** and **Summer Time** | Home Assistant does not set the zone. Set both to the house. Factory default is UTC+1 with the Europe rule. |
+| Comfort window stays on all day | Is either clock valid? | With no Home Assistant and no NTP the gateway stays in the comfort window. It does not turn the heating off for lack of a clock. |
+| Boiler CH Setpoint will not stay where it was set | **Heating Automatic** | While that switch is on, the gateway rewrites the setpoint every 30 seconds. Turn it off to control the setpoint and CH Enable by hand. |
+| CH and DHW turn off and will not stay on | **D1 External Contact**, **External Contact** | A closed contact forces both off, including at boot and with no Wi-Fi. Open the contact, or turn **D1 External Contact** off (the device reboots). |
 | Relay does not switch | `Relay` switch entity enabled in HA? Wiring on C / NC correct? | Check external fuse or breaker. Note: NC contact is closed by default — load is powered when relay is OFF. |
 | Relay switches but load does not work | External power connected to load circuit? Relay is dry-contact — it does not supply power. | Add external power supply to the load circuit. Use external contactor for inductive loads above 3 A. |
 | Firmware update fails | Device has internet access? | Check manifest URL reachable: `https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/manifest.json`. If `http_request`/`update` blocks removed from YAML, use ESPHome OTA instead. |
@@ -541,19 +653,24 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 
 ### Device Behaviour Reference
 
-| Condition | CH Enable | DHW Enable | Relay | OT Bus |
-|---|---|---|---|---|
-| Normal operation | Controlled by HA | Controlled by HA | Controlled by HA | Active polling |
-| Wi-Fi lost | Holds last state | Holds last state | Holds last state | Continues polling |
-| HA disconnected | Holds last state | Holds last state | Holds last state | Continues polling |
-| ESP reboot | Restores ON | Restores ON | Restores OFF (NC closes) | Restarts polling |
-| OT communication failure | Remains ON | Remains ON | Unchanged | Retries |
-| No boiler connected to OT | CH/DHW entities unavailable | CH/DHW entities unavailable | Unaffected | No response |
+| Condition | CH Enable | DHW Enable | CH setpoint | Relay | OT Bus |
+|---|---|---|---|---|---|
+| Heating Automatic on, contact open, inside the window | Turned on | Unchanged | Curve, or Fixed Flow Setpoint | Controlled by HA | Active polling |
+| Heating Automatic on, contact open, outside the window | Turned on | Unchanged | Eco Flow Setpoint | Controlled by HA | Active polling |
+| Heating Automatic off, contact open | Left as set | Unchanged | Left as set | Controlled by HA | Active polling |
+| External contact closed | Forced off | Forced off | Not written | Controlled by HA | Active polling |
+| Wi-Fi lost | Schedule continues | Schedule continues | Schedule continues | Holds last state | Continues polling |
+| HA disconnected | Schedule continues; clock falls back to SNTP | Schedule continues | Schedule continues | Holds last state | Continues polling |
+| ESP reboot | Restores ON, then the contact or the schedule may change it | Restores ON; a closed contact turns it off | Restored, then the schedule may write it | Restores OFF (NC closes) | Restarts polling |
+| OT communication failure | As above | As above | As above | Unchanged | Retries |
+| No boiler connected to OT | CH/DHW entities unavailable | CH/DHW entities unavailable | Unavailable | Unaffected | No response |
 
 > ⚠️ After reboot CH Enable and DHW Enable restore to ON
 > (`restore_mode: RESTORE_DEFAULT_ON`). The relay restores to OFF —
 > NC contact closes and the load is powered.
-> Verify this is safe for your installation before deploying.
+> A closed external contact turns CH and DHW back off before the first
+> OpenTherm frame. Verify the relay behaviour is safe for your installation
+> before deploying.
 
 ## Entity Reference
 
@@ -565,9 +682,30 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 | Button | Binary Sensor | Enabled | Physical button (GPIO35) |
 | ESP Status | Binary Sensor | Enabled | Wi-Fi / API connection status |
 | Relay | Switch | Enabled | Dry-contact relay output (GPIO32) |
+| Heating Automatic | Switch | Enabled, on | When on, the gateway writes the CH setpoint and turns CH on. When off, both are left as set |
+| Weather Compensation | Switch | Enabled, on | Curve from the outside temperature. Off uses Fixed Flow Setpoint inside the comfort window |
+| Comfort Window | Binary Sensor | Enabled | On inside the weekday or weekend window |
+| D1 External Contact | Switch | Enabled, off (config) | Off: D1 is 1-Wire. On: D1 is a dry contact. Changing it reboots the device |
+| External Contact | Binary Sensor | Enabled | Closed contact, after a 5 s filter. Unknown while D1 is 1-Wire. Closed disables CH and DHW |
+| Weekday Comfort Start | Datetime | Enabled, 17:00 (config) | Monday–Friday window start |
+| Weekday Comfort End | Datetime | Enabled, 23:00 (config) | Monday–Friday window end |
+| Weekend Comfort Start | Datetime | Enabled, 09:00 (config) | Saturday and Sunday window start |
+| Weekend Comfort End | Datetime | Enabled, 23:00 (config) | Saturday and Sunday window end |
+| Fixed Flow Setpoint | Number | Enabled, 55 °C (config) | Flow when compensation is off or no outside temperature is available |
+| Eco Flow Setpoint | Number | Enabled, 35 °C (config) | Flow outside the comfort window |
+| Curve Cold Outside | Number | Enabled, −15 °C (config) | Cold end of the curve |
+| Curve Cold Flow | Number | Enabled, 65 °C (config) | Flow at the cold end |
+| Curve Warm Outside | Number | Enabled, +15 °C (config) | Warm end of the curve |
+| Curve Warm Flow | Number | Enabled, 35 °C (config) | Flow at the warm end |
+| Outside Temperature Source | Select | Enabled (config) | Boiler, then 1-Wire, then Home Assistant |
+| Outside Temperature Input | Number | Enabled (config) | Outside temperature written from Home Assistant. Expires after 30 minutes |
+| Outside Temperature In Use | Sensor | Enabled | Reading the curve is using |
+| Flow Setpoint By Curve | Sensor | Enabled | Curve result before the schedule substitutes the eco setpoint |
+| UTC Offset | Number | Enabled, +1 h (config) | Standard-time offset. Home Assistant does not replace this |
+| Summer Time | Select | Enabled, Europe (config) | Daylight-saving rule. Home Assistant does not replace this |
 | Boiler CH Enable | Switch | Enabled | Enable central heating |
 | Boiler DHW Enable | Switch | Enabled | Enable domestic hot water |
-| Boiler CH Setpoint | Number | Enabled | CH flow setpoint 20–80 °C |
+| Boiler CH Setpoint | Number | Enabled | CH flow setpoint 20–80 °C. Rewritten every 30 s while Heating Automatic is on |
 | Boiler DHW Setpoint | Number | Enabled | DHW setpoint 35–65 °C |
 | Boiler Water Temperature | Sensor | Enabled | Boiler flow temperature |
 | Boiler Relative Modulation Level | Sensor | Enabled | Burner modulation % |
@@ -595,7 +733,7 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 | ESP32 Temperature | Sensor | Enabled (diagnostic) | Internal chip temperature |
 | Boiler Return Temperature | Sensor | **Disabled** | Requires boiler support |
 | Boiler DHW Temperature | Sensor | **Disabled** | Requires boiler support |
-| Boiler Outside Temperature | Sensor | **Disabled** | Requires boiler support |
+| Boiler Outside Temperature | Sensor | Enabled | Outside temperature reported by the boiler. First choice for the curve |
 | Boiler CH Pressure | Sensor | **Disabled** | Requires boiler support |
 | Boiler DHW Flow Rate | Sensor | **Disabled** | Requires boiler support |
 | Boiler Storage Temperature | Sensor | **Disabled** | Requires boiler support |
@@ -631,7 +769,32 @@ esphome:
   min_version: 2026.7.0
   project:
     name: homemaster.opentherm_gateway
-    version: "1.1.0"
+    version: "1.3.0"
+  includes:
+    - "<driver/gpio.h>"
+  on_boot:
+    # After one_wire setup (priority BUS). setup() drives GPIO4 high for
+    # ~480 µs; in contact mode return the pin to a floating input. D1 already
+    # has a 2.2 kΩ pull-up on the board.
+    - priority: -100
+      then:
+        - lambda: |-
+            if (!id(d1_contact_mode)) {
+              return;
+            }
+            gpio_set_direction(GPIO_NUM_4, GPIO_MODE_INPUT);
+            gpio_set_pull_mode(GPIO_NUM_4, GPIO_FLOATING);
+            if (gpio_get_level(GPIO_NUM_4) != 0) {
+              return;
+            }
+            // CH/DHW Enable restore to ON. Do not wait for the 5 s filter.
+            ESP_LOGW("d1", "External contact closed at boot — CH/DHW disabled immediately");
+            id(d1_force_heat_off).execute();
+        # Restored timezone before the first schedule pass. Home Assistant
+        # syncs the UTC clock only. The zone stays on UTC Offset and Summer
+        # Time: this image sets a timezone on the Home Assistant time
+        # platform, and ESPHome then ignores the zone Home Assistant sends.
+        - script.execute: apply_tz
 
 esp32:
   variant: esp32
@@ -644,7 +807,9 @@ logger:
 
 api:
   encryption:
-    # No key in the published factory binary — set at provisioning
+    # No `key:` here — intentional and required. The key is set during
+    # provisioning. A key baked into a publicly published factory binary
+    # would be identical on every unit, i.e. equivalent to no key at all.
 
 provisioning:
   timeout: 15min
@@ -680,12 +845,74 @@ update:
     source: https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/manifest.json
     update_interval: 6h
 
+# Home Assistant supplies the UTC clock while an API client is connected.
+# The platform asks every 15 minutes. It does not replace the time zone:
+# ESPHome applies a Home Assistant zone only when this platform has no
+# timezone key of its own. SNTP is the clock when Home Assistant is absent.
+# Europe/Berlin is the image default so a factory build does not inherit the
+# build machine's zone. UTC Offset and Summer Time replace it at boot and
+# whenever those two settings change.
+time:
+  - platform: homeassistant
+    id: ha_time
+    timezone: Europe/Berlin
+  - platform: sntp
+    id: sntp_time
+    timezone: Europe/Berlin
+
+globals:
+  - id: d1_contact_mode
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  # Set only after an inhibit, so the filtered sensor's first OFF at boot
+  # (contact open) does not force CH/DHW Enable back on.
+  - id: d1_inhibit_latched
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  # millis() of the last Outside Temperature Input write. Not restored:
+  # nothing has been pushed yet after a restart.
+  - id: ha_outside_at
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+
 opentherm:
   id: ot_bus
   in_pin: GPIO21
   out_pin: GPIO26
 
 binary_sensor:
+  - platform: template
+    id: d1_contact
+    name: "External Contact"
+    lambda: |-
+      if (!id(d1_contact_mode)) {
+        return {};
+      }
+      return gpio_get_level(GPIO_NUM_4) == 0;
+    filters:
+      - delayed_on_off: 5s
+    on_press:
+      - lambda: |-
+          if (!id(d1_contact_mode)) {
+            return;
+          }
+          ESP_LOGW("d1", "External contact closed — disabling CH and DHW");
+          id(d1_force_heat_off).execute();
+    on_release:
+      - lambda: |-
+          if (!id(d1_contact_mode) || !id(d1_inhibit_latched)) {
+            return;
+          }
+          id(d1_inhibit_latched) = false;
+          ESP_LOGI("d1", "External contact open — heating follows the schedule again");
+          if (!id(ot_dhw_enable).state) {
+            id(ot_dhw_enable).turn_on();
+          }
+          id(apply_heat_control).execute();
+
   - platform: status
     id: esp_status
     name: "ESP Status"
@@ -699,6 +926,29 @@ binary_sensor:
       inverted: true
       mode:
         input: true
+
+  - platform: template
+    id: in_comfort
+    name: "Comfort Window"
+    icon: mdi:calendar-clock
+    lambda: |-
+      auto t = id(ha_time).now();
+      if (!t.is_valid()) t = id(sntp_time).now();
+      // No clock yet: stay in comfort, same as the thermostat. An unknown
+      // time must not shut the heating off.
+      if (!t.is_valid()) return true;
+      const int mins = t.hour * 60 + t.minute;
+      // sunday = 1, saturday = 7.
+      const bool weekend = (t.day_of_week == 1 || t.day_of_week == 7);
+      const int on = weekend
+          ? (id(sch_we_on).hour * 60 + id(sch_we_on).minute)
+          : (id(sch_wd_on).hour * 60 + id(sch_wd_on).minute);
+      const int off = weekend
+          ? (id(sch_we_off).hour * 60 + id(sch_we_off).minute)
+          : (id(sch_wd_off).hour * 60 + id(sch_wd_off).minute);
+      if (on == off) return false;
+      if (on < off) return mins >= on && mins < off;
+      return mins >= on || mins < off;
 
   - platform: opentherm
     # Core (minimum) set: IDs 0, 5, 6.
@@ -772,6 +1022,19 @@ one_wire:
     id: ow_bus_2
     pin: GPIO5
 
+interval:
+  - interval: 60s
+    then:
+      - if:
+          condition:
+            lambda: 'return !id(d1_contact_mode);'
+          then:
+            - component.update: ow_bus_1_temperature
+  - interval: 30s
+    startup_delay: 20s
+    then:
+      - script.execute: apply_heat_control
+
 sensor:
   - platform: uptime
     id: esp_uptime
@@ -816,7 +1079,6 @@ sensor:
       id: ot_t_outside
       name: "Boiler Outside Temperature"
       unit_of_measurement: "°C"
-      disabled_by_default: true
     ch_pressure:
       id: ot_ch_pressure
       name: "Boiler CH Pressure"
@@ -826,11 +1088,6 @@ sensor:
       id: ot_dhw_flow_rate
       name: "Boiler DHW Flow Rate"
       unit_of_measurement: "l/min"
-      disabled_by_default: true
-    t_storage:
-      id: ot_t_storage
-      name: "Boiler Storage Temperature"
-      unit_of_measurement: "°C"
       disabled_by_default: true
     t_collector:
       id: ot_t_collector
@@ -858,6 +1115,7 @@ sensor:
     one_wire_id: ow_bus_1
     name: "1-Wire Bus 1 Temperature"
     unit_of_measurement: "°C"
+    update_interval: never
 
   - platform: dallas_temp
     id: ow_bus_2_temperature
@@ -865,17 +1123,134 @@ sensor:
     name: "1-Wire Bus 2 Temperature"
     unit_of_measurement: "°C"
 
+  # Outside temperature after the source select. The curve reads this.
+  - platform: template
+    id: outside_temp
+    name: "Outside Temperature In Use"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 30s
+    lambda: |-
+      auto usable = [](float v) { return !std::isnan(v); };
+      const bool boiler_ok = id(ot_t_outside).has_state() && usable(id(ot_t_outside).state);
+      const uint32_t at = id(ha_outside_at);
+      const bool ha_ok = at != 0 && (millis() - at) < 1800000 &&
+                         usable(id(ha_outside_in).state);
+      // D1 in contact mode is not a temperature sensor.
+      const bool bus1_ok = !id(d1_contact_mode) &&
+                           id(ow_bus_1_temperature).has_state() &&
+                           usable(id(ow_bus_1_temperature).state);
+      const bool bus2_ok = id(ow_bus_2_temperature).has_state() &&
+                           usable(id(ow_bus_2_temperature).state);
+      auto from_wire = [&]() -> optional<float> {
+        if (bus2_ok) return id(ow_bus_2_temperature).state;
+        if (bus1_ok) return id(ow_bus_1_temperature).state;
+        return {};
+      };
+
+      const auto src = id(src_outside).current_option();
+      if (src == "Boiler")
+        return boiler_ok ? optional<float>(id(ot_t_outside).state) : optional<float>{};
+      if (src == "1-Wire Bus 1")
+        return bus1_ok ? optional<float>(id(ow_bus_1_temperature).state) : optional<float>{};
+      if (src == "1-Wire Bus 2")
+        return bus2_ok ? optional<float>(id(ow_bus_2_temperature).state) : optional<float>{};
+      if (src == "Home Assistant")
+        return ha_ok ? optional<float>(id(ha_outside_in).state) : optional<float>{};
+      // Boiler, then 1-Wire, then Home Assistant.
+      if (boiler_ok) return optional<float>(id(ot_t_outside).state);
+      if (optional<float> wire = from_wire()) return wire;
+      if (ha_ok) return optional<float>(id(ha_outside_in).state);
+      return {};
+
+  - platform: template
+    id: flow_setpoint
+    name: "Flow Setpoint By Curve"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 30s
+    lambda: |-
+      float cap = id(ot_max_t_set).state;
+      auto capped = [&](float v) {
+        if (!std::isnan(cap) && v > cap) v = cap;
+        if (v < 20.0f) v = 20.0f;
+        if (v > 80.0f) v = 80.0f;
+        return v;
+      };
+      const float fixed = id(flow_fixed).state;
+      if (!id(curve_enable).state) return capped(fixed);
+      if (!id(outside_temp).has_state() || std::isnan(id(outside_temp).state))
+        return capped(fixed);
+      float x1 = id(curve_cold_out).state, y1 = id(curve_cold_flow).state;
+      float x2 = id(curve_warm_out).state, y2 = id(curve_warm_flow).state;
+      if (x2 <= x1) return capped(fixed);
+      const float x = id(outside_temp).state;
+      float out;
+      if (x <= x1) out = y1;
+      else if (x >= x2) out = y2;
+      else out = y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+      return capped(out);
+
 switch:
+  - platform: template
+    id: heat_auto
+    name: "Heating Automatic"
+    icon: mdi:home-thermometer
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+  - platform: template
+    id: curve_enable
+    name: "Weather Compensation"
+    icon: mdi:chart-bell-curve-cumulative
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+  - platform: template
+    id: d1_external_contact
+    name: "D1 External Contact"
+    entity_category: config
+    # DISABLED: the default ALWAYS_OFF calls turn_off_action from setup()
+    # and would clear the restored global, then reboot.
+    restore_mode: DISABLED
+    lambda: |-
+      return id(d1_contact_mode);
+    turn_on_action:
+      - lambda: |-
+          id(d1_contact_mode) = true;
+          // RestoringGlobalsComponent writes NVS only from update()/on_shutdown().
+          // Store and commit before reboot so the mode cannot be lost if
+          // shutdown order ever changes. safe_reboot() also stores it:
+          // the global (setup priority HARDWARE) shuts down before the
+          // preferences syncer (BUS) on ESPHome 2026.7.0.
+          d1_contact_mode->on_shutdown();
+          global_preferences->sync();
+          App.safe_reboot();
+    turn_off_action:
+      - lambda: |-
+          id(d1_contact_mode) = false;
+          d1_contact_mode->on_shutdown();
+          global_preferences->sync();
+          App.safe_reboot();
+
   - platform: opentherm
     # Core control (ID 0).
     ch_enable:
       id: ot_ch_enable
       name: "Boiler CH Enable"
       restore_mode: RESTORE_DEFAULT_ON
+      on_turn_on:
+        - script.execute: d1_reject_ch_enable
     dhw_enable:
       id: ot_dhw_enable
       name: "Boiler DHW Enable"
       restore_mode: RESTORE_DEFAULT_ON
+      on_turn_on:
+        - script.execute: d1_reject_dhw_enable
     # Extended control (model-dependent). Disabled by default.
     cooling_enable:
       id: ot_cooling_enable
@@ -904,6 +1279,118 @@ switch:
     pin: GPIO32
 
 number:
+  - platform: template
+    id: flow_fixed
+    name: "Fixed Flow Setpoint"
+    icon: mdi:radiator
+    unit_of_measurement: "°C"
+    min_value: 20
+    max_value: 80
+    step: 1
+    initial_value: 55
+    optimistic: true
+    restore_value: true
+    entity_category: config
+    mode: box
+
+  - platform: template
+    id: flow_eco
+    name: "Eco Flow Setpoint"
+    icon: mdi:radiator-disabled
+    unit_of_measurement: "°C"
+    min_value: 20
+    max_value: 60
+    step: 1
+    initial_value: 35
+    optimistic: true
+    restore_value: true
+    entity_category: config
+    mode: box
+
+  - platform: template
+    id: curve_cold_out
+    name: "Curve Cold Outside"
+    unit_of_measurement: "°C"
+    min_value: -30
+    max_value: 0
+    step: 1
+    initial_value: -15
+    optimistic: true
+    restore_value: true
+    mode: box
+    entity_category: config
+
+  - platform: template
+    id: curve_cold_flow
+    name: "Curve Cold Flow"
+    unit_of_measurement: "°C"
+    min_value: 30
+    max_value: 80
+    step: 1
+    initial_value: 65
+    optimistic: true
+    restore_value: true
+    mode: box
+    entity_category: config
+
+  - platform: template
+    id: curve_warm_out
+    name: "Curve Warm Outside"
+    unit_of_measurement: "°C"
+    min_value: 0
+    max_value: 25
+    step: 1
+    initial_value: 15
+    optimistic: true
+    restore_value: true
+    mode: box
+    entity_category: config
+
+  - platform: template
+    id: curve_warm_flow
+    name: "Curve Warm Flow"
+    unit_of_measurement: "°C"
+    min_value: 20
+    max_value: 60
+    step: 1
+    initial_value: 35
+    optimistic: true
+    restore_value: true
+    mode: box
+    entity_category: config
+
+  - platform: template
+    id: ha_outside_in
+    name: "Outside Temperature Input"
+    icon: mdi:thermometer-chevron-down
+    unit_of_measurement: "°C"
+    min_value: -50
+    max_value: 60
+    step: 0.1
+    optimistic: true
+    restore_value: false
+    entity_category: config
+    mode: box
+    on_value:
+      then:
+        - lambda: 'id(ha_outside_at) = millis();'
+
+  - platform: template
+    id: tz_offset
+    name: "UTC Offset"
+    icon: mdi:earth
+    unit_of_measurement: "h"
+    min_value: -12
+    max_value: 14
+    step: 0.25
+    initial_value: 1
+    optimistic: true
+    restore_value: true
+    entity_category: config
+    mode: box
+    on_value:
+      - script.execute: apply_tz
+
   - platform: opentherm
     # Core (minimum) set: IDs 1, 56.
     t_set:
@@ -926,6 +1413,8 @@ number:
       min_value: 30
       max_value: 85
       step: 1
+      initial_value: 80
+      restore_value: true
       disabled_by_default: true
     max_rel_mod_level:
       id: ot_max_rel_mod_level
@@ -941,6 +1430,84 @@ number:
       max_value: 127
       step: 1
       disabled_by_default: true
+
+datetime:
+  - platform: template
+    id: sch_wd_on
+    name: "Weekday Comfort Start"
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value:
+      hour: 17
+      minute: 0
+      second: 0
+    entity_category: config
+  - platform: template
+    id: sch_wd_off
+    name: "Weekday Comfort End"
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value:
+      hour: 23
+      minute: 0
+      second: 0
+    entity_category: config
+  - platform: template
+    id: sch_we_on
+    name: "Weekend Comfort Start"
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value:
+      hour: 9
+      minute: 0
+      second: 0
+    entity_category: config
+  - platform: template
+    id: sch_we_off
+    name: "Weekend Comfort End"
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value:
+      hour: 23
+      minute: 0
+      second: 0
+    entity_category: config
+
+select:
+  - platform: template
+    id: tz_dst
+    name: "Summer Time"
+    icon: mdi:sun-clock
+    optimistic: true
+    restore_value: true
+    entity_category: config
+    options:
+      - "Off"
+      - "Europe"
+      - "North America"
+      - "Australia"
+      - "New Zealand"
+    initial_option: "Europe"
+    on_value:
+      - script.execute: apply_tz
+  - platform: template
+    id: src_outside
+    name: "Outside Temperature Source"
+    icon: mdi:thermometer-lines
+    optimistic: true
+    restore_value: true
+    entity_category: config
+    options:
+      - "Boiler, then 1-Wire, then Home Assistant"
+      - "Boiler"
+      - "1-Wire Bus 1"
+      - "1-Wire Bus 2"
+      - "Home Assistant"
+    initial_option: "Boiler, then 1-Wire, then Home Assistant"
 
 text_sensor:
   - platform: template
@@ -974,6 +1541,114 @@ text_sensor:
       id: esp_ip_address
       name: "ESP IP Address"
       entity_category: diagnostic
+
+script:
+  - id: apply_tz
+    mode: restart
+    then:
+      - lambda: |-
+          // POSIX offsets are positive to the west, so the sign inverts.
+          // Rules match the thermostat: Europe, North America, Australia,
+          // New Zealand, or Off for standard time all year.
+          const int off = (int) lroundf(id(tz_offset).state * 3600.0f);
+          const auto rule = id(tz_dst).current_option();
+
+          time::ParsedTimezone tz{};
+          tz.std_offset_seconds = -off;
+          tz.dst_offset_seconds = -off - 3600;
+          tz.dst_start.type = time::DSTRuleType::MONTH_WEEK_DAY;
+          tz.dst_end.type = time::DSTRuleType::MONTH_WEEK_DAY;
+          tz.dst_start.day_of_week = 0;
+          tz.dst_end.day_of_week = 0;
+
+          if (rule == "Europe") {
+            tz.dst_start.month = 3;  tz.dst_start.week = 5;
+            tz.dst_start.time_seconds = off + 3600;
+            tz.dst_end.month = 10;   tz.dst_end.week = 5;
+            tz.dst_end.time_seconds = off + 7200;
+          } else if (rule == "North America") {
+            tz.dst_start.month = 3;  tz.dst_start.week = 2;
+            tz.dst_start.time_seconds = 7200;
+            tz.dst_end.month = 11;   tz.dst_end.week = 1;
+            tz.dst_end.time_seconds = 7200;
+          } else if (rule == "Australia") {
+            tz.dst_start.month = 10; tz.dst_start.week = 1;
+            tz.dst_start.time_seconds = 7200;
+            tz.dst_end.month = 4;    tz.dst_end.week = 1;
+            tz.dst_end.time_seconds = 10800;
+          } else if (rule == "New Zealand") {
+            tz.dst_start.month = 9;  tz.dst_start.week = 5;
+            tz.dst_start.time_seconds = 7200;
+            tz.dst_end.month = 4;    tz.dst_end.week = 1;
+            tz.dst_end.time_seconds = 10800;
+          } else {
+            tz.dst_start.type = time::DSTRuleType::NONE;
+            tz.dst_end.type = time::DSTRuleType::NONE;
+            tz.dst_offset_seconds = -off;
+          }
+          time::set_global_tz(tz);
+
+  - id: apply_heat_control
+    mode: restart
+    then:
+      - component.update: outside_temp
+      - component.update: flow_setpoint
+      - lambda: |-
+          // A closed external contact wins over the schedule. DHW is handled there.
+          if (id(d1_inhibit_latched)) return;
+          if (id(d1_contact_mode) && id(d1_contact).state) return;
+          // Off: leave CH enable and the setpoint exactly as they are.
+          if (!id(heat_auto).state) return;
+
+          float flow;
+          if (!id(in_comfort).state) {
+            flow = id(flow_eco).state;
+          } else if (id(flow_setpoint).has_state() && !std::isnan(id(flow_setpoint).state)) {
+            flow = id(flow_setpoint).state;
+          } else {
+            return;
+          }
+          if (std::isnan(flow)) return;
+          flow = roundf(flow);
+          if (flow < 20.0f) flow = 20.0f;
+          if (flow > 80.0f) flow = 80.0f;
+
+          if (!id(ot_t_set).has_state() || fabsf(id(ot_t_set).state - flow) >= 0.5f) {
+            auto call = id(ot_t_set).make_call();
+            call.set_value(flow);
+            call.perform();
+          }
+          if (!id(ot_ch_enable).state) id(ot_ch_enable).turn_on();
+
+  - id: d1_force_heat_off
+    mode: single
+    then:
+      - lambda: |-
+          id(d1_inhibit_latched) = true;
+          if (id(ot_ch_enable).state) {
+            id(ot_ch_enable).turn_off();
+          }
+          if (id(ot_dhw_enable).state) {
+            id(ot_dhw_enable).turn_off();
+          }
+  - id: d1_reject_ch_enable
+    mode: single
+    then:
+      - lambda: |-
+          if (!id(d1_contact_mode) || !id(d1_contact).state) {
+            return;
+          }
+          ESP_LOGW("d1", "CH Enable turned on while external contact is closed — forcing off");
+          id(ot_ch_enable).turn_off();
+  - id: d1_reject_dhw_enable
+    mode: single
+    then:
+      - lambda: |-
+          if (!id(d1_contact_mode) || !id(d1_contact).state) {
+            return;
+          }
+          ESP_LOGW("d1", "DHW Enable turned on while external contact is closed — forcing off");
+          id(ot_dhw_enable).turn_off();
 
 status_led:
   pin:

@@ -1,6 +1,6 @@
 {
   "name": "HomeMaster OpenTherm Gateway",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": true,
   "builds": [
@@ -8,9 +8,9 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/homemaster-opentherm-firmware.ota.bin",
-        "md5": "3ce055f2cc94d88dec834746caad607c",
+        "md5": "c5df440a5173f706101b3aa6d84cfc9a",
         "release_url": "https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/CHANGELOG.md",
-        "summary": "Version 1.2.0 — remove Wi-Fi fallback AP and captive_portal (RED Art. 3(3)(d) / EN 18031-1)"
+        "summary": "Version 1.3.0 — heating schedule and weather curve on the gateway, D1 as an external contact that blocks CH and DHW, time zone set on the device"
       }
     }
   ]
