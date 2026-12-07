@@ -37,7 +37,7 @@ Firmware release history. OTA binaries and `manifest.json` live in this folder.
 
 ### v1.0.6 — documentation update
 
-- **Safety:** Added relay output use-restriction warning to comply with the Basic-insulation rating between mains primary (L/N) and relay output (C, NC) tracks on the Relay board, REV1.0. The restriction will be lifted in REV2 of the hardware where Reinforced insulation is achieved by PCB redesign.
+- **Safety:** Added relay output use-restriction warning to comply with the Basic-insulation rating between mains primary (L/N) and relay output (C, NC) tracks on the Relay board, REV1.0. Update (DoC-OTGW-R1-V1.3, 07.12.2026): there is no REV2. The L/N ↔ relay PCB slots were enlarged from serial OTGW-R1-2627 onwards (hardware V1.0); those units are Reinforced. The restriction applies only to serials OTGW-R1-2618-xxxx.
 
 ### v1.0.6
 

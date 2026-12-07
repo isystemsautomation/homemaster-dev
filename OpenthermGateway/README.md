@@ -40,7 +40,7 @@
 
 The HomeMaster OpenTherm Gateway is an ESP32 **OpenTherm master** (not a Modbus slave) for OpenTherm®-compatible boilers. It exposes full boiler telemetry in Home Assistant via pre-installed ESPHome, and from firmware **1.3.0** it runs the heating schedule and the weather-compensation curve on the device itself. A dry-contact relay and two 1-Wire buses are included. Terminal D1 can be switched from a temperature sensor to an external contact that disables central heating and domestic hot water while it is closed.
 
-The device initiates all OpenTherm communication with the boiler (boiler must be OpenTherm slave — standard for OT-capable boilers). If no boiler is connected, OpenTherm entities are unavailable but the relay and 1-Wire functions continue to operate. Observe the relay **cross-mains** restriction on hardware rev V1.0 (see [Relay output](#56-relay-output)).
+The device initiates all OpenTherm communication with the boiler (boiler must be OpenTherm slave — standard for OT-capable boilers). If no boiler is connected, OpenTherm entities are unavailable but the relay and 1-Wire functions continue to operate.
 
 This repository includes the full ESPHome configuration used on shipped devices (including vendor OTA update settings).
 
@@ -49,7 +49,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 
 - ESP32 **OpenTherm master** (not a Modbus slave) exposing full boiler telemetry — modulation, flame, temperatures, faults — in Home Assistant.
 - **Heating schedule and weather compensation run on the device.** Weekday and weekend comfort windows, a flow-temperature curve from the outside temperature, and a manual mode that leaves the boiler setpoint alone. The schedule keeps running with no Home Assistant connection.
-- Includes a dry-contact **relay** (observe the cross-mains restriction on hardware rev V1.0) and **2× 1-Wire** buses. D1 can instead be an external dry contact.
+- Includes a dry-contact **relay** and **2× 1-Wire** buses. D1 can instead be an external dry contact.
 - **ESPHome pre-installed**; native Home Assistant API — no MQTT, no register mapping.
 - **Improv** Wi-Fi onboarding; runs local and offline.
 - Open hardware (**CERN-OHL-W v2**) and firmware (**MIT**) — no vendor lock-in.
@@ -59,7 +59,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 
 - ESP32-WROOM-32U-N16 (16 MB flash)
 - OpenTherm interface (OT+ / OT-)
-- Relay output: 1 × SPDT relay (component), only **C and NC** terminals exposed externally — functionally **SPST-NC**. System limit: 3 A @ 250 VAC (resistive), 750 VA @ 250 VAC max, 90 W @ 30 VDC max. *Relay output insulation from mains primary on the PCB is rated Basic; see the use restriction in [Relay output](#56-relay-output).*
+- Relay output: 1 × SPDT relay (component), only **C and NC** terminals exposed externally — functionally **SPST-NC**. System limit: 3 A @ 250 VAC (resistive), 750 VA @ 250 VAC max, 90 W @ 30 VDC max. *Relay output is separated from the mains primary by reinforced insulation (serial numbers OTGW-R1-2618-xxxx: basic — see [Relay output](#56-relay-output)).*
 - Two 1-Wire buses. D1 can be switched to an external dry contact (see [External contact on D1](#74-external-contact-on-d1))
 - Power input options: 24 V DC or 85-265 V AC
 - USB Type-C
@@ -114,9 +114,9 @@ HomeMaster does not keep a list of individually tested boiler models; the brand 
 >   by a Schottky diode (STPS340U).
 > - Follow local electrical code and boiler manufacturer
 >   OpenTherm wiring requirements.
-> - The relay contacts (C/NC) and the L/N supply terminals are separated by basic insulation only (PCB revision V1.0). Connect C/NC only to the same mains supply that feeds L/N, or to SELV/LPS circuits. Cross-mains use (a different phase or a different supply) is not permitted.
+> - Units with serial numbers OTGW-R1-2618-xxxx only: the relay contacts (C/NC) and the L/N supply terminals are separated by basic insulation. Connect C/NC only to the same mains supply that feeds L/N, or to SELV/LPS circuits.
 
-The full relay use restriction is in [Relay output](#56-relay-output).
+Details in [Relay output](#56-relay-output).
 
 ## 4. Hardware
 
@@ -339,15 +339,15 @@ Keep OT wiring separated from mains and relay output conductors.
 
 ### 5.6 Relay output
 
-> ⚠ **Relay output — use restriction (mandatory):**
-> The relay output terminals (C, NC) shall be connected only to:
+The relay output (C, NC) is separated from the mains primary (L/N) by reinforced insulation on units with serial numbers **OTGW-R1-2627-xxxx and later**.
+
+> ⚠ **Serial numbers OTGW-R1-2618-xxxx (first production batch, 10 units) — use restriction:**
+> On these units the insulation between L/N and the relay output is basic. Connect the relay output (C, NC) only to:
 > - the **same mains supply** circuit as the L/N input of this device, OR
 > - a **SELV** (Safety Extra-Low Voltage) circuit, OR
 > - a **Limited Power Source (LPS)** circuit per EN 62368-1.
 >
-> Connection of the relay output to a **different mains phase**, an **isolated mains source**, or any circuit at a **higher voltage class** than the device's L/N input is **not permitted**. Failure to follow this restriction may cause dielectric breakdown between the device input and relay output circuits, presenting an electric-shock and fire hazard.
->
-> The relay contacts (C/NC) and the L/N supply terminals are separated by basic insulation only (PCB revision V1.0). Connect C/NC only to the same mains supply that feeds L/N, or to SELV/LPS circuits. Cross-mains use (a different phase or a different supply) is not permitted.
+> A different mains phase, an isolated mains source or a higher voltage class is **not permitted** on these units.
 
 The relay output is a 1 × SPDT relay (component), but only **C and NC** terminals are exposed externally — functionally **SPST-NC**.
 System load limits: **3 A @ 250 VAC** (resistive) · **750 VA @ 250 VAC** max · **90 W @ 30 VDC** max.

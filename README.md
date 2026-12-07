@@ -95,7 +95,7 @@ OpenTherm Gateway joins Home Assistant over the native ESPHome API (same as the 
 | **Power** | 85–265 V AC or 24 V DC | 24 VDC only | 85–265 V AC or 24 V DC |
 | **Firmware** | ESPHome pre‑installed; runs standalone & offline | ESPHome pre‑installed | ESPHome pre‑installed |
 
-> **OpenTherm relay note:** the gateway relay must not be wired across a different mains phase or isolated mains source than the device L/N supply (PCB insulation is Basic). See the [OpenTherm Gateway README](./OpenthermGateway/).
+> **OpenTherm relay note:** from serial OTGW-R1-2627 the relay output is separated from the mains primary by reinforced insulation. Serials OTGW-R1-2618-xxxx (first batch, 10 units) stay basic insulation and may connect C/NC only to the same mains as L/N, or to SELV/LPS. There is no REV2. See the [OpenTherm Gateway README](./OpenthermGateway/).
 
 ### Module Overview
 
@@ -128,7 +128,7 @@ OpenTherm Gateway joins Home Assistant over the native ESPHome API (same as the 
 | Whole-home lighting | MiniPLC + RGB-621-R1 + DIM-420-R1 + STR-3221-R1 | RGB+CCT strips (12-bit + gamma dimming), phase-cut AC dimming, and motion-triggered staircase lighting, mapped locally. |
 | 3-phase energy metering & load protection | MicroPLC + ENM-223-R1 | Per-phase metrology with local power-quality alarms and relay-based load-shedding — measures and protects, not metering alone. |
 | HVAC / process control | MiniPLC + AIO-422-R1 + DIO-430-R1 | 0–10 V analog in/out plus PT100/PT1000 RTD and discrete relays for valves, actuators and setpoints, with standalone controller logic. |
-| Heating (boiler control) | OpenTherm Gateway (+ MiniPLC/MicroPLC for the rest of the plant) | Full OpenTherm boiler telemetry and modulating/weather-compensated heating in Home Assistant. |
+| Heating (boiler control) | OpenTherm Gateway (+ MiniPLC/MicroPLC for the rest of the plant) | OpenTherm boiler telemetry. From firmware 1.3.0 the gateway runs the heating schedule and weather compensation on the device. |
 | Contact & detector monitoring | MicroPLC + ALM-173-R1 | High-density digital inputs with AUX detector loop power and local alarm logic. Automation/monitoring module — not a certified intruder alarm. |
 | Modular / room-level starter | MicroPLC + DIO-430-R1 + RGB-621-R1 | Compact entry setup: switch inputs, relay outputs and RGB control over one RS-485 bus, expandable later. |
 
@@ -334,7 +334,7 @@ packages:
 - Connect PE/N properly for metering modules
 - Use correct CTs (1 V or 333 mV) — never connect 5 A CTs directly
 - Avoid reverse polarity on RS‑485 lines
-- OpenTherm Gateway: observe the relay cross‑mains restriction in the device README
+- OpenTherm Gateway: serials OTGW-R1-2618-xxxx keep the relay use restriction (basic insulation); from OTGW-R1-2627 the relay barrier is reinforced. See the device README
 
 ### CE marking
 HomeMaster modules and controllers are **CE marked**. Relevant frameworks include:
