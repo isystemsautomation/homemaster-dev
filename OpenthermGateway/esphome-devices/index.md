@@ -100,7 +100,7 @@ CE marked. Complies with:
 - RED Directive 2014/53/EU
 - RoHS Directive 2011/65/EU
 
-Harmonised standards: EN 61000-6-1, EN 61000-6-3, EN 62368-1, EN 300 328,
+Harmonised standards: EN 55032, EN 55035, EN 62368-1, EN 300 328,
 EN 301 489-1, EN 301 489-17, EN IEC 63000
 
 ## Features
