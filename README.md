@@ -95,7 +95,7 @@ OpenTherm Gateway joins Home Assistant over the native ESPHome API (same as the 
 | **Power** | 85–265 V AC or 24 V DC | 24 VDC only | 85–265 V AC or 24 V DC |
 | **Firmware** | ESPHome pre‑installed; runs standalone & offline | ESPHome pre‑installed | ESPHome pre‑installed |
 
-> **OpenTherm relay note:** from serial OTGW-R1-2627 the relay output is separated from the mains primary by reinforced insulation. Serials OTGW-R1-2618-xxxx (first batch, 10 units) stay basic insulation and may connect C/NC only to the same mains as L/N, or to SELV/LPS. There is no REV2. See the [OpenTherm Gateway README](./OpenthermGateway/).
+> **OpenTherm relay note:** from serial OTGW-R1-2627 the relay output is separated from the mains primary by reinforced insulation. Serials OTGW-R1-2618-xxxx (first batch, 10 units) stay basic insulation and may connect C/NC only to the same mains as L/N, or to SELV/LPS. See the [OpenTherm Gateway README](./OpenthermGateway/).
 
 ### Module Overview
 
