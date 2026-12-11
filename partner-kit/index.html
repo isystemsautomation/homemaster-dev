@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeMaster Partner Kit</title>
+<style>
+:root {
+  --text:#0f172a;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --brand:#2563eb;
+  --brand-hover:#1d4ed8;
+  --warn-bg:#fff7ed;
+  --warn:#9a3412;
+  --font:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+* { box-sizing:border-box; }
+html { overflow-x:hidden; }
+body {
+  margin:0;
+  color:var(--text);
+  background:#f8fafc;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.45;
+}
+main {
+  max-width:60rem;
+  margin:0 auto;
+  padding:1.25rem 1rem 2.5rem;
+}
+h1 { font-size:1.75rem; line-height:1.2; margin:0 0 .5rem; }
+h2 { font-size:1.2rem; margin:1.75rem 0 .6rem; }
+p { margin:.5rem 0; }
+.lead { max-width:42rem; color:var(--text); }
+.downloads {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  margin:1rem 0 1.25rem;
+}
+.btn {
+  flex:1 1 16rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.75rem;
+  padding:.85rem 1rem;
+  background:var(--brand);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  border-radius:12px;
+}
+.btn:hover { background:var(--brand-hover); }
+.btn span {
+  font-weight:650;
+  font-size:.85rem;
+  background:rgba(255,255,255,.18);
+  border-radius:999px;
+  padding:.15rem .55rem;
+  white-space:nowrap;
+}
+a { color:var(--brand); overflow-wrap:anywhere; }
+.note { color:var(--muted); font-size:.95rem; }
+.wrap { overflow-x:auto; }
+table {
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+th, td {
+  text-align:left;
+  vertical-align:top;
+  padding:.65rem .7rem;
+  border-bottom:1px solid var(--border);
+}
+th { font-size:.8rem; color:var(--muted); font-weight:700; }
+tr:last-child td { border-bottom:0; }
+.links { display:flex; flex-wrap:wrap; gap:.35rem .7rem; }
+.links a { white-space:normal; }
+tr.unreleased td { background:var(--warn-bg); }
+.mark {
+  display:inline-block;
+  margin-top:.25rem;
+  color:var(--warn);
+  font-size:.85rem;
+}
+.claims {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:.9rem 1rem;
+}
+footer {
+  margin-top:2rem;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:.9rem;
+}
+footer p { margin:.2rem 0; }
+@media (max-width:640px) {
+  h1 { font-size:1.45rem; }
+  .wrap { overflow-x:visible; }
+  table, thead, tbody, tr, th, td { display:block; width:auto; }
+  thead {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+  }
+  tr {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin:0 0 .75rem;
+    padding:.35rem .75rem .6rem;
+  }
+  td { border:0; padding:.45rem 0; }
+  td::before {
+    content:attr(data-label);
+    display:block;
+    font-size:.75rem;
+    font-weight:700;
+    color:var(--muted);
+    margin-bottom:.15rem;
+  }
+  tr.unreleased { background:var(--warn-bg); }
+  tr.unreleased td { background:transparent; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>HomeMaster Partner Kit</h1>
+  <p class="lead">Product descriptions, specifications, photos and documentation for partners to use on their own sites and in their own materials.</p>
+  <div class="downloads">
+    <a class="btn" href="homemaster-partner-kit-2026.09.zip">Whole kit (ZIP)<span>12.8 MB</span></a>
+    <a class="btn" href="HomeMaster_Catalogue.pdf">Catalogue (PDF)<span>2.8 MB</span></a>
+  </div>
+  <p class="note"><a href="index.csv">index.csv</a> lists every product code, name, GTIN, folder and shop URL.</p>
+
+  <h2>Products</h2>
+  <div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Text and specs</th>
+        <th>doc</th>
+        <th>images</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/aio-422-r1-analog-io-rtd-735">AIO-422-R1</a></td>
+      <td data-label="Name">HomeMaster AIO-422-R1 — Analog I/O &amp; RTD Module, 4 Inputs, Modbus</td>
+      <td data-label="Text and specs"><span class="links"><a href="AIO-422-R1/description-short.md">description-short.md</a> <a href="AIO-422-R1/description-long.md">description-long.md</a> <a href="AIO-422-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="AIO-422-R1/doc/Datasheet_AIO-422-R1.pdf">Datasheet_AIO-422-R1.pdf</a> <a href="AIO-422-R1/doc/DoC_AIO-422-R1.pdf">DoC_AIO-422-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="AIO-422-R1/images/01-main.webp">01-main.webp</a> <a href="AIO-422-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="AIO-422-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="AIO-422-R1/images/04-listing-3.webp">04-listing-3.webp</a> <a href="AIO-422-R1/images/05-package.webp">05-package.webp</a> <a href="AIO-422-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="AIO-422-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/alm-173-r1-alarm-systems-733">ALM-173-R1</a></td>
+      <td data-label="Name">HomeMaster ALM-173-R1 — 17-Zone Modbus Alarm Module, DIN-Rail</td>
+      <td data-label="Text and specs"><span class="links"><a href="ALM-173-R1/description-short.md">description-short.md</a> <a href="ALM-173-R1/description-long.md">description-long.md</a> <a href="ALM-173-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="ALM-173-R1/doc/Datasheet_ALM-173-R1.pdf">Datasheet_ALM-173-R1.pdf</a> <a href="ALM-173-R1/doc/DoC_ALM-173-R1.pdf">DoC_ALM-173-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="ALM-173-R1/images/01-main.webp">01-main.webp</a> <a href="ALM-173-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="ALM-173-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="ALM-173-R1/images/04-listing-3.webp">04-listing-3.webp</a> <a href="ALM-173-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="ALM-173-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr class="unreleased">
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/dim-420-r1-ac-dimmer-module-736">DIM-420-R1</a> <strong class="mark">Not released — do not offer for sale</strong></td>
+      <td data-label="Name">HomeMaster DIM-420-R1 — Modbus AC Dimmer, 2-Channel MOSFET</td>
+      <td data-label="Text and specs"><span class="links"><a href="DIM-420-R1/description-short.md">description-short.md</a> <a href="DIM-420-R1/description-long.md">description-long.md</a> <a href="DIM-420-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="DIM-420-R1/doc/Datasheet_DIM-420-R1.pdf">Datasheet_DIM-420-R1.pdf</a> <a href="DIM-420-R1/doc/DoC_DIM-420-R1.pdf">DoC_DIM-420-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="DIM-420-R1/images/01-main.webp">01-main.webp</a> <a href="DIM-420-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="DIM-420-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="DIM-420-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="DIM-420-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/dio-430-r1-relay-module-58">DIO-430-R1</a></td>
+      <td data-label="Name">HomeMaster DIO-430-R1 — Modbus Relay Module, 3x16A, 4 Digital Inputs</td>
+      <td data-label="Text and specs"><span class="links"><a href="DIO-430-R1/description-short.md">description-short.md</a> <a href="DIO-430-R1/description-long.md">description-long.md</a> <a href="DIO-430-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="DIO-430-R1/doc/Datasheet_DIO-430-R1.pdf">Datasheet_DIO-430-R1.pdf</a> <a href="DIO-430-R1/doc/DoC_DIO-430-R1.pdf">DoC_DIO-430-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="DIO-430-R1/images/01-main.webp">01-main.webp</a> <a href="DIO-430-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="DIO-430-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="DIO-430-R1/images/04-listing-3.webp">04-listing-3.webp</a> <a href="DIO-430-R1/images/05-package.webp">05-package.webp</a> <a href="DIO-430-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="DIO-430-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/enm-223-r1-energy-metering-737">ENM-223-R1</a></td>
+      <td data-label="Name">HomeMaster ENM-223-R1 — 3-Phase Energy Meter, Modbus, DIN-Rail</td>
+      <td data-label="Text and specs"><span class="links"><a href="ENM-223-R1/description-short.md">description-short.md</a> <a href="ENM-223-R1/description-long.md">description-long.md</a> <a href="ENM-223-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="ENM-223-R1/doc/Datasheet_ENM-223-R1.pdf">Datasheet_ENM-223-R1.pdf</a> <a href="ENM-223-R1/doc/DoC_ENM-223-R1.pdf">DoC_ENM-223-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="ENM-223-R1/images/01-main.webp">01-main.webp</a> <a href="ENM-223-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="ENM-223-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="ENM-223-R1/images/04-listing-3.webp">04-listing-3.webp</a> <a href="ENM-223-R1/images/05-package.webp">05-package.webp</a> <a href="ENM-223-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="ENM-223-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/esp32-microplc-56">MicroPLC</a></td>
+      <td data-label="Name">HomeMaster MicroPLC — ESP32 DIN-Rail Controller, Modbus, ESPHome</td>
+      <td data-label="Text and specs"><span class="links"><a href="MicroPLC/description-short.md">description-short.md</a> <a href="MicroPLC/description-long.md">description-long.md</a> <a href="MicroPLC/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="MicroPLC/doc/Datasheet_MicroPLC.pdf">Datasheet_MicroPLC.pdf</a> <a href="MicroPLC/doc/DoC_MicroPLC.pdf">DoC_MicroPLC.pdf</a> <a href="MicroPLC/doc/PSTI_MicroPLC.pdf">PSTI_MicroPLC.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="MicroPLC/images/01-main.webp">01-main.webp</a> <a href="MicroPLC/images/02-listing-1.webp">02-listing-1.webp</a> <a href="MicroPLC/images/03-listing-2.webp">03-listing-2.webp</a> <a href="MicroPLC/images/04-listing-3.webp">04-listing-3.webp</a> <a href="MicroPLC/images/06-dimensions.webp">06-dimensions.webp</a> <a href="MicroPLC/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/esp32-miniplc-55">MiniPLC</a></td>
+      <td data-label="Name">HomeMaster MiniPLC — ESP32 DIN-Rail PLC, Modbus, Ethernet, ESPHome</td>
+      <td data-label="Text and specs"><span class="links"><a href="MiniPLC/description-short.md">description-short.md</a> <a href="MiniPLC/description-long.md">description-long.md</a> <a href="MiniPLC/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="MiniPLC/doc/Datasheet_MiniPLC.pdf">Datasheet_MiniPLC.pdf</a> <a href="MiniPLC/doc/DoC_MiniPLC.pdf">DoC_MiniPLC.pdf</a> <a href="MiniPLC/doc/Manual_MiniPLC.pdf">Manual_MiniPLC.pdf</a> <a href="MiniPLC/doc/PSTI_MiniPLC.pdf">PSTI_MiniPLC.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="MiniPLC/images/01-main.webp">01-main.webp</a> <a href="MiniPLC/images/02-listing-1.webp">02-listing-1.webp</a> <a href="MiniPLC/images/03-listing-2.webp">03-listing-2.webp</a> <a href="MiniPLC/images/04-listing-3.webp">04-listing-3.webp</a> <a href="MiniPLC/images/06-dimensions.webp">06-dimensions.webp</a> <a href="MiniPLC/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/opentherm-gateway-59">OpenthermGateway</a></td>
+      <td data-label="Name">HomeMaster OpenTherm Gateway — ESPHome Smart Boiler Control</td>
+      <td data-label="Text and specs"><span class="links"><a href="OpenthermGateway/description-short.md">description-short.md</a> <a href="OpenthermGateway/description-long.md">description-long.md</a> <a href="OpenthermGateway/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="OpenthermGateway/doc/Datasheet_OpenthermGateway.pdf">Datasheet_OpenthermGateway.pdf</a> <a href="OpenthermGateway/doc/DoC_OpenthermGateway.pdf">DoC_OpenthermGateway.pdf</a> <a href="OpenthermGateway/doc/Manual_OTGW.pdf">Manual_OTGW.pdf</a> <a href="OpenthermGateway/doc/PSTI_OpenthermGateway.pdf">PSTI_OpenthermGateway.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="OpenthermGateway/images/01-main.webp">01-main.webp</a> <a href="OpenthermGateway/images/02-listing-1.webp">02-listing-1.webp</a> <a href="OpenthermGateway/images/03-listing-2.webp">03-listing-2.webp</a> <a href="OpenthermGateway/images/04-listing-3.webp">04-listing-3.webp</a> <a href="OpenthermGateway/images/06-dimensions.webp">06-dimensions.webp</a> <a href="OpenthermGateway/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/rgb-621-r1-rgbcct-module-57">RGB-621-R1</a></td>
+      <td data-label="Name">HomeMaster RGB-621-R1 — Modbus RGBCCT LED Controller, 5 Channels</td>
+      <td data-label="Text and specs"><span class="links"><a href="RGB-621-R1/description-short.md">description-short.md</a> <a href="RGB-621-R1/description-long.md">description-long.md</a> <a href="RGB-621-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="RGB-621-R1/doc/Datasheet_RGB-621-R1.pdf">Datasheet_RGB-621-R1.pdf</a> <a href="RGB-621-R1/doc/DoC_RGB-621-R1.pdf">DoC_RGB-621-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="RGB-621-R1/images/01-main.webp">01-main.webp</a> <a href="RGB-621-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="RGB-621-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="RGB-621-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="RGB-621-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/str-3221-r1-stair-leds-module-66">STR-3221-R1</a></td>
+      <td data-label="Name">HomeMaster STR-3221-R1 — Smart Stair Lighting Module, 32 Steps</td>
+      <td data-label="Text and specs"><span class="links"><a href="STR-3221-R1/description-short.md">description-short.md</a> <a href="STR-3221-R1/description-long.md">description-long.md</a> <a href="STR-3221-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="STR-3221-R1/doc/Datasheet_STR-3221-R1.pdf">Datasheet_STR-3221-R1.pdf</a> <a href="STR-3221-R1/doc/DoC_STR-3221-R1.pdf">DoC_STR-3221-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="STR-3221-R1/images/01-main.webp">01-main.webp</a> <a href="STR-3221-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="STR-3221-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="STR-3221-R1/images/04-listing-3.webp">04-listing-3.webp</a> <a href="STR-3221-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="STR-3221-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+<tr>
+      <td data-label="Code"><a href="https://www.home-master.eu/shop/wld-521-r1-water-meter-leak-1035">WLD-521-R1</a></td>
+      <td data-label="Name">HomeMaster WLD-521-R1 — Water Leak Detector &amp; Flow Meter, Modbus</td>
+      <td data-label="Text and specs"><span class="links"><a href="WLD-521-R1/description-short.md">description-short.md</a> <a href="WLD-521-R1/description-long.md">description-long.md</a> <a href="WLD-521-R1/specs.csv">specs.csv</a></span></td>
+      <td data-label="doc"><span class="links"><a href="WLD-521-R1/doc/Datasheet_WLD-521-R1.pdf">Datasheet_WLD-521-R1.pdf</a> <a href="WLD-521-R1/doc/DoC_WLD-521-R1.pdf">DoC_WLD-521-R1.pdf</a></span></td>
+      <td data-label="images"><span class="links"><a href="WLD-521-R1/images/01-main.webp">01-main.webp</a> <a href="WLD-521-R1/images/02-listing-1.webp">02-listing-1.webp</a> <a href="WLD-521-R1/images/03-listing-2.webp">03-listing-2.webp</a> <a href="WLD-521-R1/images/04-listing-3.webp">04-listing-3.webp</a> <a href="WLD-521-R1/images/05-package.webp">05-package.webp</a> <a href="WLD-521-R1/images/06-dimensions.webp">06-dimensions.webp</a> <a href="WLD-521-R1/images/07-block-diagram.webp">07-block-diagram.webp</a></span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Claims</h2>
+  <div class="claims">
+    <p><a href="claims-notice.md">claims-notice.md</a> — read this before publishing anything about the products.</p>
+  </div>
+
+  <footer>
+    <p>ISYSTEMS AUTOMATION S.R.L.</p>
+    <p><a href="https://www.home-master.eu/">www.home-master.eu</a></p>
+    <p>HomeMaster® EUTM 019082911</p>
+  </footer>
+</main>
+</body>
+</html>
