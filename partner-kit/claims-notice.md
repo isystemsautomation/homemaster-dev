@@ -31,3 +31,7 @@ this repository is the authoritative product description.
 
 Registered EU trade mark EUTM 019082911 (ISYSTEMS AUTOMATION S.R.L.). Use only on
 product listings and packaging for genuine modules — not as your own brand name.
+
+The specification tables inside each datasheet Word file are generated from
+`content/specs/<MODULE>.yaml` at build time and overwritten on every run. If you
+translate the file, do not keep edits to those tables: the next build reverts them.
