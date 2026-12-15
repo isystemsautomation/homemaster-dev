@@ -100,7 +100,7 @@ Any standard Modbus RTU slave device can also be connected. Refer to each module
 | DIN width | 9 modules (≈ 158 mm) |
 | Mounting | 35 mm DIN rail |
 | Enclosure | PC/ABS industrial enclosure |
-| Terminal type | Fixed PCB screw terminals, 5.08 mm pitch |
+| Terminal type | Fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
 | Net weight | 515 g |
@@ -450,7 +450,7 @@ components continue to work over Ethernet without changes. (Factory firmware
 
 ### 4.2 Connectors & terminal map
 
-- Terminal type: fixed PCB screw terminals, 5.08 mm pitch — not pluggable.
+- Terminal type: fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch — not pluggable.
 - Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper (within the terminal part rating).
 - Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
 - All wiring terminals must be protected against accidental contact by an insulating front plate, wiring duct, or terminal cover. **Exposed live terminals are not permitted.**
