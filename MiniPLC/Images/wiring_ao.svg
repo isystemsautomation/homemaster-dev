@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MiniPLC — analog output 0–10 V</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">Bottom row, positions 6 and 7. One output.</text>
+  <rect x="60" y="126" width="1080" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="126" width="1080" height="44" rx="10" fill="#0B5ED7"/>
+  <rect x="60" y="156" width="1080" height="14" fill="#0B5ED7"/>
+  <text x="84" y="156" font-size="16" font-weight="600" fill="#FFFFFF">0–10 V to a drive or actuator</text>
+  <rect x="740" y="206" width="240" height="110" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="860" y="251" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">VFD, valve actuator</text>
+  <text x="860" y="273" font-size="14" fill="#5B667A" text-anchor="middle">or controller</text>
+  <text x="730" y="232" font-size="15" fill="#0B5ED7" text-anchor="end" font-weight="600">0–10 V in</text>
+  <text x="730" y="280" font-size="15" fill="#5B667A" text-anchor="end" font-weight="600">0 V</text>
+  <rect x="300" y="356" width="124" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="334" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M329 380 H339" stroke="#5B667A" stroke-width="2"/>
+  <text x="334" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">AO</text>
+  <text x="334" y="430" font-size="14" fill="#5B667A" text-anchor="middle">6</text>
+  <circle cx="390" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M385 380 H395" stroke="#5B667A" stroke-width="2"/>
+  <text x="390" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">GND</text>
+  <text x="390" y="430" font-size="14" fill="#5B667A" text-anchor="middle">7</text>
+  <path d="M334 380 V240 H740" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M390 380 V288 H740" fill="none" stroke="#5B667A" stroke-width="3"/>
+  <text x="300" y="474" font-size="15" fill="#0B1220">AO to the drive's reference input, GND to its 0 V.</text>
+  <text x="300" y="498" font-size="14" fill="#5B667A">Twisted pair for long runs; one pair per output.</text>
+  <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="84" y="620" font-size="15" fill="#0B1220">12-bit MCP4725 with an op-amp output stage. The output is a reference signal, not a supply.</text>
+  <text x="84" y="644" font-size="14" fill="#5B667A">Keep the pair away from power switching and motor cables. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
+  <text x="1140" y="700" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster MiniPLC · wiring</text>
+</svg>

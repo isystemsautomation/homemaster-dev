@@ -305,11 +305,11 @@ You can add automations in ESPHome or Home Assistant to assign actions
 #### OpenTherm cable
 - Construction: twisted pair.
 - Overall shield recommended in cabinets or high-EMI environments.
-- Recommended types: `J-Y(ST)Y 2×2×0.5 mm²` or `LI2YCY PiMF 2×2×0.50`.
+- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
 
 #### 1-Wire cable
 - Recommended: shielded 3-core (+5V / DATA / GND).
-- High-EMI or long runs: shielded pairs + overall shield (e.g., `LI2YCY PiMF 2×2×0.50`).
+- High-EMI or long runs: shielded pairs with an overall shield.
 - Topology: **daisy-chain (bus) only** — star wiring is not supported.
 - Keep sensor stubs ≤ 0.5 m.
 - Maximum total bus length: **100 m** (standard DS18B20 with external power).

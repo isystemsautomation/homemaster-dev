@@ -134,18 +134,22 @@ This section applies to **Analog (0–10 V)**, **Temperature (RTD / 1-Wire)**, a
 #### Analog (0–10 V) Cable
 
 - Construction: twisted pair (Signal + GND) per channel.
-- Shielding: overall shield (standard) or individually shielded pairs (high-EMI).
-- Examples: `J-Y(ST)Y` (overall shield) or `LI2YCY PiMF` (shielded twisted pairs).
+- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+- Shielding: overall shield in a cabinet; individually shielded pairs in high-EMI installations.
+- Bond the shield at the PLC end only — see Shield Grounding below.
 
 #### RTD (PT100 / PT1000) Cable
 
-- Recommended: shielded multi-core for 2/3-wire; shielded pairs for best accuracy (4-wire).
-- Examples: `J-Y(ST)Y` (overall shield) or `LI2YCY PiMF 2×2×0.50` for 4-wire.
+- Construction: shielded multi-core for 2- and 3-wire; a shielded pair per lead pair for 4-wire.
+- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+- In 2-wire mode the lead resistance is added to the measurement: keep the run short, or use 3- or 4-wire.
+- Shielding: overall shield; individually shielded pairs where accuracy matters.
 
 #### 1-Wire (DS18B20) Cable
 
-- Recommended: shielded 3-core (+5 V / DATA / GND) for typical installations.
-- High-EMI / long runs: shielded pairs + overall shield (e.g. `LI2YCY PiMF 2×2×0.50`).
+- Construction: shielded 3-core (+5 V / DATA / GND).
+- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+- High-EMI or long runs: shielded pairs with an overall shield.
 - Topology: **daisy-chain (bus) only** — star wiring is not supported.
 - Keep sensor stubs ≤ **0.5 m**.
 - Maximum total bus length: **100 m** (DS18B20 with external power).
@@ -185,9 +189,9 @@ This section applies to **Analog (0–10 V)**, **Temperature (RTD / 1-Wire)**, a
 | 24 V DC | V+ / 0V | 24 V DC nominal |
 | AC Mains | L / N | 85–265 V AC, 47–63 Hz |
 
-| 24 V DC Input | 230 V AC Input |
-|:---:|:---:|
-| ![24V DC wiring](https://config.home-master.eu/MiniPLC/Images/wiring_ps_dc.png)<br>*Connect + to V+, − to 0V.* | ![230V AC wiring](https://config.home-master.eu/MiniPLC/Images/wiring_ps_ac1.png)<br>*Connect Live to L, Neutral to N.* |
+![Power input](https://config.home-master.eu/MiniPLC/Images/wiring_power.png)
+
+*24 V DC to V+ and 0V, or 85–265 V AC to L and N. Connect one supply only.*
 
 Typical operating current: 150 mA @ 24 V DC (≈ 3.6 W), measured.
 Upstream protection: external T0.5 A fuse or 0.5 A breaker on V+.
@@ -197,9 +201,9 @@ Upstream protection: external T0.5 A fuse or 0.5 A breaker on V+.
 
 #### Digital Input Wiring
 
-| Dry contact | Shared common |
-|:---:|:---:|
-| ![DI wiring 1](https://config.home-master.eu/MiniPLC/Images/wiring_DI_2.png)<br>*Dry-contact wiring to DI inputs.* | ![DI wiring 2](https://config.home-master.eu/MiniPLC/Images/wiring_DI_3.png)<br>*Shared common wiring approach.* |
+![Digital inputs](https://config.home-master.eu/MiniPLC/Images/wiring_di.png)
+
+*One potential-free contact per input, or several inputs with a common return to the module.*
 
 #### Relay Output Wiring
 
@@ -211,17 +215,17 @@ Upstream protection: external T0.5 A fuse or 0.5 A breaker on V+.
 >
 > Capacitor motors: see [Safety](#51-safety-read-before-wiring).
 
-![Relay wiring](https://config.home-master.eu/MiniPLC/Images/wiring_relays1.png)
+![Relay outputs](https://config.home-master.eu/MiniPLC/Images/wiring_relay.png)
 
-*Example wiring using NO and NC relay contacts. Each relay exposes COM / NO / NC.*
+*A load up to 3 A on the contact, or a contactor coil when the load is larger or inductive.*
 
 For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or flyback diodes).
 
 #### Analog Input Wiring (0–10 V)
 
-![AI wiring](https://config.home-master.eu/MiniPLC/Images/wiring_ai1.png)
+![Analog inputs](https://config.home-master.eu/MiniPLC/Images/wiring_ai.png)
 
-*Multiple 0–10 V sensors with shared 0 V/GND reference.*
+*One 0–10 V sensor, or several sensors sharing the single GND.*
 
 - Reference: connect sensor 0 V to AI GND.
 - Use a twisted pair (Signal + GND) for long runs.
@@ -229,26 +233,26 @@ For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or fl
 
 #### Analog Output Wiring (0–10 V)
 
-![AO wiring](https://config.home-master.eu/MiniPLC/Images/wiring_ao1.png)
+![Analog output](https://config.home-master.eu/MiniPLC/Images/wiring_ao.png)
 
-*0–10 V analog output to external device (VFD, valve actuator, controller).*
+*0–10 V output to a drive or actuator, AO and GND as one pair.*
 
 - Use a twisted pair (AO + AO GND) for long runs.
 - Keep AO wiring away from power switching and motor cables.
 
 #### RTD Sensor Wiring (PT100 / PT1000)
 
-| 2-wire | 3-wire | 4-wire |
-|:---:|:---:|:---:|
-| ![RTD 2-wire](https://config.home-master.eu/MiniPLC/Images/wiring_rtd1.png) | ![RTD 3-wire](https://config.home-master.eu/MiniPLC/Images/wiring_rtd2.png) | ![RTD 4-wire](https://config.home-master.eu/MiniPLC/Images/wiring_rtd4.png) |
+![RTD inputs](https://config.home-master.eu/MiniPLC/Images/wiring_rtd.png)
+
+*2-wire, 3-wire and 4-wire PT100 or PT1000 on one channel.*
 
 The sensor type (PT100 vs PT1000) and wiring mode (2/3/4-wire) are selected by on-board jumpers J-RTD/1 and J-RTD/2 — see [RTD Jumper Configuration](#rtd-jumper-configuration) below.
 
 #### 1-Wire Sensor Wiring
 
-![1-Wire wiring](https://config.home-master.eu/MiniPLC/Images/wiring_1wire2.png)
+![1-Wire bus](https://config.home-master.eu/MiniPLC/Images/wiring_1wire.png)
 
-*Daisy-chain DS18B20 sensors with +5 V / DATA / GND. Stubs ≤ 0.5 m.*
+*Daisy-chained DS18B20 sensors on one bus, with stubs of 0.5 m or less.*
 
 > ⚠️ **One sensor per bus by default.** The shipped configuration does not pin sensor addresses. With multiple sensors on the same 1-Wire bus, ESPHome reads the first sensor it discovers — assignment is non-deterministic across reboots. For multiple sensors per bus, set explicit `address:` values in YAML (visible in ESPHome logs at boot).
 
@@ -284,9 +288,9 @@ All HomeMaster controllers and modules share the same RS-485 front end.
 - Bond the cable shield to cabinet PE at one end only. Never land a shield on A, B or COM.
 - Where the bus crosses into a different electrical installation with its own earthing reference — a utility or billing meter, another building, another cabinet's PE system — fit an external galvanic RS-485 isolator at that boundary. The on-board components are transient protection, not isolation, and will not survive a sustained ground-potential difference.
 
-| Two-wire bus | Termination |
-|:---:|:---:|
-| ![RS-485 wiring 1](https://config.home-master.eu/MiniPLC/Images/wiring_rs485_1.png)<br>*Connect A, B, and COM to the bus.* | ![RS-485 wiring 2](https://config.home-master.eu/MiniPLC/Images/wiring_rs485_2.png)<br>*120 Ω termination only at the two physical ends.* |
+![RS-485 bus](https://config.home-master.eu/MiniPLC/Images/wiring_rs485.png)
+
+*Modbus RTU on one twisted pair plus COM, with 120 Ω only at the two ends of the bus.*
 
 #### GPIO map
 
