@@ -839,13 +839,28 @@ See [§10.2 Flashing](#102-flashing-usb-c) and [§12 Downloads](#12-downloads--r
 
 ## Open Source & Licensing
 
-This project uses a hybrid licensing model.
+HomeMaster is published under more than one licence, because the parts have
+different origins. The table says which licence covers what, and where the terms
+are.
 
-**Hardware** — schematics, PCB layouts, BOMs: **CERN-OHL-W v2** ([`Schematics/LICENSE`](https://config.home-master.eu/ALM-173-R1/Schematics/LICENSE))
+| What | Licence | Terms |
+|---|---|---|
+| Hardware design — schematics, PCB layout, BOM | CERN-OHL-W v2 | [`Schematics/LICENSE`](Schematics/LICENSE) · [about the licence](https://opensource.org/license/cern-ohl-w) |
+| Our ESPHome configuration — `default_alm_173_r1_plc.yaml`, `default_alm_173_r1_plc_lite.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
 
-**Firmware & ESPHome integration** — firmware, ESPHome configs, software: **MIT License** ([`Firmware/LICENSE`](Firmware/LICENSE))
+### Home Assistant
 
-This ensures full compatibility with ESPHome and Home Assistant while protecting hardware designs. See LICENSE files in each directory for full terms.
+Home Assistant is licensed under the
+[Apache License 2.0](https://home-assistant.io/developers/license/). We do not
+redistribute any Home Assistant code. The module talks to Home Assistant over
+the ESPHome native API, which is an interface, not a copy.
+
+### Trademarks
+
+HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION
+S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their
+respective projects; naming them here describes compatibility and claims no
+endorsement.
 
 ---
 

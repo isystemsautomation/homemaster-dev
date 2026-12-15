@@ -1722,16 +1722,46 @@ compatibility reference only.
 <a id="license"></a>
 ## 13. License
 
-This project uses a hybrid licensing model.
+HomeMaster is published under more than one licence, because the parts have
+different origins. The table says which licence covers what, and where the terms
+are.
 
-### 13.1 Hardware
-Hardware designs (schematics, PCB layouts, BOMs) are licensed under **CERN-OHL-W v2**.
+| What | Licence | Terms |
+|---|---|---|
+| Hardware design — schematics, PCB layout, BOM | CERN-OHL-W v2 | [`Schematics/LICENSE`](Schematics/LICENSE) · [about the licence](https://opensource.org/license/cern-ohl-w) |
+| Our ESPHome configuration — `opentherm.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
+| The compiled firmware images — `homemaster-opentherm-firmware.ota.bin` | GPL-3.0 | [`Firmware/LICENSE.esphome-gpl-3.0`](Firmware/LICENSE.esphome-gpl-3.0) · [full text](https://www.gnu.org/licenses/gpl-3.0.en.html) |
 
-### 13.2 Firmware & ESPHome integration
-All firmware, ESPHome configurations, and software components are licensed under the **MIT License**.
+### Why the firmware images are GPL-3.0 and the YAML is not
 
-This ensures full compatibility with ESPHome and Home Assistant while protecting hardware designs.
-See LICENSE files in each directory for full terms.
+The images are built with [ESPHome](https://github.com/esphome/esphome).
+[ESPHome's licence](https://github.com/esphome/esphome/blob/dev/LICENSE) splits
+the project by language: the C++ runtime — the code that is compiled into the
+binary — is GPL-3.0, while the Python tooling is MIT.
+
+A compiled image therefore contains GPL-3.0 code, and we distribute it under
+GPL-3.0. Our own configuration is a separate work: the YAML files in
+`Firmware/` stay MIT, and you may take them, change them and build your own
+image on those terms.
+
+**Corresponding source.** The images published here were built with ESPHome
+`2026.7.0` from the YAML in this folder. ESPHome's own source is at
+<https://github.com/esphome/esphome>. We hold no private patches to ESPHome —
+the image is stock ESPHome plus the configuration published beside it.
+
+### Home Assistant
+
+Home Assistant is licensed under the
+[Apache License 2.0](https://home-assistant.io/developers/license/). We do not
+redistribute any Home Assistant code. The module talks to Home Assistant over
+the ESPHome native API, which is an interface, not a copy.
+
+### Trademarks
+
+HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION
+S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their
+respective projects; naming them here describes compatibility and claims no
+endorsement.
 
 Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
 

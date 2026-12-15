@@ -978,23 +978,28 @@ For modifying or rebuilding the firmware.
 
 # 10. Open Source & Licensing
 
-Licensing
+HomeMaster is published under more than one licence, because the parts have
+different origins. The table says which licence covers what, and where the terms
+are.
 
-This project uses a hybrid licensing model.
+| What | Licence | Terms |
+|---|---|---|
+| Hardware design — schematics, PCB layout, BOM | CERN-OHL-W v2 | [`Schematics/LICENSE`](Schematics/LICENSE) · [about the licence](https://opensource.org/license/cern-ohl-w) |
+| Our ESPHome configuration — `default_rgb_621_r1_plc.yaml`, `default_rgb_621_r1_plc_full.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
 
-Hardware
+### Home Assistant
 
-Hardware designs (schematics, PCB layouts, BOMs) are licensed under:
-CERN-OHL-W v2
+Home Assistant is licensed under the
+[Apache License 2.0](https://home-assistant.io/developers/license/). We do not
+redistribute any Home Assistant code. The module talks to Home Assistant over
+the ESPHome native API, which is an interface, not a copy.
 
-Firmware & ESPHome Integration
+### Trademarks
 
-All firmware, ESPHome configurations, and software components are licensed under:
-MIT License
-
-This ensures full compatibility with ESPHome and Home Assistant while protecting hardware designs.
-
-See LICENSE files in each directory for full terms.
+HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION
+S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their
+respective projects; naming them here describes compatibility and claims no
+endorsement.
 
 ---
 
