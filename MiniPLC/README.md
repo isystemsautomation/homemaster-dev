@@ -1,12 +1,16 @@
-# HomeMaster MiniPLC
-
 <a href="https://devices.esphome.io/devices/homemaster-miniplc/"><img src="https://media.esphome.io/made-for-esphome/made-for-esphome-black-on-white.svg" alt="Made for ESPHome" height="28"></a>
+
+# MiniPLC — ESP32 DIN-Rail Controller with Onboard I/O
+
+The flagship HomeMaster controller: relays, digital inputs, 0–10 V analog in and out, RTD and 1-Wire on the board, plus an RS-485 Modbus RTU master for the HomeMaster expansion range. ESPHome is pre-installed — the controller runs the logic, Home Assistant provides dashboards and history.
 
 ![Device](https://config.home-master.eu/MiniPLC/Images/MiniPLC.png)
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-## Description
+**Document map:** [1. Overview](#1-overview) · [2. Features](#2-features) · [3. Specifications](#3-specifications) · [4. Hardware & Interface](#4-hardware--interface) · [5. Getting Started](#5-getting-started) · [6. Configuration](#6-configuration) · [7. Modbus Register Map](#7-modbus-register-map) · [8. ESPHome / Home Assistant Integration](#8-esphome--home-assistant-integration) · [9. Programming & Build](#9-programming--build) · [10. Maintenance & Troubleshooting](#10-maintenance--troubleshooting) · [11. Downloads & Resources](#11-downloads--resources) · [Open Source & Licensing](#open-source--licensing) · [12. Compliance & Certifications](#12-compliance--certifications) · [13. Support](#13-support)
+
+## 1. Overview
 
 The HomeMaster MiniPLC is the flagship ESP32 DIN-rail controller: rich onboard I/O (relays, DI, 0–10 V analog in/out, RTD, 1-Wire) plus an RS-485 Modbus RTU master (non-isolated) for HomeMaster expansion modules. ESPHome is pre-installed for local, offline Home Assistant integration — the controller runs the logic; HA provides dashboards and history.
 
@@ -21,73 +25,14 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - **Improv** Wi-Fi onboarding (BLE/USB); runs local and offline without cloud dependency.
 - Open hardware (**CERN-OHL-W v2**) and firmware (**MIT**) — repairable, reproducible, no vendor lock-in.
 
-## Quick Start
-
-1. Mount the device on 35 mm DIN rail inside a closed control cabinet.
-2. Connect ONE power input (24 V DC at V+/0V, OR 85–265 V AC at L/N).
-3. Wire your field signals: DI, AI, AO, RTD, 1-Wire, RS-485 — as needed.
-4. Power on, open <https://improv-wifi.com>, and provision Wi-Fi via Bluetooth (BLE) or USB (Serial).
-
-   > **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
-
-5. Within **15 minutes** of power-on, open ESPHome Device Builder → click **Take control** to import the configuration and establish the API encryption key. Then add the device in Home Assistant. See [Commissioning (firmware 1.1.0)](#commissioning-firmware-110).
-
-| Resource | Link |
-|---|---|
-| 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-miniplc-55) |
-| 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC) |
-| 📄 Datasheet (PDF) | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
-| 📘 User Manual (PDF) | [User Manual.pdf](https://config.home-master.eu/MiniPLC/Manuals/User%20Manual.pdf) |
-| 📄 UK PSTI statement (PDF) | [PSTI_MiniPLC.pdf](https://config.home-master.eu/MiniPLC/Manuals/PSTI_MiniPLC.pdf) |
-| ⚙️ Default Firmware (YAML) | [miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml) |
-| 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
-| 🔧 Schematics | [Schematics/](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC/Schematics) |
-| 🏠 Maker | [home-master.eu](https://www.home-master.eu/) |
-
-## Table of Contents
-
-- [Description](#description)
-- [Key advantages](#key-advantages)
-- [Quick Start](#quick-start)
-- [Features](#features)
-- [Compatible Expansion Modules](#compatible-expansion-modules)
-- [Electrical and Safety Notes](#electrical-and-safety-notes)
-- [Mechanical and Environmental](#mechanical-and-environmental)
-- [Installation](#installation)
-- [Cable Recommendations & Shield Grounding](#cable-recommendations--shield-grounding)
-- [Wiring](#wiring)
-- [Pinout](#pinout)
-- [Terminal Reference](#terminal-reference)
-- [LED and Button Behaviour](#led-and-button-behaviour)
-- [GPIO Map](#gpio-map)
-- [Temperature Inputs](#temperature-inputs)
-- [RTD Jumper Configuration](#rtd-jumper-configuration)
-- [Enabling RTD Sensors in YAML](#enabling-rtd-sensors-in-yaml)
-- [Enabling 1-Wire Sensors in YAML](#enabling-1-wire-sensors-in-yaml)
-- [Real-Time Clock (RTC) Battery](#real-time-clock-rtc-battery)
-- [Network Requirements](#network-requirements)
-- [Commissioning (firmware 1.1.0)](#commissioning-firmware-110)
-- [First Boot & Wi-Fi Setup](#first-boot--wi-fi-setup)
-- [USB Serial Driver & Port Access](#usb-serial-driver--port-access)
-- [Optional Ethernet (LAN8720)](#optional-ethernet-lan8720)
-- [Home Assistant Integration](#home-assistant-integration)
-- [Firmware Updates](#firmware-updates)
-- [USB recovery / factory firmware](#usb-recovery--factory-firmware)
-- [Device Behaviour Reference](#device-behaviour-reference)
-- [Troubleshooting](#troubleshooting)
-- [Entity Reference](#entity-reference)
-- [Default Firmware Configuration](#default-firmware-configuration)
-- [Support & Community](#support--community)
-- [Compliance & Certifications](#compliance--certifications)
-- [License](#license)
-
-## Features
+## 2. Features
 
 - ESP32-WROOM-32U-N16 (dual-core, 16 MB flash, Wi-Fi + Bluetooth, external antenna)
 - 4 × IEC 61131-2 compliant 24 V digital inputs (ISO1212 front-end), dry-contact (module-wetted), with PTC fuse, TVS surge and reverse-polarity protection; per-channel EMI filtering
-- 6 × SPDT mechanical relay outputs with NO / NC / COM terminals. System limit **3 A @ 250 VAC** (resistive) per channel — the board/system rating governs.
-- Relay contacts: 275 V rms metal-oxide varistor across each contact pair. Not suitable for the elevated open-contact voltage of directly connected capacitor motors — see [Electrical and Safety Notes](#electrical-and-safety-notes).
-- 4 × analog inputs 0–10 V (ADS1115, 16-bit) with op-amp buffer and scaling network
+- Digital input switching thresholds: logic 0 at 0 … 9.2 V DC, undefined at 9.2 … 15.8 V DC, logic 1 at 15.8 … 24 V DC. The inputs are sourcing and must not be used to power anything.
+- 6 × SPDT mechanical relay outputs (Hongfa HF115F/005-1ZS3) with NO / NC / COM terminals. System limit **3 A @ 250 VAC** (resistive) per channel — the board/system rating governs.
+- Relay contacts: 275 V rms metal-oxide varistor across each contact pair. Not suitable for the elevated open-contact voltage of directly connected capacitor motors — see [Safety](#51-safety-read-before-wiring).
+- 4 × analog inputs 0–10 V (ADS1115, 16-bit) with op-amp buffer and scaling network; maximum sampling rate 0.86 ksps, ESD rating 2 kV HBM / 1.5 kV CDM, with EMI and RF filtering
 - 1 × analog output 0–10 V (MCP4725, 12-bit DAC) with op-amp output stage
 - 2 × RTD inputs (PT100 / PT1000 via MAX31865) with on-board jumper configuration (J-RTD/1, J-RTD/2) for sensor type and 2/3/4-wire mode
 - 2 × 1-Wire buses (DS18B20 compatible) with auxiliary +5 V supply
@@ -106,7 +51,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - DIN-rail mounting (9 DIN modules ≈ 158 mm)
 - Modular architecture: MCU Board + Relay Board + USB Board
 
-## Compatible Expansion Modules
+### Applications
 
 The MiniPLC acts as a Modbus RTU master on its RS-485 bus. Add HomeMaster I/O modules using the standard `modbus_controller:` and pre-built `packages:` blocks from each module's repository folder.
 
@@ -123,33 +68,7 @@ The MiniPLC acts as a Modbus RTU master on its RS-485 bus. Add HomeMaster I/O mo
 
 Any standard Modbus RTU slave device can also be connected. Refer to each module's own `README.md` for register maps and the recommended YAML package import.
 
-## Electrical and Safety Notes
-
-> ⚠️ **Safety — read before installation:**
-> - **L / N terminals carry hazardous mains voltage.** Installation by qualified personnel only.
-> - **Use only ONE power input at a time** (24 V DC at V+/0V, OR 85–265 V AC at L/N). Never connect multiple power inputs simultaneously.
-> - **Disconnect all power before wiring changes.**
-> - Relay outputs are **not internally fused**. Protect every channel with an external fuse or breaker, not more than **3 A per channel**.
-> - If several channels share one common breaker, its rating is **not** the sum of the channel currents. The common device must still protect each channel — so not more than **3 A**.
-> - Loads above 3 A or inductive/high-inrush loads MUST be switched using an external contactor; the MiniPLC relay acts as a control signal.
->
-> ⚠️ **Capacitor motors (roller shutters, blinds, awnings, gate and garage tubular
-> motors) must NOT be connected directly to the relay outputs.** Each relay contact
-> carries a 275 V arc-suppression varistor. While one direction runs, the motor's
-> phase-shift capacitor raises the voltage across the open contact of the other
-> direction above 330 V; the varistor conducts continuously and is destroyed within
-> seconds, regardless of motor current. Drive such motors through an interposing
-> relay or contactor with ≥ 400 V contacts and **no RC or varistor across the
-> contacts**; the MiniPLC relay switches the interposing relay coil only. Follow the
-> motor manufacturer's rules: the same phase for UP and DOWN, never UP and DOWN
-> simultaneously, direction change through OFF with a pause of at least 0.5 s.
->
-> - Install inside a closed control cabinet only. Protect all terminals from accidental contact.
-> - **24 V DC input** is SELV (Safety Extra-Low Voltage).
-> - Follow local electrical code.
-
-## Mechanical and Environmental
-
+## 3. Specifications
 
 <!-- hm:specs:start -->
 | Specification | Details |
@@ -193,49 +112,37 @@ Any standard Modbus RTU slave device can also be connected. Refer to each module
 
 *Mechanical drawing: front and side view, dimensions in mm*
 
+### 3.4 Temperature inputs
 
-## Installation
+| Input | Sensor | Measuring range |
+|---|---|---|
+| RTD #1, RTD #2 | PT100 / PT1000 (MAX31865) | −200 … +850 °C (sensor range) |
+| 1-Wire BUS #1, #2 | DS18B20 or compatible | −55 … +125 °C; ±0.5 °C in −10 … +85 °C (DS18B20 data) |
 
-### DIN Rail Mounting
+MAX31865 front end: 15-bit ADC, nominal resolution 0.03125 °C, total accuracy not worse than 0.5 °C (0.05 % of full scale) over the operating conditions, conversion time up to 21 ms, ±45 V input protection, with fault detection for an open or shorted sensor and for out-of-range voltage.
 
-- Mount on 35 mm DIN rail. The device occupies 9 DIN modules (≈ 158 mm width).
-- Install only inside a ventilated control cabinet.
-- The cabinet must include a protective front plate covering all terminals and a closing protective door.
-- Not suitable for outdoor or exposed installation.
-
-### Opening the enclosure
-
-The white top cover is held by latches on both sides of the unit; release them and lift off the cover to access the board (RTC battery holder, RTD jumpers, microSD).
-
-### Terminal Wiring
-
-- Terminal type: fixed PCB screw terminals (DORABO DB129V-5.08 / DB129R-5.08), 5.08 mm pitch — not pluggable.
-- Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper (within the terminal part rating).
-- Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
-- All wiring terminals must be protected against accidental contact by an insulating front plate, wiring duct, or terminal cover. **Exposed live terminals are not permitted.**
-
-## Cable Recommendations & Shield Grounding
+### 3.5 Reliability & protection
 
 This section applies to **Analog (0–10 V)**, **Temperature (RTD / 1-Wire)**, and **RS-485** wiring. Use shielded, twisted constructions and bond shields correctly to reduce EMI and ground-loop issues.
 
-### General Routing Rules
+#### General Routing Rules
 
 - Route low-level signal cables (Analog / RTD / 1-Wire / RS-485) separately from mains, relay outputs, contactors, VFD motor cables, and power wiring.
 - If crossing power cables is unavoidable, cross at **90°**.
 - Keep cable runs as short as practical and avoid parallel runs with high-current conductors.
 
-### Analog (0–10 V) Cable
+#### Analog (0–10 V) Cable
 
 - Construction: twisted pair (Signal + GND) per channel.
 - Shielding: overall shield (standard) or individually shielded pairs (high-EMI).
 - Examples: `J-Y(ST)Y` (overall shield) or `LI2YCY PiMF` (shielded twisted pairs).
 
-### RTD (PT100 / PT1000) Cable
+#### RTD (PT100 / PT1000) Cable
 
 - Recommended: shielded multi-core for 2/3-wire; shielded pairs for best accuracy (4-wire).
 - Examples: `J-Y(ST)Y` (overall shield) or `LI2YCY PiMF 2×2×0.50` for 4-wire.
 
-### 1-Wire (DS18B20) Cable
+#### 1-Wire (DS18B20) Cable
 
 - Recommended: shielded 3-core (+5 V / DATA / GND) for typical installations.
 - High-EMI / long runs: shielded pairs + overall shield (e.g. `LI2YCY PiMF 2×2×0.50`).
@@ -244,23 +151,32 @@ This section applies to **Analog (0–10 V)**, **Temperature (RTD / 1-Wire)**, a
 - Maximum total bus length: **100 m** (DS18B20 with external power).
 - Maximum recommended sensors per bus: **10**.
 
-### RS-485 Cable
+#### RS-485 Cable
 
 - Construction: twisted pair for A/B.
 - Characteristic impedance: **120 Ω** recommended.
 - Shielding: overall shield in cabinets; individually shielded pairs + overall shield in high-EMI.
-- Examples: `J-Y(ST)Y 2×2×0.5 mm²` or `LI2YCY PiMF 2×2×0.50`.
+- Conductor: 0.5 mm² or larger, stranded copper.
+- Cable must meet EN 50290-2-23 or an equivalent data-cable standard.
 - Run COM to every node. Required, not optional: the RS-485 port is not galvanically isolated.
 
-### Shield Grounding
+#### Shield Grounding
 
 - Default: bond cable shields to cabinet **PE/EMC ground at the PLC end only** (single-end bonding).
 - Do not connect shields to signal terminals (AI / AO / RTD / 1-Wire / RS-485 A/B/COM).
 - If both ends are in equipotential-bonded cabinets, both-end bonding is permitted using proper 360° clamps.
 
-## Wiring
+## 4. Hardware & Interface
 
-### Power Input
+### 4.1 Diagrams & pinouts
+
+![Pinout](https://config.home-master.eu/MiniPLC/pinout.png)
+
+![MiniPLC system block diagram](https://config.home-master.eu/MiniPLC/system_block_diagram.png)
+
+*MiniPLC system block diagram — MCU, power, I/O and bus interfaces.*
+
+#### Power Input
 
 > ⚠️ **Critical:** Exactly **ONE** power input may be used at a time. V+/0V and L/N must never be connected simultaneously.
 
@@ -277,15 +193,15 @@ Typical operating current: 150 mA @ 24 V DC (≈ 3.6 W), measured.
 Upstream protection: external T0.5 A fuse or 0.5 A breaker on V+.
 
 - Internal service fuse: **1.0 A** (soldered).
-- AC input passes through an isolated AC/DC power module that generates the internal 24 V rail.
+- AC input passes through an isolated AC/DC power module (MYRRA 47156) that generates the internal 24 V rail. That module is rated 24 V, 220 mA, 5 W, 79 % efficiency at Ta +50 °C.
 
-### Digital Input Wiring
+#### Digital Input Wiring
 
 | Dry contact | Shared common |
 |:---:|:---:|
 | ![DI wiring 1](https://config.home-master.eu/MiniPLC/Images/wiring_DI_2.png)<br>*Dry-contact wiring to DI inputs.* | ![DI wiring 2](https://config.home-master.eu/MiniPLC/Images/wiring_DI_3.png)<br>*Shared common wiring approach.* |
 
-### Relay Output Wiring
+#### Relay Output Wiring
 
 > ⚠️ **External protection required:** Every relay output MUST be protected by an external fuse or circuit breaker, not more than **3 A per channel**. Relay output circuits are not internally fused.
 >
@@ -293,7 +209,7 @@ Upstream protection: external T0.5 A fuse or 0.5 A breaker on V+.
 
 > ⚠️ **Loads above 3 A or inductive / high-inrush loads** MUST be switched using an external contactor. The MiniPLC relay then drives the contactor coil, not the load directly.
 >
-> Capacitor motors: see [Electrical and Safety Notes](#electrical-and-safety-notes).
+> Capacitor motors: see [Safety](#51-safety-read-before-wiring).
 
 ![Relay wiring](https://config.home-master.eu/MiniPLC/Images/wiring_relays1.png)
 
@@ -301,7 +217,7 @@ Upstream protection: external T0.5 A fuse or 0.5 A breaker on V+.
 
 For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or flyback diodes).
 
-### Analog Input Wiring (0–10 V)
+#### Analog Input Wiring (0–10 V)
 
 ![AI wiring](https://config.home-master.eu/MiniPLC/Images/wiring_ai1.png)
 
@@ -311,7 +227,7 @@ For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or fl
 - Use a twisted pair (Signal + GND) for long runs.
 - Keep AI wiring away from relay outputs, mains, and motor cables.
 
-### Analog Output Wiring (0–10 V)
+#### Analog Output Wiring (0–10 V)
 
 ![AO wiring](https://config.home-master.eu/MiniPLC/Images/wiring_ao1.png)
 
@@ -320,7 +236,7 @@ For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or fl
 - Use a twisted pair (AO + AO GND) for long runs.
 - Keep AO wiring away from power switching and motor cables.
 
-### RTD Sensor Wiring (PT100 / PT1000)
+#### RTD Sensor Wiring (PT100 / PT1000)
 
 | 2-wire | 3-wire | 4-wire |
 |:---:|:---:|:---:|
@@ -328,7 +244,7 @@ For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or fl
 
 The sensor type (PT100 vs PT1000) and wiring mode (2/3/4-wire) are selected by on-board jumpers J-RTD/1 and J-RTD/2 — see [RTD Jumper Configuration](#rtd-jumper-configuration) below.
 
-### 1-Wire Sensor Wiring
+#### 1-Wire Sensor Wiring
 
 ![1-Wire wiring](https://config.home-master.eu/MiniPLC/Images/wiring_1wire2.png)
 
@@ -336,7 +252,7 @@ The sensor type (PT100 vs PT1000) and wiring mode (2/3/4-wire) are selected by o
 
 > ⚠️ **One sensor per bus by default.** The shipped configuration does not pin sensor addresses. With multiple sensors on the same 1-Wire bus, ESPHome reads the first sensor it discovers — assignment is non-deterministic across reboots. For multiple sensors per bus, set explicit `address:` values in YAML (visible in ESPHome logs at boot).
 
-### RS-485 / Modbus RTU
+#### RS-485 / Modbus RTU
 
 
 <!-- hm:rs485-order:begin -->
@@ -372,16 +288,166 @@ All HomeMaster controllers and modules share the same RS-485 front end.
 |:---:|:---:|
 | ![RS-485 wiring 1](https://config.home-master.eu/MiniPLC/Images/wiring_rs485_1.png)<br>*Connect A, B, and COM to the bus.* | ![RS-485 wiring 2](https://config.home-master.eu/MiniPLC/Images/wiring_rs485_2.png)<br>*120 Ω termination only at the two physical ends.* |
 
+#### GPIO map
 
-## Pinout
+All hardware-assigned GPIOs are listed below. Do not reassign reserved GPIOs in custom ESPHome YAML.
 
-![Pinout](https://config.home-master.eu/MiniPLC/pinout.png)
+| GPIO | Function | User-configurable |
+|---|---|---|
+| GPIO36 | Digital Input #1 (24 V DC, module-wetted) | No — reserved |
+| GPIO39 | Digital Input #2 (24 V DC, module-wetted) | No — reserved |
+| GPIO34 | Digital Input #3 (24 V DC, module-wetted) | No — reserved |
+| GPIO35 | Digital Input #4 (24 V DC, module-wetted) | No — reserved |
+| GPIO32 | I²C SDA — OLED, RTC, ADC, DAC, PCF8574 | No — reserved |
+| GPIO33 | I²C SCL — OLED, RTC, ADC, DAC, PCF8574 | No — reserved |
+| GPIO17 | RS-485 UART TX | No — reserved |
+| GPIO16 | RS-485 UART RX | No — reserved |
+| GPIO5 | 1-Wire Bus 1 (D1 terminal) — strapping pin, must be HIGH at boot | No — reserved |
+| GPIO4 | 1-Wire Bus 2 (D2 terminal) | No — reserved |
+| GPIO2 | Buzzer (PWM via LEDC) — strapping pin | No — reserved |
+| GPIO12 | SPI MISO — microSD + MAX31865 RTD | No — reserved |
+| GPIO13 | SPI MOSI — microSD + MAX31865 RTD | No — reserved |
+| GPIO14 | SPI SCLK — microSD + MAX31865 RTD | No — reserved |
+| GPIO15 | SPI CS — microSD | No — reserved |
+| GPIO1 | SPI CS — MAX31865 RTD #1 (TXD0 / CS_RTD1) | No — reserved |
+| GPIO3 | SPI CS — MAX31865 RTD #2 (RXD0 / CS_RTD2) | No — reserved |
+| GPIO23 | RMII MDC (Ethernet) | No — reserved (Ethernet) |
+| GPIO18 | RMII MDIO (Ethernet) | No — reserved (Ethernet) |
+| GPIO19 | RMII TXD0 (Ethernet) | No — reserved (Ethernet) |
+| GPIO22 | RMII TXD1 (Ethernet) | No — reserved (Ethernet) |
+| GPIO21 | RMII TXEN (Ethernet) | No — reserved (Ethernet) |
+| GPIO26 | RMII RXD0 (Ethernet) | No — reserved (Ethernet) |
+| GPIO25 | RMII RXD1 (Ethernet) | No — reserved (Ethernet) |
+| GPIO27 | RMII CRS_DV (Ethernet) | No — reserved (Ethernet) |
+| GPIO0 | RMII 50 MHz REF (Ethernet) — strapping pin | No — reserved (Ethernet) |
 
-![MiniPLC system block diagram](https://config.home-master.eu/MiniPLC/system_block_diagram.png)
+##### PCF8574 Mapping
 
-*MiniPLC system block diagram — MCU, power, I/O and bus interfaces.*
+**PCF8574A (I²C 0x38)** — buttons, user LEDs, and status LED
 
-## Terminal Reference
+| Pin | Signal | Function |
+|---|---|---|
+| P0 | BTN1 | Button #1 |
+| P1 | BTN2 | Button #2 |
+| P2 | BTN3 | Button #3 |
+| P3 | BTN4 | Button #4 |
+| P4 | LED1 | User LED #1 (Relay #6 control in default firmware) |
+| P5 | LED2 | User LED #2 (Relay #5 control in default firmware) |
+| P6 | LED3 | User LED #3 (Relay #4 control in default firmware) |
+| P7 | LED_STATUS | User LED U.3 (status by default, reassignable) |
+
+**PCF8574B (I²C 0x39)** — relays #1–#3 and user LEDs
+
+| Pin | Signal | Function |
+|---|---|---|
+| P0 | Relay #3 | SPDT relay output |
+| P1 | Relay #2 | SPDT relay output |
+| P2 | Relay #1 | SPDT relay output |
+| P3 | LED #2 | User LED |
+| P4 | LED #3 | User LED |
+
+> ℹ️ Relays #4, #5, #6 share PCF8574A pins P6, P5, P4 with the user LEDs U.3 / U.2 / U.1 silkscreen labels — they are the same physical signal lines driving both the relay coil and the front-panel relay-status LED.
+
+#### RTD jumper configuration
+
+> **CS pins (from MiniPLC.eprj2).** `TXD0` / `CS_RTD1` → **GPIO1** (RTD1); `RXD0` / `CS_RTD2` → **GPIO3** (RTD2). A 2026-09-17 README note that swapped these was wrong; the schematic net names and the `.eprj2` agree with GPIO1 = RTD1, GPIO3 = RTD2. Both channels ship as **PT100, 2-wire**.
+
+The MiniPLC includes **two MAX31865 RTD interface ICs** for direct connection of **PT100 and PT1000 sensors** in **2-, 3-, or 4-wire** configurations.
+
+RTD configuration jumpers sit on the **field/RTD front-end** for each channel (**J - RTD/1**, **J - RTD/2**). Each block has eight positions **J1–J8**. Factory default is **PT100** and **2-wire** on both channels. Use the table below when changing sensor type or wiring topology.
+
+![RTD jumper blocks](https://config.home-master.eu/MiniPLC/Images/jumpers.png)
+
+*RTD jumper blocks.*
+
+##### Factory configuration (as shipped)
+
+Both channels: **PT100, 2-wire**.
+
+| Jumper | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| State | **ON** | **ON** | **OFF** | **OFF** | **ON** | **ON** | **OFF** | **ON** |
+
+##### Jumper logic (per channel, J-RTD/1 and J-RTD/2)
+
+| Mode | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 |
+|---|---|---|---|---|---|---|---|---|
+| **PT100** | — | ON | OFF | — | — | ON | OFF | — |
+| **PT1000** | — | OFF | ON | — | — | OFF | ON | — |
+| **2-wire** | ON | — | — | OFF | ON | — | — | ON |
+| **3-wire** | OFF | — | — | ON | OFF | — | — | ON |
+| **4-wire** | OFF | — | — | OFF | ON | — | — | OFF |
+
+Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7** select sensor type. The full pattern must be set consistently.
+
+##### Terminal mapping (per RTD block)
+
+| Terminal | Signal |
+|---|---|
+| 1 | FORCE+ |
+| 2 | RTDIN+ |
+| 3 | RTDIN− |
+| 4 | FORCE− |
+
+##### How to change sensor type or wiring
+
+1. Power OFF the MiniPLC.
+2. Set jumpers J1–J8 per the logic table above.
+3. Update ESPHome YAML for both the sensor type and the reference resistance, and set `wires` (2, 3, or 4):
+   - **PT100** (factory jumpers): `rtd_nominal_resistance: 100 Ω` and `reference_resistance: 400 Ω`.
+   - **PT1000** (J2/J3 and J6/J7): the jumpers put 3.6 kΩ in series with the 400 Ω reference (R1 400 Ω + R2 3.6 kΩ for channel 1; R3/R4 for channel 2), so set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω`.
+4. Power ON and verify temperature readings.
+
+**Fixed by hardware:** MAX31865 IC, SPI pins, CS pins (RTD1 = GPIO1, RTD2 = GPIO3), reference resistor network, terminal order.
+
+**Configurable in YAML:** sensor type (`rtd_nominal_resistance` + matching `reference_resistance`), wiring mode (`wires: 2/3/4`), update interval, filters, alarm thresholds.
+
+#### Optional Ethernet (LAN8720)
+
+The MiniPLC has an on-board LAN8720 PHY (RMII, fixed pins) but Ethernet is **not enabled in the factory firmware** — Wi-Fi is used by default.
+
+ESPHome does not allow `wifi:` and `ethernet:` to be enabled at the same time, so switching to Ethernet means **replacing** the Wi-Fi setup, not adding to it.
+
+To enable Ethernet, after taking control of the device:
+
+1. Add the `ethernet:` block:
+
+```yaml
+   ethernet:
+     type: LAN8720
+     id: eth_phy
+     mdc_pin: GPIO23
+     mdio_pin: GPIO18
+     clk_mode: GPIO0_OUT
+     phy_addr: 1
+```
+
+2. Remove (or comment out) all Wi-Fi-related blocks:
+   - `wifi:`
+   - `improv_serial:`
+   - `esp32_improv:`
+   - `wifi_signal` sensor under `sensor:`
+   - `wifi_info` text sensor under `text_sensor:`
+
+The `api:`, `ota:`, `update:`, `dashboard_import:` and all other non-Wi-Fi
+components continue to work over Ethernet without changes. (Factory firmware
+**1.1.0** no longer includes `web_server:` — see changelog.)
+
+> **Ethernet and provisioning (1.1.0):** a working Ethernet link satisfies the
+> network side of provisioning. There is no BLE / Serial Improv step on the
+> Ethernet factory variant (`config-eth.yaml`). The device is considered
+> provisioned once it has network connectivity and the API encryption key is
+> established (Take control / adoption). The **15-minute** window and
+> **power-cycle to reopen** behaviour are the same as on Wi-Fi.
+
+> ⚠️ After switching to Ethernet you lose Wi-Fi provisioning via Improv. To go back, restore the Wi-Fi blocks and remove the `ethernet:` block.
+
+### 4.2 Connectors & terminal map
+
+- Terminal type: fixed PCB screw terminals, 5.08 mm pitch — not pluggable.
+- Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper (within the terminal part rating).
+- Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
+- All wiring terminals must be protected against accidental contact by an insulating front plate, wiring duct, or terminal cover. **Exposed live terminals are not permitted.**
 
 <!-- hm:terminal-map:begin -->
 
@@ -469,9 +535,11 @@ All HomeMaster controllers and modules share the same RS-485 front end.
 
 <!-- hm:terminal-map:end -->
 
-## LED and Button Behaviour
+### 4.3 Front panel — buttons & LEDs
 
-### LEDs
+
+
+#### LEDs
 
 The device has 16 LEDs total on the front panel: **PWR**, **U.1–U.3** (user; U.3 is the status LED by default, reassignable), **RX**, **TX**, **DI×4**, and **R×6**.
 
@@ -492,134 +560,234 @@ The device has 16 LEDs total on the front panel: **PWR**, **U.1–U.3** (user; U
 > ESPHome `status_led` component (off = OK, slow blink = warning, fast blink =
 > setup error).
 
-### Buttons (GPIO via PCF8574A)
+#### Buttons (GPIO via PCF8574A)
 
 The 4 front-panel buttons are exposed as binary sensors in ESPHome (`button_1` through `button_4`). Default behaviour: read-only input — pressing each triggers the matching binary sensor.
 
 You can add automations in ESPHome or Home Assistant to assign actions (e.g., toggle a relay, restart device, trigger a scene).
 
-## GPIO Map
+## 5. Getting Started
 
-All hardware-assigned GPIOs are listed below. Do not reassign reserved GPIOs in custom ESPHome YAML.
+### 5.1 Safety *(read before wiring)*
 
-| GPIO | Function | User-configurable |
-|---|---|---|
-| GPIO36 | Digital Input #1 (24 V DC, isolated) | No — reserved |
-| GPIO39 | Digital Input #2 (24 V DC, isolated) | No — reserved |
-| GPIO34 | Digital Input #3 (24 V DC, isolated) | No — reserved |
-| GPIO35 | Digital Input #4 (24 V DC, isolated) | No — reserved |
-| GPIO32 | I²C SDA — OLED, RTC, ADC, DAC, PCF8574 | No — reserved |
-| GPIO33 | I²C SCL — OLED, RTC, ADC, DAC, PCF8574 | No — reserved |
-| GPIO17 | RS-485 UART TX | No — reserved |
-| GPIO16 | RS-485 UART RX | No — reserved |
-| GPIO5 | 1-Wire Bus 1 (D1 terminal) — strapping pin, must be HIGH at boot | No — reserved |
-| GPIO4 | 1-Wire Bus 2 (D2 terminal) | No — reserved |
-| GPIO2 | Buzzer (PWM via LEDC) — strapping pin | No — reserved |
-| GPIO12 | SPI MISO — microSD + MAX31865 RTD | No — reserved |
-| GPIO13 | SPI MOSI — microSD + MAX31865 RTD | No — reserved |
-| GPIO14 | SPI SCLK — microSD + MAX31865 RTD | No — reserved |
-| GPIO15 | SPI CS — microSD | No — reserved |
-| GPIO1 | SPI CS — MAX31865 RTD #1 (TXD0 / CS_RTD1) | No — reserved |
-| GPIO3 | SPI CS — MAX31865 RTD #2 (RXD0 / CS_RTD2) | No — reserved |
-| GPIO23 | RMII MDC (Ethernet) | No — reserved (Ethernet) |
-| GPIO18 | RMII MDIO (Ethernet) | No — reserved (Ethernet) |
-| GPIO19 | RMII TXD0 (Ethernet) | No — reserved (Ethernet) |
-| GPIO22 | RMII TXD1 (Ethernet) | No — reserved (Ethernet) |
-| GPIO21 | RMII TXEN (Ethernet) | No — reserved (Ethernet) |
-| GPIO26 | RMII RXD0 (Ethernet) | No — reserved (Ethernet) |
-| GPIO25 | RMII RXD1 (Ethernet) | No — reserved (Ethernet) |
-| GPIO27 | RMII CRS_DV (Ethernet) | No — reserved (Ethernet) |
-| GPIO0 | RMII 50 MHz REF (Ethernet) — strapping pin | No — reserved (Ethernet) |
+> ⚠️ **Safety — read before installation:**
+> - **L / N terminals carry hazardous mains voltage.** Installation by qualified personnel only.
+> - **Use only ONE power input at a time** (24 V DC at V+/0V, OR 85–265 V AC at L/N). Never connect multiple power inputs simultaneously.
+> - **Disconnect all power before wiring changes.**
+> - Relay outputs are **not internally fused**. Protect every channel with an external fuse or breaker, not more than **3 A per channel**.
+> - If several channels share one common breaker, its rating is **not** the sum of the channel currents. The common device must still protect each channel — so not more than **3 A**.
+> - Loads above 3 A or inductive/high-inrush loads MUST be switched using an external contactor; the MiniPLC relay acts as a control signal.
+>
+> ⚠️ **Capacitor motors (roller shutters, blinds, awnings, gate and garage tubular
+> motors) must NOT be connected directly to the relay outputs.** Each relay contact
+> carries a 275 V arc-suppression varistor. While one direction runs, the motor's
+> phase-shift capacitor raises the voltage across the open contact of the other
+> direction above 330 V; the varistor conducts continuously and is destroyed within
+> seconds, regardless of motor current. Drive such motors through an interposing
+> relay or contactor with ≥ 400 V contacts and **no RC or varistor across the
+> contacts**; the MiniPLC relay switches the interposing relay coil only. Follow the
+> motor manufacturer's rules: the same phase for UP and DOWN, never UP and DOWN
+> simultaneously, direction change through OFF with a pause of at least 0.5 s.
+>
+> - Install inside a closed control cabinet only. Protect all terminals from accidental contact.
+> - **24 V DC input** is SELV (Safety Extra-Low Voltage).
+> - Follow local electrical code.
 
-### PCF8574 Mapping
+### 5.2 What you need
 
-**PCF8574A (I²C 0x38)** — buttons, user LEDs, and status LED
+- A 35 mm DIN rail inside a closed, ventilated control cabinet.
+- One power source: a 24 V DC SELV supply, **or** a mains feed through an MCB. Never both at once.
+- A computer with Chrome or Edge for Wi-Fi provisioning, and a USB-C cable if you provision over serial.
+- Home Assistant reachable on the same subnet, with ESPHome installed.
 
-| Pin | Signal | Function |
-|---|---|---|
-| P0 | BTN1 | Button #1 |
-| P1 | BTN2 | Button #2 |
-| P2 | BTN3 | Button #3 |
-| P3 | BTN4 | Button #4 |
-| P4 | LED1 | User LED #1 (Relay #6 control in default firmware) |
-| P5 | LED2 | User LED #2 (Relay #5 control in default firmware) |
-| P6 | LED3 | User LED #3 (Relay #4 control in default firmware) |
-| P7 | LED_STATUS | User LED U.3 (status by default, reassignable) |
+- Device and Home Assistant must be on the **same subnet**.
+- **mDNS** must be functional on the network for auto-discovery. In VLAN setups, configure an mDNS repeater or use a static IP assigned via ESPHome YAML.
+- ESPHome API uses **TCP port 6053**. Ensure this port is not blocked by firewall rules between the device and Home Assistant.
+- Vendor-managed OTA updates require outbound **HTTPS (port 443)** access to GitHub Pages from the device.
 
-**PCF8574B (I²C 0x39)** — relays #1–#3 and user LEDs
+### 5.3 Power notes
 
-| Pin | Signal | Function |
-|---|---|---|
-| P0 | Relay #3 | SPDT relay output |
-| P1 | Relay #2 | SPDT relay output |
-| P2 | Relay #1 | SPDT relay output |
-| P3 | LED #2 | User LED |
-| P4 | LED #3 | User LED |
+Exactly one power input may be connected at a time: 24 V DC at V+/0V, **or** 85–265 V AC at L/N. Connecting both at once is not permitted.
 
-> ℹ️ Relays #4, #5, #6 share PCF8574A pins P6, P5, P4 with the user LEDs U.3 / U.2 / U.1 silkscreen labels — they are the same physical signal lines driving both the relay coil and the front-panel relay-status LED.
+Typical operating current is 150 mA at 24 V DC, about 3.6 W, measured. Fit an external T0.5 A fuse or a 0.5 A breaker upstream of V+. The internal 1.0 A service fuse is soldered and is not a field-replaceable part. On the AC input the supply passes through an isolated AC/DC module that generates the internal 24 V rail.
 
-## Temperature Inputs
+The 24 V DC input is SELV. Mains terminals L and N are not. See [5.1 Safety](#51-safety-read-before-wiring).
 
-| Input | Sensor | Measuring range |
-|---|---|---|
-| RTD #1, RTD #2 | PT100 / PT1000 (MAX31865) | −200 … +850 °C (sensor range) |
-| 1-Wire BUS #1, #2 | DS18B20 or compatible | −55 … +125 °C; ±0.5 °C in −10 … +85 °C (DS18B20 data) |
+### 5.4 Step-by-step
 
-## RTD Jumper Configuration
 
-> **CS pins (from MiniPLC.eprj2).** `TXD0` / `CS_RTD1` → **GPIO1** (RTD1); `RXD0` / `CS_RTD2` → **GPIO3** (RTD2). A 2026-09-17 README note that swapped these was wrong; the schematic net names and the `.eprj2` agree with GPIO1 = RTD1, GPIO3 = RTD2. Both channels ship as **PT100, 2-wire**.
 
-The MiniPLC includes **two MAX31865 RTD interface ICs** for direct connection of **PT100 and PT1000 sensors** in **2-, 3-, or 4-wire** configurations.
+#### DIN rail mounting
 
-RTD configuration jumpers sit on the **field/RTD front-end** for each channel (**J - RTD/1**, **J - RTD/2**). Each block has eight positions **J1–J8**. Factory default is **PT100** and **2-wire** on both channels. Use the table below when changing sensor type or wiring topology.
+- Mount on 35 mm DIN rail. The device occupies 9 DIN modules (≈ 158 mm width).
+- Install only inside a ventilated control cabinet.
+- The cabinet must include a protective front plate covering all terminals and a closing protective door.
+- Not suitable for outdoor or exposed installation.
 
-![RTD jumper blocks](https://config.home-master.eu/MiniPLC/Images/jumpers.png)
+#### Opening the enclosure
 
-*RTD jumper blocks.*
+The white top cover is held by latches on both sides of the unit; release them and lift off the cover to access the board (RTC battery holder, RTD jumpers, microSD).
 
-### Factory configuration (as shipped)
+#### Wi-Fi provisioning and adoption
 
-Both channels: **PT100, 2-wire**.
+From firmware **1.1.0** the factory image ships with an encrypted native API and a
+timed provisioning window (EN 18031-1 / RED Art. 3(3)(d)). Commissioning has two
+stages: put the device on the network, then adopt it so each unit gets its own API
+encryption key. No key is baked into the published factory binary — that binary is
+identical for every unit and downloadable by anyone, so a baked-in key would be
+public.
 
-| Jumper | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| State | **ON** | **ON** | **OFF** | **OFF** | **ON** | **ON** | **OFF** | **ON** |
+##### 1. Wi-Fi provisioning
 
-### Jumper logic (per channel, J-RTD/1 and J-RTD/2)
+Primary setup is **Improv** via [improv-wifi.com](https://improv-wifi.com) in Chrome or Edge, over BLE or USB Serial.
 
-| Mode | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 |
-|---|---|---|---|---|---|---|---|---|
-| **PT100** | — | ON | OFF | — | — | ON | OFF | — |
-| **PT1000** | — | OFF | ON | — | — | OFF | ON | — |
-| **2-wire** | ON | — | — | OFF | ON | — | — | ON |
-| **3-wire** | OFF | — | — | ON | OFF | — | — | ON |
-| **4-wire** | OFF | — | — | OFF | ON | — | — | OFF |
+> **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
 
-Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7** select sensor type. The full pattern must be set consistently.
+Details: [Wi-Fi provisioning and adoption](#wi-fi-provisioning-and-adoption).
 
-### Terminal mapping (per RTD block)
+##### 2. Provisioning window (15 minutes)
 
-| Terminal | Signal |
-|---|---|
-| 1 | FORCE+ |
-| 2 | RTDIN+ |
-| 3 | RTDIN− |
-| 4 | FORCE− |
+After power-on the device accepts initial configuration for **15 minutes**. When the
+window closes:
 
-### How to change sensor type or wiring
+- new native API clients are refused
+- BLE Improv stops accepting credentials
 
-1. Power OFF the MiniPLC.
-2. Set jumpers J1–J8 per the logic table above.
-3. Update ESPHome YAML for both the sensor type and the reference resistance, and set `wires` (2, 3, or 4):
-   - **PT100** (factory jumpers): `rtd_nominal_resistance: 100 Ω` and `reference_resistance: 400 Ω`.
-   - **PT1000** (J2/J3 and J6/J7): the jumpers put 3.6 kΩ in series with the 400 Ω reference (R1 400 Ω + R2 3.6 kΩ for channel 1; R3/R4 for channel 2), so set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω`.
-4. Power ON and verify temperature readings.
+**Power-cycle the device** to reopen the window for another 15 minutes. Serial
+provisioning over USB continues to work regardless, because it requires physical
+access (unless RTD sensors have claimed GPIO1/GPIO3 — see [Enabling RTD sensors in YAML](#83-enabling-rtd-sensors-in-yaml)).
 
-**Fixed by hardware:** MAX31865 IC, SPI pins, CS pins (RTD1 = GPIO1, RTD2 = GPIO3), reference resistor network, terminal order.
+##### 3. Take control / adoption
 
-**Configurable in YAML:** sensor type (`rtd_nominal_resistance` + matching `reference_resistance`), wiring mode (`wires: 2/3/4`), update interval, filters, alarm thresholds.
+The device appears in ESPHome Device Builder as `homemaster-miniplc-<mac>` running
+`homemaster.miniplc 1.1.0`. Press **Take control** to import the full configuration
+into your dashboard. That step generates the **API encryption key** and **OTA
+password** for this device.
 
-## Enabling RTD Sensors in YAML
+##### 4. Encryption key — save it
+
+Each device gets its own key at commissioning. Save it — you need it when moving
+the device to another Home Assistant instance or re-adding it after removal. You
+can retrieve it later from **Device info → Show encryption key**.
+
+The MiniPLC supports **Improv Wi-Fi provisioning** (BLE or USB Serial) via
+[improv-wifi.com](https://improv-wifi.com) in Chrome or Edge. If Wi-Fi credentials
+change later, power-cycle the device to reopen the 15-minute provisioning window,
+then provision again with Improv over BLE or USB.
+
+##### Improv Wi-Fi setup
+
+You can provision Wi-Fi via either **Bluetooth (BLE)** or **USB-C (Serial)** — pick whichever is convenient.
+
+1. Power on the device.
+2. Open <https://improv-wifi.com> in Chrome or Edge (desktop or mobile).
+
+   > **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
+
+3. Click **Connect device** and choose:
+   - **Bluetooth LE** — pair with the device wirelessly (recommended for devices already mounted in a cabinet).
+   - **USB Serial** — connect a USB-C cable from the MiniPLC to your computer.
+4. Enter your Wi-Fi SSID and password, press **Connect**.
+5. Wait a few seconds — the device joins your Wi-Fi.
+
+ℹ️ BLE Improv provisioning is open (`authorizer: none`) until the device successfully connects to Wi-Fi for the first time. Provision in a private location and avoid leaving an un-provisioned device powered on within BLE range of untrusted devices.
+
+After Wi-Fi connects, complete adoption as described in
+[Wi-Fi provisioning and adoption](#wi-fi-provisioning-and-adoption) (**Take control**,
+encryption key).
+
+### 5.5 Verify
+
+With the device powered and adopted, you should see all of the following:
+
+- **PWR** solid on.
+- **U.3** off. A slow blink means a warning is active — most often no API client connected yet.
+- The device listed in Home Assistant under Settings → Devices & Services → ESPHome.
+- Each **DI** LED following its input when you close the contact.
+- Each **R** LED following its relay when you toggle the switch entity in Home Assistant.
+- **RX** and **TX** blinking once expansion modules are polled on the RS-485 bus.
+
+If any of these is missing, go to [10.3 Common issues](#103-common-issues).
+
+## 6. Configuration
+
+The MiniPLC has no browser configuration tool. It runs ESPHome and is configured in YAML, so this section describes the shipped configuration; the expansion modules in the range have a WebConfig page instead.
+
+The full shipped configuration is available in the repository:
+[miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml)
+
+The file includes:
+
+- ESP32 board / framework
+- Wi-Fi with Improv (BLE + Serial)
+- ESPHome API + vendor HTTP OTA (`update.http_request`) + ESPHome OTA
+- `dashboard_import` for one-click Take Control
+- `api.encryption` without a baked-in key + `provisioning:` (15 min window)
+- I²C bus with all on-board peripherals (PCF8574 ×2, ADS1115, MCP4725, PCF8563, SH1106)
+- RS-485 UART (GPIO17 / GPIO16, 19200 baud) ready for Modbus
+- All digital inputs, buttons, relays, user LEDs (U.3 is the status LED by default, reassignable), buzzer, analog inputs, analog output (DAC) with explicit `id` on every entity (Made for ESPHome compliant)
+
+Optional features (1-Wire DS18B20 sensors, MAX31865 RTD sensors, microSD, Ethernet) are present in commented-out blocks — uncomment and adjust to enable. See also [Enabling RTD sensors in YAML](#83-enabling-rtd-sensors-in-yaml), [Enabling 1-Wire sensors in YAML](#84-enabling-1-wire-sensors-in-yaml), and [Optional Ethernet (LAN8720)](#optional-ethernet-lan8720).
+
+## 7. Modbus Register Map
+
+The MiniPLC publishes no Modbus register map of its own. It is the **master** on the RS-485 bus: the shipped firmware exposes the UART as `uart_modbus` and leaves the `modbus_controller:` blocks to the integrator, so the register map that matters is the one belonging to each expansion module on the bus. Those are documented in each module's own README.
+
+Onboard I/O is not reached over Modbus at all — it is exposed to Home Assistant through the native ESPHome API, with no register mapping in between. See [8. ESPHome / Home Assistant Integration](#8-esphome--home-assistant-integration).
+
+## 8. ESPHome / Home Assistant Integration
+
+After Wi-Fi provisioning, the device appears automatically in:
+
+- **ESPHome Dashboard** — for configuration and logs.
+- **Home Assistant** — under Settings → Devices & Services → ESPHome.
+
+Click **Take control** in ESPHome Device Builder to import the full configuration,
+establish the per-device API encryption key, and manage firmware yourself. See
+[Wi-Fi provisioning and adoption](#wi-fi-provisioning-and-adoption).
+
+### 8.1 Note on taking control
+
+After taking control, vendor-managed OTA updates stop working unless you keep the `http_request`, `ota: platform: http_request`, and `update` blocks from the original configuration in your YAML.
+
+If you remove these blocks, update via ESPHome OTA or USB instead.
+
+⚠️ `import_full_config: true` in the `dashboard_import:` block will overwrite any local edits to your YAML on every dashboard import. After your first successful import, set it to `false` (or remove the `dashboard_import:` block entirely) if you want to keep custom changes.
+
+#### ESPHome compatibility
+
+- Minimum ESPHome version for firmware **1.1.0**: **2026.7.0** (`esphome.min_version`)
+
+### 8.2 Entities exposed
+
+<details>
+<summary>Click to expand full entity reference table</summary>
+
+| Entity | Type | Default | Description |
+|---|---|---|---|
+| ESP Status | Binary Sensor | Enabled | Wi-Fi / API connection status |
+| DI #1 – DI #4 | Binary Sensor | Enabled | 24 V DC digital inputs (GPIO36/39/34/35) |
+| Button #1 – Button #4 | Binary Sensor | Enabled | Front-panel buttons (PCF8574A pins 0–3) |
+| RELAY #1 – RELAY #6 | Switch | Enabled | SPDT relay outputs (PCF8574 pins) |
+| LED #2, LED #3 | Switch | Enabled | User LEDs |
+| Buzzer | Switch | Enabled | Front-panel piezo buzzer (PWM, GPIO2) |
+| AI 1 – AI 4 | Sensor | Enabled | 0–10 V analog inputs (ADS1115 channels A3 / A2 / A1 / A0) |
+| DAC 0-10V | Fan / Output | Enabled | 0–10 V analog output (MCP4725) |
+| 1-Wire Bus 1 Temperature | Sensor | Disabled by default | DS18B20 on GPIO5 — uncomment in YAML, set explicit address |
+| 1-Wire Bus 2 Temperature | Sensor | Disabled by default | DS18B20 on GPIO4 — uncomment in YAML, set explicit address |
+| RTD Temperature 1 | Sensor | Disabled by default | MAX31865 PT100/PT1000 — enable in YAML, set jumpers J-RTD/1 |
+| RTD Temperature 2 | Sensor | Disabled by default | MAX31865 PT100/PT1000 — enable in YAML, set jumpers J-RTD/2 |
+| Uptime | Sensor | Enabled (diagnostic) | Device uptime in seconds |
+| WiFi Signal | Sensor | Enabled (diagnostic) | RSSI in dBm |
+| ESP32 Temperature | Sensor | Enabled (diagnostic) | Internal chip temperature |
+| Current Time | Text Sensor | Enabled (diagnostic) | Formatted RTC time |
+| ESPHome Version | Text Sensor | Enabled (diagnostic) | Running ESPHome version |
+| IP Address | Text Sensor | Enabled (diagnostic) | Device IP address |
+| Firmware Update | Update | Enabled | Vendor OTA update entity (HTTP) |
+
+</details>
+
+### 8.3 Enabling RTD sensors in YAML
 
 RTD inputs are **disabled in the factory firmware** because the MAX31865 chip-select lines are wired to **GPIO1** and **GPIO3**, which are the ESP32 UART0 TX/RX pins used by the USB serial logger and Improv Serial provisioning.
 
@@ -670,7 +838,7 @@ To enable RTD sensors, after taking control of the device:
 
 4. Match YAML to the jumper settings — see [RTD Jumper Configuration](#rtd-jumper-configuration). For PT1000 set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω` (not 400 Ω). Set `wires` to `2`, `3`, or `4`.
 
-## Enabling 1-Wire Sensors in YAML
+### 8.4 Enabling 1-Wire sensors in YAML
 
 The two 1-Wire buses (GPIO5 and GPIO4) are pre-declared in the factory firmware, but no DS18B20 sensors are read until they are added to the YAML.
 
@@ -690,7 +858,69 @@ sensor:
 
 If you wire more than one sensor to the same bus, set an explicit `address:` for each entry — discovered addresses are printed in the ESPHome boot logs.
 
-## Real-Time Clock (RTC) Battery
+## 9. Programming & Build
+
+### 9.1 USB serial driver & port access
+
+The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
+
+- **Windows** — The CP210x driver installs automatically via **Windows Update** on first connect. The port appears as `COMx` in Device Manager.
+- **macOS** — Install the **Silicon Labs CP210x VCP driver**, then **enable its system extension**: on **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**; on older macOS, use **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if prompted.
+- **Linux** — Support is **in-kernel** (`cp210x`). Add your user to the **`dialout`** group (`sudo usermod -aG dialout $USER`), then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
+
+**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
+
+### 9.2 Flashing — USB recovery / factory firmware
+
+Use this when the flash has been erased, or when the unit ran other firmware and OTA alone cannot restore the factory image. The factory binary is a full image (bootloader + partition table + app) flashed at offset `0x0`.
+
+1. In **Chrome** or **Edge**, open <https://espressif.github.io/esptool-js/>.
+2. Connect a USB-C cable from the MiniPLC to the computer → **Connect** → select **CP2102N USB to UART Bridge Controller**.
+3. Choose [`homemaster-miniplc-firmware.factory.bin`](https://isystemsautomation.github.io/homemaster-dev/MiniPLC/Firmware/homemaster-miniplc-firmware.factory.bin).
+4. Set **Flash Address** to `0x0` → **Program**.
+5. After reboot, provision Wi-Fi with Improv (BLE or USB) within **15 minutes** — see [Wi-Fi provisioning and adoption](#wi-fi-provisioning-and-adoption).
+
+The OTA app image (`homemaster-miniplc-firmware.ota.bin`) remains for managed HTTP updates and does not replace a missing bootloader or partition table.
+
+### 9.3 Firmware updates
+
+The device supports two firmware update methods:
+
+#### ESPHome updates (user-controlled)
+
+After taking control in ESPHome Dashboard, firmware can be updated manually:
+
+- Build new firmware from ESPHome.
+- Upload via OTA or USB.
+- Full control over configuration.
+
+#### Managed updates (HTTP)
+
+The device also supports vendor-provided firmware updates. A `Firmware Update` entity is exposed in Home Assistant, allowing the device to check for new firmware versions and install updates directly.
+
+This mechanism uses the `update.http_request` component with a hosted firmware manifest, downloading updates over HTTPS directly to the device.
+
+The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To disable vendor-managed OTA, remove the `update:`, `http_request:`, and `ota: platform: http_request` blocks from your YAML. Updates will then only be possible via ESPHome OTA or USB.
+
+> ℹ️ **OTA security:** OTA updates are downloaded over HTTPS from GitHub Pages. Trust depends on the security of the HomeMaster GitHub account; firmware files are not separately signed. If you need a stricter trust model, take control in ESPHome Dashboard and manage updates yourself.
+
+> ⚠️ **OTA safety:** Do not interrupt a firmware update once started. If an OTA update is interrupted mid-flash, the device may fail to boot. If this occurs, reflash via USB-C using ESPHome or the ESP flashing tool. ESPHome safe mode is active for the first 10 boot attempts after a failed OTA — connect via USB and reflash to recover.
+
+## 10. Maintenance & Troubleshooting
+
+### 10.1 Device behaviour reference
+
+| Condition | Relays | DIs / AIs / RTD / 1-Wire | Modbus / RS-485 |
+|---|---|---|---|
+| Normal operation | Controlled by HA | Reported to HA | Master polls slaves |
+| Wi-Fi lost | Hold last state | Continue local reading | Continue polling |
+| HA disconnected | Hold last state | Continue local reading | Continue polling |
+| ESP reboot | Restore OFF (relays open) | — | Restarts polling |
+| Modbus slave offline | Unaffected | Unaffected | Logs timeout |
+
+> ⚠️ After reboot all relays restore to OFF (open). Verify this is safe for your installation before deploying.
+
+### 10.2 Real-time clock (RTC) battery
 
 The MiniPLC includes a **PCF8563** real-time clock chip on the I²C bus (address `0x51`), with an on-board **coin-cell battery holder** for keeping time during power loss.
 
@@ -707,210 +937,11 @@ The PCF8563 draws negligible current from the battery in standby — a typical C
 
 In normal operation the MiniPLC synchronises time from Home Assistant on every Wi-Fi connect (see `time: platform: homeassistant` in the default firmware), so timekeeping works fully without a battery as long as the network is reachable. The battery only matters if you want correct timestamps on the OLED display and in local time-based automations during a power outage.
 
-## Network Requirements
-
-- Device and Home Assistant must be on the **same subnet**.
-- **mDNS** must be functional on the network for auto-discovery. In VLAN setups, configure an mDNS repeater or use a static IP assigned via ESPHome YAML.
-- ESPHome API uses **TCP port 6053**. Ensure this port is not blocked by firewall rules between the device and Home Assistant.
-- Vendor-managed OTA updates require outbound **HTTPS (port 443)** access to GitHub Pages from the device.
-
-
-## Commissioning (firmware 1.1.0)
-
-From firmware **1.1.0** the factory image ships with an encrypted native API and a
-timed provisioning window (EN 18031-1 / RED Art. 3(3)(d)). Commissioning has two
-stages: put the device on the network, then adopt it so each unit gets its own API
-encryption key. No key is baked into the published factory binary — that binary is
-identical for every unit and downloadable by anyone, so a baked-in key would be
-public.
-
-### 1. Wi-Fi provisioning
-
-Primary setup is **Improv** via [improv-wifi.com](https://improv-wifi.com) in Chrome or Edge, over BLE or USB Serial.
-
-> **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
-
-Details: [First Boot & Wi-Fi Setup](#first-boot--wi-fi-setup).
-
-### 2. Provisioning window (15 minutes)
-
-After power-on the device accepts initial configuration for **15 minutes**. When the
-window closes:
-
-- new native API clients are refused
-- BLE Improv stops accepting credentials
-
-**Power-cycle the device** to reopen the window for another 15 minutes. Serial
-provisioning over USB continues to work regardless, because it requires physical
-access (unless RTD sensors have claimed GPIO1/GPIO3 — see [Enabling RTD Sensors in YAML](#enabling-rtd-sensors-in-yaml)).
-
-### 3. Take control / adoption
-
-The device appears in ESPHome Device Builder as `homemaster-miniplc-<mac>` running
-`homemaster.miniplc 1.1.0`. Press **Take control** to import the full configuration
-into your dashboard. That step generates the **API encryption key** and **OTA
-password** for this device.
-
-### 4. Encryption key — save it
-
-Each device gets its own key at commissioning. Save it — you need it when moving
-the device to another Home Assistant instance or re-adding it after removal. You
-can retrieve it later from **Device info → Show encryption key**.
-
-## First Boot & Wi-Fi Setup
-
-The MiniPLC supports **Improv Wi-Fi provisioning** (BLE or USB Serial) via
-[improv-wifi.com](https://improv-wifi.com) in Chrome or Edge. If Wi-Fi credentials
-change later, power-cycle the device to reopen the 15-minute provisioning window,
-then provision again with Improv over BLE or USB.
-
-### Improv Wi-Fi Setup
-
-You can provision Wi-Fi via either **Bluetooth (BLE)** or **USB-C (Serial)** — pick whichever is convenient.
-
-1. Power on the device.
-2. Open <https://improv-wifi.com> in Chrome or Edge (desktop or mobile).
-
-   > **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
-
-3. Click **Connect device** and choose:
-   - **Bluetooth LE** — pair with the device wirelessly (recommended for devices already mounted in a cabinet).
-   - **USB Serial** — connect a USB-C cable from the MiniPLC to your computer.
-4. Enter your Wi-Fi SSID and password, press **Connect**.
-5. Wait a few seconds — the device joins your Wi-Fi.
-
-ℹ️ BLE Improv provisioning is open (`authorizer: none`) until the device successfully connects to Wi-Fi for the first time. Provision in a private location and avoid leaving an un-provisioned device powered on within BLE range of untrusted devices.
-
-After Wi-Fi connects, complete adoption as described in
-[Commissioning (firmware 1.1.0)](#commissioning-firmware-110) (**Take control**,
-encryption key).
-
-### USB Serial Driver & Port Access
-
-The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
-
-- **Windows** — The CP210x driver installs automatically via **Windows Update** on first connect. The port appears as `COMx` in Device Manager.
-- **macOS** — Install the **Silicon Labs CP210x VCP driver**, then **enable its system extension**: on **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**; on older macOS, use **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if prompted.
-- **Linux** — Support is **in-kernel** (`cp210x`). Add your user to the **`dialout`** group (`sudo usermod -aG dialout $USER`), then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
-
-**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
-
-## Optional Ethernet (LAN8720)
-
-The MiniPLC has an on-board LAN8720 PHY (RMII, fixed pins) but Ethernet is **not enabled in the factory firmware** — Wi-Fi is used by default.
-
-ESPHome does not allow `wifi:` and `ethernet:` to be enabled at the same time, so switching to Ethernet means **replacing** the Wi-Fi setup, not adding to it.
-
-To enable Ethernet, after taking control of the device:
-
-1. Add the `ethernet:` block:
-
-```yaml
-   ethernet:
-     type: LAN8720
-     id: eth_phy
-     mdc_pin: GPIO23
-     mdio_pin: GPIO18
-     clk_mode: GPIO0_OUT
-     phy_addr: 1
-```
-
-2. Remove (or comment out) all Wi-Fi-related blocks:
-   - `wifi:`
-   - `improv_serial:`
-   - `esp32_improv:`
-   - `wifi_signal` sensor under `sensor:`
-   - `wifi_info` text sensor under `text_sensor:`
-
-The `api:`, `ota:`, `update:`, `dashboard_import:` and all other non-Wi-Fi
-components continue to work over Ethernet without changes. (Factory firmware
-**1.1.0** no longer includes `web_server:` — see changelog.)
-
-> **Ethernet and provisioning (1.1.0):** a working Ethernet link satisfies the
-> network side of provisioning. There is no BLE / Serial Improv step on the
-> Ethernet factory variant (`config-eth.yaml`). The device is considered
-> provisioned once it has network connectivity and the API encryption key is
-> established (Take control / adoption). The **15-minute** window and
-> **power-cycle to reopen** behaviour are the same as on Wi-Fi.
-
-> ⚠️ After switching to Ethernet you lose Wi-Fi provisioning via Improv. To go back, restore the Wi-Fi blocks and remove the `ethernet:` block.
-
-## Home Assistant Integration
-
-After Wi-Fi provisioning, the device appears automatically in:
-
-- **ESPHome Dashboard** — for configuration and logs.
-- **Home Assistant** — under Settings → Devices & Services → ESPHome.
-
-Click **Take control** in ESPHome Device Builder to import the full configuration,
-establish the per-device API encryption key, and manage firmware yourself. See
-[Commissioning (firmware 1.1.0)](#commissioning-firmware-110).
-
-### ⚠️ Note on Taking Control
-
-After taking control, vendor-managed OTA updates stop working unless you keep the `http_request`, `ota: platform: http_request`, and `update` blocks from the original configuration in your YAML.
-
-If you remove these blocks, update via ESPHome OTA or USB instead.
-
-⚠️ `import_full_config: true` in the `dashboard_import:` block will overwrite any local edits to your YAML on every dashboard import. After your first successful import, set it to `false` (or remove the `dashboard_import:` block entirely) if you want to keep custom changes.
-
-### ESPHome Compatibility
-
-- Minimum ESPHome version for firmware **1.1.0**: **2026.7.0** (`esphome.min_version`)
-
-## Firmware Updates
-
-The device supports two firmware update methods:
-
-### ESPHome Updates (User-controlled)
-
-After taking control in ESPHome Dashboard, firmware can be updated manually:
-
-- Build new firmware from ESPHome.
-- Upload via OTA or USB.
-- Full control over configuration.
-
-### Managed Updates (HTTP)
-
-The device also supports vendor-provided firmware updates. A `Firmware Update` entity is exposed in Home Assistant, allowing the device to check for new firmware versions and install updates directly.
-
-This mechanism uses the `update.http_request` component with a hosted firmware manifest, downloading updates over HTTPS directly to the device.
-
-The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To disable vendor-managed OTA, remove the `update:`, `http_request:`, and `ota: platform: http_request` blocks from your YAML. Updates will then only be possible via ESPHome OTA or USB.
-
-> ℹ️ **OTA security:** OTA updates are downloaded over HTTPS from GitHub Pages. Trust depends on the security of the HomeMaster GitHub account; firmware files are not separately signed. If you need a stricter trust model, take control in ESPHome Dashboard and manage updates yourself.
-
-> ⚠️ **OTA safety:** Do not interrupt a firmware update once started. If an OTA update is interrupted mid-flash, the device may fail to boot. If this occurs, reflash via USB-C using ESPHome or the ESP flashing tool. ESPHome safe mode is active for the first 10 boot attempts after a failed OTA — connect via USB and reflash to recover.
-
-## USB recovery / factory firmware
-
-Use this when the flash has been erased, or when the unit ran other firmware and OTA alone cannot restore the factory image. The factory binary is a full image (bootloader + partition table + app) flashed at offset `0x0`.
-
-1. In **Chrome** or **Edge**, open <https://espressif.github.io/esptool-js/>.
-2. Connect a USB-C cable from the MiniPLC to the computer → **Connect** → select **CP2102N USB to UART Bridge Controller**.
-3. Choose [`homemaster-miniplc-firmware.factory.bin`](https://isystemsautomation.github.io/homemaster-dev/MiniPLC/Firmware/homemaster-miniplc-firmware.factory.bin).
-4. Set **Flash Address** to `0x0` → **Program**.
-5. After reboot, provision Wi-Fi with Improv (BLE or USB) within **15 minutes** — see [First Boot & Wi-Fi Setup](#first-boot--wi-fi-setup).
-
-The OTA app image (`homemaster-miniplc-firmware.ota.bin`) remains for managed HTTP updates and does not replace a missing bootloader or partition table.
-
-## Device Behaviour Reference
-
-| Condition | Relays | DIs / AIs / RTD / 1-Wire | Modbus / RS-485 |
-|---|---|---|---|
-| Normal operation | Controlled by HA | Reported to HA | Master polls slaves |
-| Wi-Fi lost | Hold last state | Continue local reading | Continue polling |
-| HA disconnected | Hold last state | Continue local reading | Continue polling |
-| ESP reboot | Restore OFF (relays open) | — | Restarts polling |
-| Modbus slave offline | Unaffected | Unaffected | Logs timeout |
-
-> ⚠️ After reboot all relays restore to OFF (open). Verify this is safe for your installation before deploying.
-
-## Troubleshooting
+### 10.3 Common issues
 
 | Symptom | Checks | Action |
 |---|---|---|
-| Device not in HA or ESPHome Dashboard | PWR LED solid ON? U.3 slow-blinking (warning)? Same subnet as HA? Within 15 min of power-on? | Check Wi-Fi / Ethernet. Slow-blink U.3 is a `status_led` warning (includes no API client). Finish [commissioning](#commissioning-firmware-110). Power-cycle to reopen the 15-minute window; use USB Serial Improv if BLE window closed. |
+| Device not in HA or ESPHome Dashboard | PWR LED solid ON? U.3 slow-blinking (warning)? Same subnet as HA? Within 15 min of power-on? | Check Wi-Fi / Ethernet. Slow-blink U.3 is a `status_led` warning (includes no API client). Finish [commissioning](#wi-fi-provisioning-and-adoption). Power-cycle to reopen the 15-minute window; use USB Serial Improv if BLE window closed. |
 | Digital input not responding | DI LED on front panel ON when input active? Wiring uses potential-free contact to GND (not 0V power return)? | Wire the contact between the DI terminal and its GND return; do not apply external voltage. Verify the input is not inverted in YAML and debounce is not too high. |
 | Relay does not switch | `RELAY #n` switch entity present in HA? | Toggle from HA. Check external fuse / breaker on the load circuit. Note: load needs its own power supply — relays are dry contact. |
 | Analog input reads 0 V | Sensor 0 V tied to AI GND? Sensor powered? | Tie sensor reference to AI GND. Check that sensor output is actually in 0–10 V range (some sensors output 4–20 mA — those need a separate 250 Ω resistor or a 4–20 mA-capable module). |
@@ -922,65 +953,53 @@ The OTA app image (`homemaster-miniplc-firmware.ota.bin`) remains for managed HT
 | Wi-Fi credentials changed, device unreachable | — | Re-provision Wi-Fi via USB-C Serial Improv at <https://improv-wifi.com>. The serial path always works regardless of Wi-Fi state. If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
 | Device completely unreachable | Boot loop? OTA interrupted? | Reflash via USB. CP2102N bridge — Linux auto (add user to dialout), Windows auto via Windows Update, macOS needs the CP210x VCP driver with its extension enabled (see the USB Serial Driver & Port Access section). Use <https://web.esphome.io> (Chrome/Edge) or ESPHome Dashboard → Install → Plug into computer. |
 
-## Entity Reference
+## 11. Downloads & Resources
 
-<details>
-<summary>Click to expand full entity reference table</summary>
+### Files
 
-| Entity | Type | Default | Description |
-|---|---|---|---|
-| ESP Status | Binary Sensor | Enabled | Wi-Fi / API connection status |
-| DI #1 – DI #4 | Binary Sensor | Enabled | 24 V DC digital inputs (GPIO36/39/34/35) |
-| Button #1 – Button #4 | Binary Sensor | Enabled | Front-panel buttons (PCF8574A pins 0–3) |
-| RELAY #1 – RELAY #6 | Switch | Enabled | SPDT relay outputs (PCF8574 pins) |
-| LED #2, LED #3 | Switch | Enabled | User LEDs |
-| Buzzer | Switch | Enabled | Front-panel piezo buzzer (PWM, GPIO2) |
-| AI 1 – AI 4 | Sensor | Enabled | 0–10 V analog inputs (ADS1115 channels A3 / A2 / A1 / A0) |
-| DAC 0-10V | Fan / Output | Enabled | 0–10 V analog output (MCP4725) |
-| 1-Wire Bus 1 Temperature | Sensor | Disabled by default | DS18B20 on GPIO5 — uncomment in YAML, set explicit address |
-| 1-Wire Bus 2 Temperature | Sensor | Disabled by default | DS18B20 on GPIO4 — uncomment in YAML, set explicit address |
-| RTD Temperature 1 | Sensor | Disabled by default | MAX31865 PT100/PT1000 — enable in YAML, set jumpers J-RTD/1 |
-| RTD Temperature 2 | Sensor | Disabled by default | MAX31865 PT100/PT1000 — enable in YAML, set jumpers J-RTD/2 |
-| Uptime | Sensor | Enabled (diagnostic) | Device uptime in seconds |
-| WiFi Signal | Sensor | Enabled (diagnostic) | RSSI in dBm |
-| ESP32 Temperature | Sensor | Enabled (diagnostic) | Internal chip temperature |
-| Current Time | Text Sensor | Enabled (diagnostic) | Formatted RTC time |
-| ESPHome Version | Text Sensor | Enabled (diagnostic) | Running ESPHome version |
-| IP Address | Text Sensor | Enabled (diagnostic) | Device IP address |
-| Firmware Update | Update | Enabled | Vendor OTA update entity (HTTP) |
-
-</details>
-
-## Default Firmware Configuration
-
-The full shipped configuration is available in the repository:
-[miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml)
-
-The file includes:
-
-- ESP32 board / framework
-- Wi-Fi with Improv (BLE + Serial)
-- ESPHome API + vendor HTTP OTA (`update.http_request`) + ESPHome OTA
-- `dashboard_import` for one-click Take Control
-- `api.encryption` without a baked-in key + `provisioning:` (15 min window)
-- I²C bus with all on-board peripherals (PCF8574 ×2, ADS1115, MCP4725, PCF8563, SH1106)
-- RS-485 UART (GPIO17 / GPIO16, 19200 baud) ready for Modbus
-- All digital inputs, buttons, relays, user LEDs (U.3 is the status LED by default, reassignable), buzzer, analog inputs, analog output (DAC) with explicit `id` on every entity (Made for ESPHome compliant)
-
-Optional features (1-Wire DS18B20 sensors, MAX31865 RTD sensors, microSD, Ethernet) are present in commented-out blocks — uncomment and adjust to enable. See also [Enabling RTD Sensors in YAML](#enabling-rtd-sensors-in-yaml), [Enabling 1-Wire Sensors in YAML](#enabling-1-wire-sensors-in-yaml), and [Optional Ethernet (LAN8720)](#optional-ethernet-lan8720).
-
-## Support & Community
-
-| Channel | Link |
+| Resource | Link |
 |---|---|
-| 🛠️ Official Support | [home-master.eu/support](https://www.home-master.eu/support) |
-| 📺 YouTube | [youtube.com/@HomeMaster](https://youtube.com/@HomeMaster) |
-| 🛡️ Reddit | [reddit.com/r/HomeMaster](https://reddit.com/r/HomeMaster) |
-| 📷 Instagram | [instagram.com/home_master.eu](https://instagram.com/home_master.eu) |
-| 🔬 Hackster | [hackster.io/homemaster](https://hackster.io/homemaster) |
-| 🐙 GitHub | [isystemsautomation/homemaster-dev](https://github.com/isystemsautomation/homemaster-dev) |
+| 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-miniplc-55) |
+| 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC) |
+| 📄 Datasheet (PDF) | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
+| 📘 User Manual (PDF) | [User Manual.pdf](https://config.home-master.eu/MiniPLC/Manuals/User%20Manual.pdf) |
+| 📄 UK PSTI statement (PDF) | [PSTI_MiniPLC.pdf](https://config.home-master.eu/MiniPLC/Manuals/PSTI_MiniPLC.pdf) |
+| ⚙️ Default firmware (YAML) | [miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml) |
+| 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
+| 🔧 Schematics | [Schematics/](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC/Schematics) |
+| 🏠 Maker | [home-master.eu](https://www.home-master.eu/) |
 
-## Compliance & Certifications
+### Version history
+
+Firmware release history is kept in [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md). The current factory image is **1.1.0**; `esphome.min_version` for it is **2026.7.0**.
+
+## Open Source & Licensing
+
+This project uses a hybrid licensing model.
+
+### Hardware
+
+Hardware designs (schematics, PCB layouts, BOMs) are licensed under **CERN-OHL-W v2**.
+
+### Firmware & ESPHome integration
+
+All firmware, ESPHome configurations, and software components are licensed under the **MIT License**.
+
+This ensures full compatibility with ESPHome and Home Assistant while protecting hardware designs. See LICENSE files in each directory for full terms.
+
+Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
+
+---
+
+**Manufacturer:** ISYSTEMS AUTOMATION S.R.L. (HomeMaster® brand)
+**Registered office (registered office):** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania
+**Office / Contact address:** Diligentei 18, Ploiesti, Romania
+**CUI / VAT:** RO 21537032
+**EUID:** ROONRC.J2007000919293
+**Telephone:** +40 747 757 798
+**Website:** [https://www.home-master.eu](https://www.home-master.eu)
+
+## 12. Compliance & Certifications
 
 The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand) maintains the technical documentation, a signed EU Declaration of Conformity (DoC), and a signed UK PSTI statement of compliance for Great Britain.
 
@@ -1004,28 +1023,23 @@ The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® br
 
 **HomeMaster®** is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L., EUTM No. 019082911, registered with EUIPO on 15 January 2025.
 
-## License
+## 13. Support
 
-This project uses a hybrid licensing model.
-
-### Hardware
-
-Hardware designs (schematics, PCB layouts, BOMs) are licensed under **CERN-OHL-W v2**.
-
-### Firmware & ESPHome Integration
-
-All firmware, ESPHome configurations, and software components are licensed under the **MIT License**.
-
-This ensures full compatibility with ESPHome and Home Assistant while protecting hardware designs. See LICENSE files in each directory for full terms.
-
-Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
+| Channel | Link |
+|---|---|
+| 🛠️ Official Support | [home-master.eu/support](https://www.home-master.eu/support) |
+| 📺 YouTube | [youtube.com/@HomeMaster](https://youtube.com/@HomeMaster) |
+| 🛡️ Reddit | [reddit.com/r/HomeMaster](https://reddit.com/r/HomeMaster) |
+| 📷 Instagram | [instagram.com/home_master.eu](https://instagram.com/home_master.eu) |
+| 🔬 Hackster | [hackster.io/homemaster](https://hackster.io/homemaster) |
+| 🐙 GitHub | [isystemsautomation/homemaster-dev](https://github.com/isystemsautomation/homemaster-dev) |
 
 ---
 
-**Manufacturer:** ISYSTEMS AUTOMATION S.R.L. (HomeMaster® brand)
-**Registered office (registered office):** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania
-**Office / Contact address:** Diligentei 18, Ploiesti, Romania
-**CUI / VAT:** RO 21537032
-**EUID:** ROONRC.J2007000919293
-**Telephone:** +40 747 757 798
+**Manufacturer:** ISYSTEMS AUTOMATION S.R.L. (HomeMaster® brand)  
+**Registered office:** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania  
+**Office / contact address:** Diligentei 18, Ploiesti, Romania  
+**CUI / VAT:** RO 21537032  
+**EUID:** ROONRC.J2007000919293  
+**Telephone:** +40 747 757 798  
 **Website:** [https://www.home-master.eu](https://www.home-master.eu)
