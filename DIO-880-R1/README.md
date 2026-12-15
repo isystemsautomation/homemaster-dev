@@ -223,6 +223,8 @@ Full safety and installation guidance will be added before release.
 
 ## Open Source & Licensing
 
+Licensing is not settled for this module yet. It is not released.
+
 This project uses a hybrid licensing model.
 
 **Hardware** — schematics, PCB layouts, BOMs: **CERN-OHL-W v2**

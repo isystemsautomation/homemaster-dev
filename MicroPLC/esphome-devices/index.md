@@ -209,5 +209,6 @@ expansion modules or other Modbus RTU devices.
 
 ## License
 
-Hardware is licensed under CERN-OHL-W v2. Firmware and ESPHome configuration are
-licensed under the MIT License.
+HomeMaster uses more than one licence. Hardware is CERN-OHL-W v2, the ESPHome
+configuration is MIT, and the compiled firmware image is GPL-3.0. The module
+README states which file is which.

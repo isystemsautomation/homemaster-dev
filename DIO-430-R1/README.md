@@ -929,6 +929,24 @@ are.
 |---|---|---|
 | Hardware design — schematics, PCB layout, BOM | CERN-OHL-W v2 | [`Schematics/LICENSE`](Schematics/LICENSE) · [about the licence](https://opensource.org/license/cern-ohl-w) |
 | Our ESPHome configuration — `default_dio_430_r1_plc.yaml`, `default_dio_430_r1_plc_full.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
+| The compiled firmware image — `v0.2.0/default_DIO_430_R1/default_DIO_430_R1.ino.bin`, `v0.3.0/default_DIO_430_R1/default_DIO_430_R1.ino.bin` | LGPL-2.1, with BSD-3-Clause and MIT components | [`Firmware/LICENSE.arduino-pico-lgpl-2.1`](Firmware/LICENSE.arduino-pico-lgpl-2.1) · [full text](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html) |
+
+### Why the firmware image is LGPL-2.1 and the sketch is not
+
+This module does not run ESPHome. Its firmware is an Arduino sketch built
+against the [Arduino-Pico](https://github.com/earlephilhower/arduino-pico) core,
+version 5.6.0, which is licensed under
+[LGPL-2.1](https://github.com/earlephilhower/arduino-pico/blob/5.6.0/LICENSE).
+The image also contains Pico-SDK and LittleFS code under BSD-3-Clause and
+FreeRTOS-Kernel code under MIT; the core's own
+[licensing page](https://arduino-pico.readthedocs.io/en/latest/license.html)
+lists them.
+
+Our sketch is a separate work and stays MIT. We publish it beside the image, and
+`sketch.yaml` names the exact core — `rp2040:rp2040 5.6.0` — so the image can be
+rebuilt, and relinked against a modified core, from what is published here. The
+root README documents the build environment, including the board manager URL and
+`arduino-cli core install rp2040:rp2040@5.6.0`.
 
 ### Home Assistant
 

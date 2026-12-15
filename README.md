@@ -16,7 +16,7 @@ HomeMaster combines the reliability and modularity of industrial DIN‑rail auto
 
 | Strength | What you get |
 |---|---|
-| **Fully open** | Hardware under **CERN‑OHL‑W v2**, firmware and ESPHome configs under **MIT**. Schematics, PCB data, and firmware are public — repairable, reproducible, no lock‑in. You can build or modify your own boards. |
+| **Fully open** | Open source under more than one licence — see [Licensing](#licensing). Schematics, PCB data, and firmware are public — repairable, reproducible, no lock‑in. You can build or modify your own boards. |
 | **Native ESPHome API** | Controllers talk to Home Assistant over the native API — **no MQTT broker**, no hand‑mapped Modbus registers, no protocol converters. Devices appear as ready‑to‑use entities, low latency, fully local. |
 | **Local‑first / edge‑resilient** | *The controller does the thinking; the server only visualizes.* Critical logic runs on the controller and on each module. Lighting, leak shut‑off, and alarm actions keep working if the network or Home Assistant is down. No cloud; data stays on site (GDPR‑friendly). |
 | **Distributed logic** | Each Modbus I/O module runs onboard rules. **RP2350 modules** persist configuration in on‑device flash (**LittleFS**) across reboots and power loss. |
