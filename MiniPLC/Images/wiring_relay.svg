@@ -2,72 +2,91 @@
   <rect width="1200" height="720" fill="#FFFFFF"/>
   <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MiniPLC — relay outputs</text>
   <text x="60" y="90" font-size="15" fill="#5B667A">Top row, positions 11 to 28. Six SPDT contacts, NO / C / NC per relay.</text>
-  <rect x="60" y="126" width="510" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
-  <rect x="60" y="126" width="510" height="44" rx="10" fill="#B42318"/>
-  <rect x="60" y="156" width="510" height="14" fill="#B42318"/>
+  <rect x="60" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="126" width="340" height="44" rx="10" fill="#B42318"/>
+  <rect x="60" y="156" width="340" height="14" fill="#B42318"/>
   <text x="84" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Load up to 3 A</text>
-  <rect x="84" y="186" width="120" height="76" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
-  <text x="144" y="214" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Mains</text>
-  <text x="144" y="236" font-size="14" fill="#5B667A" text-anchor="middle">via MCB</text>
-  <text x="196" y="206" font-size="14" fill="#B42318" text-anchor="end" font-weight="600">L</text>
-  <text x="196" y="252" font-size="14" fill="#0B1220" text-anchor="end" font-weight="600">N</text>
-  <path d="M204 206 H240" fill="none" stroke="#B42318" stroke-width="3"/>
-  <rect x="240" y="195" width="44" height="22" rx="3" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
-  <text x="262" y="186" font-size="14" fill="#B42318" text-anchor="middle">≤ 3 A</text>
-  <path d="M284 206 H330" fill="none" stroke="#B42318" stroke-width="3"/>
-  <rect x="330" y="176" width="130" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
-  <text x="395" y="206" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Load</text>
-  <rect x="225" y="356" width="180" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
-  <circle cx="259" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
-  <path d="M254 380 H264" stroke="#5B667A" stroke-width="2"/>
-  <text x="259" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NO</text>
-  <text x="259" y="430" font-size="14" fill="#5B667A" text-anchor="middle">11</text>
-  <circle cx="315" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
-  <path d="M310 380 H320" stroke="#5B667A" stroke-width="2"/>
-  <text x="315" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
-  <text x="315" y="430" font-size="14" fill="#5B667A" text-anchor="middle">12</text>
-  <circle cx="371" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
-  <path d="M366 380 H376" stroke="#5B667A" stroke-width="2"/>
-  <text x="371" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
-  <text x="371" y="430" font-size="14" fill="#5B667A" text-anchor="middle">13</text>
-  <path d="M460 206 V300 H259 V380" fill="none" stroke="#B42318" stroke-width="3"/>
-  <path d="M315 380 V330 H520 V252 H204" fill="none" stroke="#0B1220" stroke-width="3"/>
-  <text x="225" y="474" font-size="15" fill="#0B1220">Load in series with an external fuse or breaker.</text>
-  <text x="225" y="498" font-size="14" fill="#5B667A">NC is unused in this example.</text>
-  <rect x="630" y="126" width="510" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
-  <rect x="630" y="126" width="510" height="44" rx="10" fill="#0B5ED7"/>
-  <rect x="630" y="156" width="510" height="14" fill="#0B5ED7"/>
-  <text x="654" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Above 3 A, or inductive</text>
-  <rect x="654" y="186" width="118" height="76" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
-  <text x="713" y="214" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">24 V DC</text>
-  <text x="713" y="236" font-size="14" fill="#5B667A" text-anchor="middle">control</text>
-  <text x="764" y="206" font-size="14" fill="#0B5ED7" text-anchor="end" font-weight="600">+</text>
-  <text x="764" y="252" font-size="14" fill="#5B667A" text-anchor="end" font-weight="600">−</text>
-  <rect x="962" y="186" width="160" height="76" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
-  <text x="1042" y="214" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Contactor</text>
-  <text x="1042" y="236" font-size="14" fill="#5B667A" text-anchor="middle">coil A1 / A2</text>
-  <text x="958" y="196" font-size="14" fill="#5B667A" text-anchor="end">A1</text>
-  <text x="1052" y="284" font-size="14" fill="#5B667A" text-anchor="start">A2</text>
-  <rect x="795" y="356" width="180" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
-  <circle cx="829" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
-  <path d="M824 380 H834" stroke="#5B667A" stroke-width="2"/>
-  <text x="829" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NO</text>
-  <text x="829" y="430" font-size="14" fill="#5B667A" text-anchor="middle">11</text>
-  <circle cx="885" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
-  <path d="M880 380 H890" stroke="#5B667A" stroke-width="2"/>
-  <text x="885" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
-  <text x="885" y="430" font-size="14" fill="#5B667A" text-anchor="middle">12</text>
-  <circle cx="941" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
-  <path d="M936 380 H946" stroke="#5B667A" stroke-width="2"/>
-  <text x="941" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
-  <text x="941" y="430" font-size="14" fill="#5B667A" text-anchor="middle">13</text>
-  <path d="M772 206 H829 V380" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <path d="M885 380 V320 H930 V206 H962" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <path d="M1042 262 V466 H772 V252" fill="none" stroke="#5B667A" stroke-width="3"/>
-  <text x="795" y="490" font-size="15" fill="#0B1220">The relay switches the coil, not the load.</text>
-  <text x="795" y="514" font-size="14" fill="#5B667A">The contactor carries the load current.</text>
+  <rect x="190" y="186" width="120" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="250" y="216" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Load</text>
+  <rect x="140" y="356" width="180" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="174" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M169 380 H179" stroke="#5B667A" stroke-width="2"/>
+  <text x="174" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NO</text>
+  <text x="174" y="430" font-size="14" fill="#5B667A" text-anchor="middle">11</text>
+  <circle cx="230" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M225 380 H235" stroke="#5B667A" stroke-width="2"/>
+  <text x="230" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
+  <text x="230" y="430" font-size="14" fill="#5B667A" text-anchor="middle">12</text>
+  <circle cx="286" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M281 380 H291" stroke="#5B667A" stroke-width="2"/>
+  <text x="286" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
+  <text x="286" y="430" font-size="14" fill="#5B667A" text-anchor="middle">13</text>
+  <text x="92" y="220" font-size="16" fill="#B42318" text-anchor="start" font-weight="600">L</text>
+  <path d="M104 216 H126" fill="none" stroke="#B42318" stroke-width="3"/>
+  <rect x="126" y="205" width="40" height="22" rx="3" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="146" y="196" font-size="14" fill="#B42318" text-anchor="middle">≤ 3 A</text>
+  <path d="M166 216 H190" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M250 246 V310 H174 V380" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M230 380 V340 H104" fill="none" stroke="#0B1220" stroke-width="3"/>
+  <text x="92" y="344" font-size="16" fill="#0B1220" text-anchor="start" font-weight="600">N</text>
+  <text x="84" y="490" font-size="15" fill="#0B1220">Load in series with a fuse.</text>
+  <text x="84" y="514" font-size="14" fill="#5B667A">NC is unused here.</text>
+  <rect x="430" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="430" y="126" width="340" height="44" rx="10" fill="#0B5ED7"/>
+  <rect x="430" y="156" width="340" height="14" fill="#0B5ED7"/>
+  <text x="454" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Contactor, 24 V DC coil</text>
+  <rect x="560" y="186" width="150" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="635" y="206" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Contactor</text>
+  <text x="635" y="228" font-size="14" fill="#5B667A" text-anchor="middle">coil A1 / A2</text>
+  <rect x="510" y="356" width="180" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="544" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M539 380 H549" stroke="#5B667A" stroke-width="2"/>
+  <text x="544" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NO</text>
+  <text x="544" y="430" font-size="14" fill="#5B667A" text-anchor="middle">11</text>
+  <circle cx="600" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M595 380 H605" stroke="#5B667A" stroke-width="2"/>
+  <text x="600" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
+  <text x="600" y="430" font-size="14" fill="#5B667A" text-anchor="middle">12</text>
+  <circle cx="656" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M651 380 H661" stroke="#5B667A" stroke-width="2"/>
+  <text x="656" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
+  <text x="656" y="430" font-size="14" fill="#5B667A" text-anchor="middle">13</text>
+  <text x="462" y="220" font-size="16" fill="#0B5ED7" text-anchor="start" font-weight="600">+</text>
+  <path d="M474 216 H544 V380" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M600 380 V300 H590 V246" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M705 246 V452 H474" fill="none" stroke="#5B667A" stroke-width="3"/>
+  <text x="462" y="456" font-size="16" fill="#5B667A" text-anchor="start" font-weight="600">−</text>
+  <text x="454" y="490" font-size="15" fill="#0B1220">Relay switches the coil only.</text>
+  <text x="454" y="514" font-size="14" fill="#5B667A">Control circuit stays SELV.</text>
+  <rect x="800" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="800" y="126" width="340" height="44" rx="10" fill="#B42318"/>
+  <rect x="800" y="156" width="340" height="14" fill="#B42318"/>
+  <text x="824" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Contactor, 230 V AC coil</text>
+  <rect x="930" y="186" width="150" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="1005" y="206" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Contactor</text>
+  <text x="1005" y="228" font-size="14" fill="#5B667A" text-anchor="middle">coil A1 / A2</text>
+  <rect x="880" y="356" width="180" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="914" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M909 380 H919" stroke="#5B667A" stroke-width="2"/>
+  <text x="914" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NO</text>
+  <text x="914" y="430" font-size="14" fill="#5B667A" text-anchor="middle">11</text>
+  <circle cx="970" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M965 380 H975" stroke="#5B667A" stroke-width="2"/>
+  <text x="970" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
+  <text x="970" y="430" font-size="14" fill="#5B667A" text-anchor="middle">12</text>
+  <circle cx="1026" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M1021 380 H1031" stroke="#5B667A" stroke-width="2"/>
+  <text x="1026" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
+  <text x="1026" y="430" font-size="14" fill="#5B667A" text-anchor="middle">13</text>
+  <text x="832" y="220" font-size="16" fill="#B42318" text-anchor="start" font-weight="600">L</text>
+  <path d="M844 216 H914 V380" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M970 380 V300 H960 V246" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M1075 246 V452 H844" fill="none" stroke="#0B1220" stroke-width="3"/>
+  <text x="832" y="456" font-size="16" fill="#0B1220" text-anchor="start" font-weight="600">N</text>
+  <text x="824" y="490" font-size="15" fill="#0B1220">The contact switches mains.</text>
+  <text x="824" y="514" font-size="14" fill="#5B667A">Same 3 A limit, same rules.</text>
   <rect x="60" y="540" width="1080" height="38" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
-  <text x="76" y="565" font-size="14" font-weight="600" fill="#B42318">Every relay output needs its own external fuse or breaker, not more than 3 A. A shared device must still be rated 3 A.</text>
+  <text x="76" y="565" font-size="14" font-weight="600" fill="#B42318">Every relay output needs its own external fuse or breaker, not more than 3 A at 250 VAC. A shared device must still be rated 3 A.</text>
   <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
   <text x="84" y="620" font-size="15" fill="#0B1220">Capacitor motors (shutters, blinds, awnings, gates) must not be connected directly — the contact varistor fails in seconds.</text>
   <text x="84" y="644" font-size="14" fill="#5B667A">Drive those through an interposing relay with ≥ 400 V contacts and no RC or varistor across them. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
