@@ -174,11 +174,13 @@ This section applies to **Analog (0–10 V)**, **Temperature (RTD / 1-Wire)**, a
 
 ### 4.1 Diagrams & pinouts
 
-![Pinout](https://config.home-master.eu/MiniPLC/pinout.png)
+![Pinout](https://config.home-master.eu/MiniPLC/Images/pinout.png)
 
-![MiniPLC system block diagram](https://config.home-master.eu/MiniPLC/system_block_diagram.png)
+*Module pinout — all 39 pins of the ESP32-WROOM-32U.*
 
-*MiniPLC system block diagram — MCU, power, I/O and bus interfaces.*
+![System block diagram](https://config.home-master.eu/MiniPLC/Images/block_diagram.png)
+
+*System block diagram — what each terminal connects to, and over which bus.*
 
 #### Power Input
 
