@@ -347,17 +347,15 @@ A signed **EU Declaration of Conformity (DoC)** is available for each device (se
 
 ---
 
-## License
+## Licensing
 
-This project uses a hybrid licensing model.
+HomeMaster uses more than one licence. Hardware designs are CERN-OHL-W v2, our
+ESPHome configurations and tools are MIT, and the compiled firmware images are
+GPL-3.0 because they are built with [ESPHome](https://github.com/esphome/esphome),
+whose C++ runtime is GPL-3.0.
 
-**Hardware** (schematics, PCB layouts, BOMs): **CERN‑OHL‑W v2**
-
-**Firmware & ESPHome integration:** **MIT License**
-
-This keeps full compatibility with ESPHome and Home Assistant while protecting the open hardware designs under CERN‑OHL‑W v2.
-
-See `LICENSE` files in each directory for full terms.
+Each module's README states which licence covers which file, and the licence
+texts are published beside the files they cover.
 
 ---
 
