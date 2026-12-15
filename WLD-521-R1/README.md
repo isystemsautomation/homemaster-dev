@@ -846,8 +846,8 @@ Summarize steps in 3 phases:
 | Terminal type | Fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
-| Net weight | 200 g |
-| Gross weight | 320 g |
+| Net weight | 204 g |
+| Gross weight | 317 g |
 | Pack size | 140 × 125 × 94 mm (L × W × H) |
 <!-- hm:specs:end -->
 

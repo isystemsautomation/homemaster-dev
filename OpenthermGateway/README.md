@@ -150,8 +150,8 @@ Details in [Relay output](#56-relay-output).
 | Terminal type | Fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
-| Net weight | 130 g |
-| Gross weight | 220 g |
+| Net weight | 129 g |
+| Gross weight | 226 g |
 | Pack size | 140 × 96 × 95 mm (L × W × H) |
 <!-- hm:specs:end -->
 

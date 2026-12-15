@@ -159,7 +159,7 @@ Any standard Modbus RTU slave device can also be connected. Refer to each module
 | Power Input | 24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N) |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
 | Document revision | DS-MiniPLC Rev. B · 2026-09 · Hardware V1.0 |
-| Digital Inputs | 4 × isolated 24 V DC discrete inputs (DIx + GNDx), supporting dry-contact closure protected by per-channel PTC fuse, TVS surge suppression, and EMI filtering |
+| Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver, module-wetted from the +24VDC_FUSED rail; not isolated); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit) |
 | Analog Inputs | 4 × 0–10 V, 16-bit (ADS1115) |
 | Analog Outputs | 1 × 0–10 V, 12-bit (MCP4725) |
@@ -181,11 +181,11 @@ Any standard Modbus RTU slave device can also be connected. Refer to each module
 | DIN width | 9 modules (≈ 158 mm) |
 | Mounting | 35 mm DIN rail |
 | Enclosure | PC/ABS industrial enclosure |
-| Terminal type | Fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch |
+| Terminal type | Fixed PCB screw terminals, 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
-| Net weight | 300 g |
-| Gross weight | 450 g |
+| Net weight | 515 g |
+| Gross weight | 651 g |
 | Pack size | 230 × 140 × 87 mm (L × W × H) |
 <!-- hm:specs:end -->
 

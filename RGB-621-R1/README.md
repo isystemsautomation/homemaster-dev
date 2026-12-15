@@ -242,8 +242,8 @@ I/O counts only — full descriptions in [§1.2](#12-features--architecture).
 | Terminal type | Fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
-| Net weight | 150 g |
-| Gross weight | 240 g |
+| Net weight | 145 g |
+| Gross weight | 263 g |
 | Pack size | 140 × 125 × 94 mm (L × W × H) |
 <!-- hm:specs:end -->
 

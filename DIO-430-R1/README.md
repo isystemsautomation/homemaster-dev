@@ -74,7 +74,7 @@ Typical uses for the DIO-430-R1:
 | Power Input | 24 V DC nominal |
 | File system | LittleFS persistent configuration storage |
 | Document revision | DS-DIO-430-R1 Rev. B · 2026-09 · Hardware R1 (V1.0) |
-| Digital Inputs | 4 × IEC 61131-2 compliant 24 V digital inputs (ISO1212 front-end) (DIx + GNDx), dry-contact (module-wetted); per-channel PTC fuse, TVS surge suppression, reverse-polarity protection, EMI filtering |
+| Digital Inputs | 4 × IEC 61131-2 compliant 24 V digital inputs (ISO1212 input receiver) (DIx + GNDx), dry-contact (module-wetted; not isolated); per-channel PTC fuse, TVS surge suppression, reverse-polarity protection, EMI filtering |
 | Relay outputs | 3 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit) |
 | User Interface | 3 buttons (2 user-configurable), 13 LEDs (power, 3 user, RX, TX, 3× relay, 4× DI) |
 | RS-485 | half-duplex Modbus RTU, not galvanically isolated |
@@ -91,11 +91,11 @@ Typical uses for the DIO-430-R1:
 | DIN width | 4 modules (≈ 70 mm) |
 | Mounting | 35 mm DIN rail |
 | Enclosure | PC/ABS industrial enclosure |
-| Terminal type | Fixed PCB screw terminals (DB129R-5.08), 5.08 mm pitch |
+| Terminal type | Fixed PCB screw terminals, 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
-| Net weight | 210 g |
-| Gross weight | 320 g |
+| Net weight | 208 g |
+| Gross weight | 323 g |
 | Pack size | 140 × 125 × 94 mm (L × W × H) |
 <!-- hm:specs:end -->
 

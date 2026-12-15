@@ -219,7 +219,7 @@ ESPHome id **`uart_modbus`**. Attach your own `modbus:` / `modbus_controller:` b
 | Power Input | 24 V DC nominal |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
 | Document revision | DS-MicroPLC Rev. B · 2026-09 · Hardware V1.0 |
-| Digital Inputs | 1 × isolated 24 V DC discrete input (DIx + GNDx), supporting dry-contact closure protected by per-channel PTC fuse, TVS surge suppression, and EMI filtering |
+| Digital Inputs | 1 × 24 V DC discrete input (DIx + GNDx), dry-contact closure (ISO1212 input receiver, module-wetted from the 24VDC_FUSED rail; not isolated); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC (module limit) |
 | Temperature Inputs | 1 × 1-Wire (DS18B20 compatible) |
 | User Interface | 1 front-panel button, 6 LEDs (1 user, 1 status, RX, TX, relay, DI) |
@@ -237,12 +237,12 @@ ESPHome id **`uart_modbus`**. Attach your own `modbus:` / `modbus_controller:` b
 | DIN width | 2 modules (≈ 35.5 mm) |
 | Mounting | 35 mm DIN rail |
 | Enclosure | PC/ABS industrial enclosure |
-| Terminal type | Fixed PCB screw terminals (DB129R-5.08), 5.08 mm pitch |
+| Terminal type | Fixed PCB screw terminals, 5.08 mm pitch |
 | Wire cross-section | 0.5–2.5 mm² (AWG 20–14) |
 | Tightening torque | 0.5 Nm |
-| Net weight | 120 g |
-| Gross weight | 220 g |
-| Pack size | TBD |
+| Net weight | 122 g |
+| Gross weight | 218 g |
+| Pack size | 140 × 96 × 95 mm (L × W × H) |
 <!-- hm:specs:end -->
 
 ![MicroPLC mechanical drawing](https://config.home-master.eu/MicroPLC/Images/dimensions.png)
