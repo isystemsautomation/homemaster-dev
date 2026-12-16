@@ -1,10 +1,11 @@
 characteristic,value
 Microcontroller,ESP32-WROOM-32U-N16 (dual-core)
-Storage,"MicroSD card (SPI interface, power-switched 3.3 V rail)"
+Storage,"16 MB flash on the module; microSD slot (SPI, power-switched 3.3 V rail), not used by the factory firmware"
 Power Input,"24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N)"
+Power consumption,"150 mA @ 24 V DC (≈ 3.6 W), measured"
 RTC,"RTC (PCF8563); backup battery holder, battery not fitted"
 Document revision,DS-MiniPLC Rev. B · 2026-09 · Hardware V1.0
-Digital Inputs,"4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver, module-wetted from the +24VDC_FUSED rail; not isolated); per-channel PTC fuse, TVS surge suppression, and EMI filtering"
+Digital Inputs,"4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver, IEC 61131-2 Type 3 characteristics; module-wetted from the +24VDC_FUSED rail; not isolated); per-channel PTC fuse, TVS surge suppression, and EMI filtering"
 Relay outputs,6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit)
 Analog Inputs,"4 × 0–10 V, 16-bit (ADS1115)"
 Analog Outputs,"1 × 0–10 V, 12-bit (MCP4725)"
