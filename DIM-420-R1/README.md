@@ -542,7 +542,7 @@ Button presses are de‑bounced and detected in firmware. LED states are updated
 | Power Input | 24 V DC nominal |
 | File system | LittleFS persistent configuration storage |
 | Document revision | DS-DIM-420-R1 Rev. B · 2026-09 · Hardware R1 (V1.0) |
-| Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver, module-wetted from the 24VDC_PROTECTED rail; not isolated); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
+| Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver; the channel is isolated from the controller, while the loop is wetted from the module's own 24VDC_PROTECTED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Dimmer outputs | 2 × MOSFET phase-cut dimmer channels (leading / trailing edge, selectable); 1 A RMS per channel continuous, Ta ≤ 40 °C |
 | User Interface | 4 buttons, 9 LEDs (LED1–LED9) |
 | RS-485 | half-duplex Modbus RTU, not galvanically isolated |
@@ -564,7 +564,7 @@ Button presses are de‑bounced and detected in firmware. LED states are updated
 | Tightening torque | 0.5 Nm |
 | Net weight | 177 g |
 | Gross weight | 290 g |
-| Pack size | TBD |
+| Pack size | 140 × 125 × 94 mm (L × W × H) |
 <!-- hm:specs:end -->
 
 ## 5.4 Terminal Map

@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MiniPLC — terminal map</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">Position numbers count from the left of each row, as printed on the case</text>
+<rect x="46.0" y="92.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="85.0" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">230 V AC</text>
+<rect x="124.0" y="92.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="163.0" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">24 V DC</text>
+<rect x="202.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="260.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">1-WIRE/1</text>
+<rect x="319.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="377.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">1-WIRE/2</text>
+<rect x="436.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="494.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RELAY1</text>
+<rect x="553.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="611.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RELAY2</text>
+<rect x="670.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="728.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RELAY3</text>
+<rect x="787.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="845.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RELAY4</text>
+<rect x="904.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="962.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RELAY5</text>
+<rect x="1021.0" y="92.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="1079.5" y="110.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RELAY6</text>
+<rect x="46.0" y="124.0" width="1092.0" height="64" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+<circle cx="65.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<line x1="61.0" y1="144.0" x2="70.0" y2="144.0" stroke="#B42318" stroke-width="2"/>
+<text x="65.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">L</text>
+<text x="65.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">1</text>
+<circle cx="104.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<line x1="100.0" y1="144.0" x2="109.0" y2="144.0" stroke="#B42318" stroke-width="2"/>
+<text x="104.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">N</text>
+<text x="104.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">2</text>
+<circle cx="143.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="139.0" y1="144.0" x2="148.0" y2="144.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="143.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">V+</text>
+<text x="143.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">3</text>
+<circle cx="182.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="178.0" y1="144.0" x2="187.0" y2="144.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="182.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">0V</text>
+<text x="182.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">4</text>
+<circle cx="221.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="217.0" y1="144.0" x2="226.0" y2="144.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="221.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">+5V</text>
+<text x="221.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">5</text>
+<circle cx="260.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="256.0" y1="144.0" x2="265.0" y2="144.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="260.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">D</text>
+<text x="260.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">6</text>
+<circle cx="299.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="295.0" y1="144.0" x2="304.0" y2="144.0" stroke="#5B667A" stroke-width="2"/>
+<text x="299.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">Gnd</text>
+<text x="299.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">7</text>
+<circle cx="338.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="334.0" y1="144.0" x2="343.0" y2="144.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="338.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">+5V</text>
+<text x="338.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">8</text>
+<circle cx="377.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="373.0" y1="144.0" x2="382.0" y2="144.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="377.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">D</text>
+<text x="377.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">9</text>
+<circle cx="416.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="412.0" y1="144.0" x2="421.0" y2="144.0" stroke="#5B667A" stroke-width="2"/>
+<text x="416.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">Gnd</text>
+<text x="416.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">10</text>
+<circle cx="455.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="451.0" y1="144.0" x2="460.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="455.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NO</text>
+<text x="455.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">11</text>
+<circle cx="494.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="490.0" y1="144.0" x2="499.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="494.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">C</text>
+<text x="494.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">12</text>
+<circle cx="533.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="529.0" y1="144.0" x2="538.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="533.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NC</text>
+<text x="533.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">13</text>
+<circle cx="572.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="568.0" y1="144.0" x2="577.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="572.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NO</text>
+<text x="572.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">14</text>
+<circle cx="611.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="607.0" y1="144.0" x2="616.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="611.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">C</text>
+<text x="611.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">15</text>
+<circle cx="650.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="646.0" y1="144.0" x2="655.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="650.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NC</text>
+<text x="650.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">16</text>
+<circle cx="689.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="685.0" y1="144.0" x2="694.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="689.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NO</text>
+<text x="689.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">17</text>
+<circle cx="728.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="724.0" y1="144.0" x2="733.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="728.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">C</text>
+<text x="728.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">18</text>
+<circle cx="767.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="763.0" y1="144.0" x2="772.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="767.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NC</text>
+<text x="767.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">19</text>
+<circle cx="806.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="802.0" y1="144.0" x2="811.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="806.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NO</text>
+<text x="806.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">20</text>
+<circle cx="845.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="841.0" y1="144.0" x2="850.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="845.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">C</text>
+<text x="845.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">21</text>
+<circle cx="884.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="880.0" y1="144.0" x2="889.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="884.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NC</text>
+<text x="884.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">22</text>
+<circle cx="923.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="919.0" y1="144.0" x2="928.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="923.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NO</text>
+<text x="923.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">23</text>
+<circle cx="962.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="958.0" y1="144.0" x2="967.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="962.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">C</text>
+<text x="962.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">24</text>
+<circle cx="1001.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="997.0" y1="144.0" x2="1006.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="1001.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NC</text>
+<text x="1001.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">25</text>
+<circle cx="1040.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="1036.0" y1="144.0" x2="1045.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="1040.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NO</text>
+<text x="1040.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">26</text>
+<circle cx="1079.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="1075.0" y1="144.0" x2="1084.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="1079.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">C</text>
+<text x="1079.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">27</text>
+<circle cx="1118.5" cy="144.0" r="9" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+<line x1="1114.0" y1="144.0" x2="1123.0" y2="144.0" stroke="#0B1220" stroke-width="2"/>
+<text x="1118.5" y="172.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">NC</text>
+<text x="1118.5" y="204.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">28</text>
+<text x="46.0" y="228.0" font-family="Roboto, Arial, sans-serif" font-size="13" fill="#0B1220">Top row — mains and 24 V input, two 1-Wire buses, six relay outputs (28 positions)</text>
+<rect x="46.0" y="290.0" width="195.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="143.5" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">AI 0-10V</text>
+<rect x="241.0" y="290.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="280.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">AO 0-10V</text>
+<rect x="319.0" y="290.0" width="156.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="397.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RTD/1</text>
+<rect x="475.0" y="290.0" width="156.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="553.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RTD/2</text>
+<rect x="631.0" y="290.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="670.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">DI1</text>
+<rect x="709.0" y="290.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="748.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">DI2</text>
+<rect x="787.0" y="290.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="826.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">DI3</text>
+<rect x="865.0" y="290.0" width="78.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="904.0" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">DI4</text>
+<rect x="943.0" y="290.0" width="117.0" height="26" rx="4" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="1"/>
+<text x="1001.5" y="308.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" fill="#5B667A">RS-485</text>
+<rect x="46.0" y="322.0" width="1014.0" height="64" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+<circle cx="65.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="61.0" y1="342.0" x2="70.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="65.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">GND</text>
+<text x="65.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">1</text>
+<circle cx="104.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="100.0" y1="342.0" x2="109.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="104.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">AI1</text>
+<text x="104.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">2</text>
+<circle cx="143.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="139.0" y1="342.0" x2="148.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="143.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">AI2</text>
+<text x="143.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">3</text>
+<circle cx="182.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="178.0" y1="342.0" x2="187.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="182.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">AI3</text>
+<text x="182.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">4</text>
+<circle cx="221.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="217.0" y1="342.0" x2="226.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="221.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">AI4</text>
+<text x="221.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">5</text>
+<circle cx="260.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="256.0" y1="342.0" x2="265.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="260.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">AO</text>
+<text x="260.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">6</text>
+<circle cx="299.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="295.0" y1="342.0" x2="304.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="299.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">GND</text>
+<text x="299.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">7</text>
+<circle cx="338.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="334.0" y1="342.0" x2="343.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="338.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">1</text>
+<text x="338.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">8</text>
+<circle cx="377.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="373.0" y1="342.0" x2="382.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="377.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">2</text>
+<text x="377.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">9</text>
+<circle cx="416.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="412.0" y1="342.0" x2="421.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="416.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">3</text>
+<text x="416.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">10</text>
+<circle cx="455.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="451.0" y1="342.0" x2="460.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="455.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">4</text>
+<text x="455.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">11</text>
+<circle cx="494.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="490.0" y1="342.0" x2="499.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="494.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">1</text>
+<text x="494.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">12</text>
+<circle cx="533.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="529.0" y1="342.0" x2="538.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="533.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">2</text>
+<text x="533.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">13</text>
+<circle cx="572.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="568.0" y1="342.0" x2="577.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="572.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">3</text>
+<text x="572.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">14</text>
+<circle cx="611.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="607.0" y1="342.0" x2="616.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="611.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">4</text>
+<text x="611.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">15</text>
+<circle cx="650.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="646.0" y1="342.0" x2="655.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="650.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">GND</text>
+<text x="650.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">16</text>
+<circle cx="689.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="685.0" y1="342.0" x2="694.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="689.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">I.1</text>
+<text x="689.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">17</text>
+<circle cx="728.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="724.0" y1="342.0" x2="733.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="728.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">GND</text>
+<text x="728.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">18</text>
+<circle cx="767.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="763.0" y1="342.0" x2="772.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="767.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">I.2</text>
+<text x="767.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">19</text>
+<circle cx="806.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="802.0" y1="342.0" x2="811.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="806.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">GND</text>
+<text x="806.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">20</text>
+<circle cx="845.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="841.0" y1="342.0" x2="850.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="845.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">I.3</text>
+<text x="845.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">21</text>
+<circle cx="884.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="880.0" y1="342.0" x2="889.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="884.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">GND</text>
+<text x="884.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">22</text>
+<circle cx="923.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="919.0" y1="342.0" x2="928.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="923.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">I.4</text>
+<text x="923.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">23</text>
+<circle cx="962.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#5B667A" stroke-width="2"/>
+<line x1="958.0" y1="342.0" x2="967.0" y2="342.0" stroke="#5B667A" stroke-width="2"/>
+<text x="962.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">COM</text>
+<text x="962.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">24</text>
+<circle cx="1001.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="997.0" y1="342.0" x2="1006.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="1001.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">B</text>
+<text x="1001.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">25</text>
+<circle cx="1040.5" cy="342.0" r="9" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+<line x1="1036.0" y1="342.0" x2="1045.0" y2="342.0" stroke="#0B5ED7" stroke-width="2"/>
+<text x="1040.5" y="370.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1220">A</text>
+<text x="1040.5" y="402.0" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5B667A">26</text>
+<text x="46.0" y="426.0" font-family="Roboto, Arial, sans-serif" font-size="13" fill="#0B1220">Bottom row — analog in and out, two RTD inputs, four digital inputs, RS-485 (26 positions)</text>
+<rect x="46.0" y="486" width="1108.0" height="62" rx="6" fill="#FDEEEC" stroke="#B42318" stroke-width="1"/>
+<text x="64.0" y="511" font-family="Roboto, Arial, sans-serif" font-size="14" fill="#B42318" font-weight="700">L and N carry mains voltage.</text>
+<text x="64.0" y="533" font-family="Roboto, Arial, sans-serif" font-size="13" fill="#0B1220">Use one power input only — never 24 V DC at V+/0V and mains at L/N at the same time. Relay contacts may switch mains.</text>
+  <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="84" y="620" font-size="15" fill="#0B1220">Fixed PCB screw terminals, 5.08 mm pitch. Wire 0.5–2.5 mm² (AWG 20–14), torque 0.5 Nm.</text>
+  <text x="84" y="644" font-size="14" fill="#5B667A">Red marks mains, blue SELV, grey returns and references.</text>
+  <text x="1140" y="700" font-size="14" fill="#5B667A" text-anchor="end">MiniPLC</text>
+</svg>

@@ -8,7 +8,7 @@ The flagship HomeMaster controller: relays, digital inputs, 0–10 V analog in a
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document map:** [1. Overview](#1-overview) · [2. Features](#2-features) · [3. Specifications](#3-specifications) · [4. Hardware & Interface](#4-hardware--interface) · [5. Getting Started](#5-getting-started) · [6. Configuration](#6-configuration) · [7. Modbus Register Map](#7-modbus-register-map) · [8. ESPHome / Home Assistant Integration](#8-esphome--home-assistant-integration) · [9. Programming & Build](#9-programming--build) · [10. Maintenance & Troubleshooting](#10-maintenance--troubleshooting) · [11. Downloads & Resources](#11-downloads--resources) · [Open Source & Licensing](#open-source--licensing) · [12. Compliance & Certifications](#12-compliance--certifications) · [13. Support](#13-support)
+**Document map:** [1. Overview](#1-overview) · [2. Features](#2-features) · [3. Specifications](#3-specifications) · [4. Hardware & Interface](#4-hardware--interface) · [5. Getting Started](#5-getting-started) · [6. Configuration](#6-configuration) · [7. Modbus role](#7-modbus-role) · [8. ESPHome / Home Assistant Integration](#8-esphome--home-assistant-integration) · [9. Programming & Build](#9-programming--build) · [10. Maintenance & Troubleshooting](#10-maintenance--troubleshooting) · [11. Downloads & Resources](#11-downloads--resources) · [12. Open Source & Licensing](#12-open-source--licensing) · [13. Compliance & Certifications](#13-compliance--certifications) · [14. Support](#14-support)
 
 ## 1. Overview
 
@@ -23,13 +23,13 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - **Modbus RTU master** for the HomeMaster I/O module line over a deterministic RS-485 wired bus.
 - *The controller does the thinking; the server only visualizes* — critical logic runs on the MiniPLC; Home Assistant is dashboards and history.
 - **Improv** Wi-Fi onboarding (BLE/USB); runs local and offline without cloud dependency.
-- Open hardware (**CERN-OHL-W v2**) and firmware (**MIT**) — repairable, reproducible, no vendor lock-in.
+- Open hardware (**CERN-OHL-W v2**); our ESPHome configuration is **MIT** and the compiled firmware image is **GPL-3.0** — repairable, reproducible, no vendor lock-in. See [12. Open Source & Licensing](#12-open-source--licensing).
 
 ## 2. Features
 
 - ESP32-WROOM-32U-N16 (dual-core, 16 MB flash, Wi-Fi + Bluetooth, external antenna)
-- 4 × IEC 61131-2 compliant 24 V digital inputs (ISO1212 front-end), dry-contact (module-wetted), with PTC fuse, TVS surge and reverse-polarity protection; per-channel EMI filtering
-- Digital input switching thresholds: logic 0 at 0 … 9.2 V DC, undefined at 9.2 … 15.8 V DC, logic 1 at 15.8 … 24 V DC. The inputs are sourcing and must not be used to power anything.
+- 4 × 24 V DC digital inputs with IEC 61131-2 **Type 3** characteristics (ISO1212 front end, R_SENSE 562 Ω and R_THR 1 kΩ per channel), dry-contact (module-wetted), with PTC fuse, TVS surge and reverse-polarity protection; per-channel EMI filtering
+- Digital input switching thresholds, from the ISO1212 with the 1 kΩ R_THR fitted here: logic 0 below **8.7 V DC**, undefined **8.7 … 10.95 V DC**, logic 1 above **10.95 V DC** — the IEC 61131-2 Type 3 band. The inputs are sourcing and must not be used to power anything.
 - 6 × SPDT mechanical relay outputs (Hongfa HF115F/005-1ZS3) with NO / NC / COM terminals. System limit **3 A @ 250 VAC** (resistive) per channel — the board/system rating governs.
 - Relay contacts: 275 V rms metal-oxide varistor across each contact pair. Not suitable for the elevated open-contact voltage of directly connected capacitor motors — see [Safety](#51-safety-read-before-wiring).
 - 4 × analog inputs 0–10 V (ADS1115, 16-bit) with op-amp buffer and scaling network; maximum sampling rate 0.86 ksps, ESD rating 2 kV HBM / 1.5 kV CDM, with EMI and RF filtering
@@ -39,7 +39,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 - RS-485 / Modbus RTU bus (MAX485; non-isolated — see [RS-485 / Modbus RTU](#rs-485--modbus-rtu))
 - 128 × 64 OLED display (SH1106, I²C)
 - 4 front-panel buttons + 16 LEDs (PWR ×1, user ×3 U.1–U.3; U.3 is the status LED by default, reassignable; RX/TX ×2, DI ×4, relay ×6) + buzzer
-- PCF8563 real-time clock with on-board battery holder (battery sold separately)
+- PCF8563 real-time clock with an on-board coin-cell holder; the cell is not fitted and is not supplied
 - microSD card slot (SPI, power-switched 3.3 V rail)
 - Power input options: 24 V DC or 85–265 V AC (single isolated input module)
 - USB Type-C for programming and serial console (CP2102N, ESD-protected)
@@ -53,7 +53,7 @@ This repository includes the full ESPHome configuration used on shipped devices 
 
 ### Applications
 
-The MiniPLC acts as a Modbus RTU master on its RS-485 bus. Add HomeMaster I/O modules using the standard `modbus_controller:` and pre-built `packages:` blocks from each module's repository folder.
+The MiniPLC acts as a Modbus RTU master on its RS-485 bus. Each module below ships a ready-made ESPHome package; importing it is described step by step in [6.3 Connecting HomeMaster modules over RS-485](#63-connecting-homemaster-modules-over-rs-485), with a worked example.
 
 | Module | Function | Repository |
 |---|---|---|
@@ -79,7 +79,7 @@ Any standard Modbus RTU slave device can also be connected. Refer to each module
 | Power consumption | 150 mA @ 24 V DC (≈ 3.6 W), measured |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
 | Document revision | DS-MiniPLC Rev. B · 2026-09 · Hardware V1.0 |
-| Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver, IEC 61131-2 Type 3 characteristics; module-wetted from the +24VDC_FUSED rail; not isolated); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
+| Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver with IEC 61131-2 Type 3 characteristics; the channel is isolated from the controller, while the loop is wetted from the module's own +24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit) |
 | Analog Inputs | 4 × 0–10 V, 16-bit (ADS1115) |
 | Analog Outputs | 1 × 0–10 V, 12-bit (MCP4725) |
@@ -328,9 +328,24 @@ All hardware-assigned GPIOs are listed below. Do not reassign reserved GPIOs in 
 | GPIO27 | RMII CRS_DV (Ethernet) | No — reserved (Ethernet) |
 | GPIO0 | RMII 50 MHz REF (Ethernet) — strapping pin | No — reserved (Ethernet) |
 
+##### I²C addresses
+
+| Address | Device |
+|---|---|
+| 0x20 | PCF8574 #A — buttons, user LEDs, status LED, relays #4–#6 |
+| 0x21 | PCF8574 #B — relays #1–#3, user LEDs |
+| 0x3C | SH1106 128 × 64 OLED |
+| 0x48 | ADS1115 — analog inputs |
+| 0x51 | PCF8563 — real-time clock |
+| 0x60 | MCP4725 — analog output |
+
+The bus runs at 400 kHz with `scan: true`, so every address above appears in the
+ESPHome log at boot. A missing line there is a hardware fault, not a
+configuration error.
+
 ##### PCF8574 Mapping
 
-**PCF8574A (I²C 0x38)** — buttons, user LEDs, and status LED
+**PCF8574 #A (I²C 0x20)** — buttons, user LEDs, and status LED
 
 | Pin | Signal | Function |
 |---|---|---|
@@ -343,7 +358,7 @@ All hardware-assigned GPIOs are listed below. Do not reassign reserved GPIOs in 
 | P6 | LED3 | User LED #3 (Relay #4 control in default firmware) |
 | P7 | LED_STATUS | User LED U.3 (status by default, reassignable) |
 
-**PCF8574B (I²C 0x39)** — relays #1–#3 and user LEDs
+**PCF8574 #B (I²C 0x21)** — relays #1–#3 and user LEDs
 
 | Pin | Signal | Function |
 |---|---|---|
@@ -353,7 +368,7 @@ All hardware-assigned GPIOs are listed below. Do not reassign reserved GPIOs in 
 | P3 | LED #2 | User LED |
 | P4 | LED #3 | User LED |
 
-> ℹ️ Relays #4, #5, #6 share PCF8574A pins P6, P5, P4 with the user LEDs U.3 / U.2 / U.1 silkscreen labels — they are the same physical signal lines driving both the relay coil and the front-panel relay-status LED.
+> ℹ️ Relays #4, #5, #6 share PCF8574 #A pins P6, P5, P4 with the user LEDs U.3 / U.2 / U.1 silkscreen labels — they are the same physical signal lines driving both the relay coil and the front-panel relay-status LED.
 
 #### RTD jumper configuration
 
@@ -411,7 +426,7 @@ Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7
 
 #### Optional Ethernet (LAN8720)
 
-The MiniPLC has an on-board LAN8720 PHY (RMII, fixed pins) but Ethernet is **not enabled in the factory firmware** — Wi-Fi is used by default.
+The LAN8720 PHY and the RJ45 socket are fitted on every MiniPLC. "Optional" refers to the firmware, not the hardware: Ethernet is **not enabled in the factory firmware** — Wi-Fi is used by default, and the `ethernet:` block ships commented out in `miniplc.yaml`.
 
 ESPHome does not allow `wifi:` and `ethernet:` to be enabled at the same time, so switching to Ethernet means **replacing** the Wi-Fi setup, not adding to it.
 
@@ -455,6 +470,11 @@ components continue to work over Ethernet without changes. (Factory firmware
 - Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper (within the terminal part rating).
 - Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
 - All wiring terminals must be protected against accidental contact by an insulating front plate, wiring duct, or terminal cover. **Exposed live terminals are not permitted.**
+
+![Terminal map](https://config.home-master.eu/MiniPLC/Images/terminal_map.png)
+
+*Both terminal rows with position numbers. Red marks mains, blue SELV, grey
+returns and references.*
 
 <!-- hm:terminal-map:begin -->
 
@@ -563,11 +583,41 @@ The device has 16 LEDs total on the front panel: **PWR**, **U.1–U.3** (user; U
 | U.3 (default) | Blink pattern | OTA update in progress |
 
 > U.3 is a user LED. The default firmware uses it as the ESPHome `status_led` on
-> PCF8574A pin **P7**; it can be reassigned. Default patterns follow the
+> PCF8574 #A pin **P7**; it can be reassigned. Default patterns follow the
 > ESPHome `status_led` component (off = OK, slow blink = warning, fast blink =
 > setup error).
 
-#### Buttons (GPIO via PCF8574A)
+#### Display
+
+The 128 × 64 OLED (SH1106, I²C `0x3C`, rotated 180°) is driven by the factory
+firmware and refreshes once a second. It shows two things and nothing else:
+
+- **HOMEMASTER** in small type, centred at the top.
+- The **time**, `HH:MM`, in large type across the lower half, read from the
+  on-board PCF8563 clock.
+
+The display is not a menu and the four buttons do not navigate it. To put your
+own content on it, edit the `display:` lambda in your YAML after taking control.
+Time comes from the RTC, which is synchronised from Home Assistant on every
+connect — see [10.2 Real-time clock (RTC) battery](#102-real-time-clock-rtc-battery).
+
+#### Buzzer
+
+A piezo buzzer sits on **GPIO2** (LEDC PWM). It is exposed to Home Assistant as
+the **Buzzer** switch and is silent unless that switch is turned on: the factory
+firmware sounds it for no event of its own — no alarm, no boot tone, no error
+beep. Turning the switch on drives 2441 Hz at 75 % duty until it is turned off.
+Use it from an automation when you want an audible signal.
+
+#### microSD slot
+
+The slot is wired to the SPI bus with chip select on **GPIO15**, on a
+power-switched 3.3 V rail. **The factory firmware does not use it** — there is no
+SD component in `miniplc.yaml`, and no card is required for the device to run.
+The slot is there for your own YAML, for example local data logging. Nothing in
+this manual depends on a card being fitted.
+
+#### Buttons (GPIO via PCF8574 #A)
 
 The 4 front-panel buttons are exposed as binary sensors in ESPHome (`button_1` through `button_4`). Default behaviour: read-only input — pressing each triggers the matching binary sensor.
 
@@ -667,7 +717,7 @@ access (unless RTD sensors have claimed GPIO1/GPIO3 — see [Enabling RTD sensor
 ##### 3. Take control / adoption
 
 The device appears in ESPHome Device Builder as `homemaster-miniplc-<mac>` running
-`homemaster.miniplc 1.1.0`. Press **Take control** to import the full configuration
+`homemaster.miniplc 1.2.0`. Press **Take control** to import the full configuration
 into your dashboard. That step generates the **API encryption key** and **OTA
 password** for this device.
 
@@ -718,25 +768,324 @@ If any of these is missing, go to [10.3 Common issues](#103-common-issues).
 
 ## 6. Configuration
 
-The MiniPLC has no browser configuration tool. It runs ESPHome and is configured in YAML, so this section describes the shipped configuration; the expansion modules in the range have a WebConfig page instead.
+The MiniPLC has no browser configuration tool. It runs ESPHome and is configured
+in YAML. The expansion modules in the range have a WebConfig page instead — that
+difference matters when you set module addresses, below.
 
-The full shipped configuration is available in the repository:
-[miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml)
+### 6.1 Where the configuration lives
 
-The file includes:
+The configuration that ships on the device is published beside the firmware:
+[miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml).
+You do not edit that file. You take a copy of it into your own ESPHome dashboard
+and edit the copy:
 
-- ESP32 board / framework
-- Wi-Fi with Improv (BLE + Serial)
-- ESPHome API + vendor HTTP OTA (`update.http_request`) + ESPHome OTA
-- `dashboard_import` for one-click Take Control
-- `api.encryption` without a baked-in key + `provisioning:` (15 min window)
-- I²C bus with all on-board peripherals (PCF8574 ×2, ADS1115, MCP4725, PCF8563, SH1106)
-- RS-485 UART (GPIO17 / GPIO16, 19200 baud) ready for Modbus
-- All digital inputs, buttons, relays, user LEDs (U.3 is the status LED by default, reassignable), buzzer, analog inputs, analog output (DAC) with explicit `id` on every entity (Made for ESPHome compliant)
+1. Finish [commissioning](#wi-fi-provisioning-and-adoption) so the device is adopted.
+2. In ESPHome Device Builder press **Take control**. The full configuration is
+   imported into your dashboard as `homemaster-miniplc-<mac>.yaml`.
+3. Edit that file, press **Install**, and choose OTA.
 
-Optional features (1-Wire DS18B20 sensors, MAX31865 RTD sensors, microSD, Ethernet) are present in commented-out blocks — uncomment and adjust to enable. See also [Enabling RTD sensors in YAML](#83-enabling-rtd-sensors-in-yaml), [Enabling 1-Wire sensors in YAML](#84-enabling-1-wire-sensors-in-yaml), and [Optional Ethernet (LAN8720)](#optional-ethernet-lan8720).
+> ⚠️ `import_full_config: true` in the `dashboard_import:` block overwrites your
+> local edits on every dashboard import. After the first successful import set it
+> to `false`, or remove the `dashboard_import:` block, if you want to keep your
+> changes.
 
-## 7. Modbus Register Map
+> ⚠️ Keep the `http_request:`, `ota: platform: http_request` and `update:` blocks
+> if you want vendor-managed updates to keep working. Remove them and the device
+> updates only over ESPHome OTA or USB.
+
+### 6.2 What is already configured
+
+The shipped configuration brings up the hardware so you do not have to:
+
+| Block | What it sets up |
+|---|---|
+| `esp32:` | ESP32, ESP-IDF framework |
+| `wifi:` + `esp32_improv:` + `improv_serial:` | Wi-Fi and Improv provisioning over BLE and USB |
+| `api:` with `encryption:` and `provisioning:` | Encrypted native API, 15-minute provisioning window |
+| `i2c:` | `bus_a` on GPIO32 / GPIO33 at 400 kHz, with `scan: true` |
+| `spi:` | MISO GPIO12, MOSI GPIO13, CLK GPIO14 |
+| `uart:` | `uart_modbus` on GPIO17 / GPIO16 at 19200 baud |
+| `pcf8574:` ×2, `ads1115:`, `mcp4725`, `pcf8563`, `display:` | All on-board peripherals |
+| `binary_sensor:`, `switch:`, `sensor:`, `fan:`, `output:` | DI ×4, buttons ×4, relays ×6, user LEDs, buzzer, AI ×4, AO |
+| `status_led:` | U.3 on PCF8574 #A pin P7 |
+
+Analog inputs are polled every **60 s** by default (`update_interval: 60s` on each
+`ads1115` sensor). If you need faster readings, lower it in your own YAML.
+
+Optional features ship **commented out** — 1-Wire sensors, MAX31865 RTD inputs and
+the `ethernet:` block. Uncomment and adjust to enable. See
+[8.3 Enabling RTD sensors in YAML](#83-enabling-rtd-sensors-in-yaml),
+[8.4 Enabling 1-Wire sensors in YAML](#84-enabling-1-wire-sensors-in-yaml) and
+[Optional Ethernet (LAN8720)](#optional-ethernet-lan8720).
+
+### 6.3 Connecting HomeMaster modules over RS-485
+
+This is the MiniPLC's main job: it is the Modbus RTU **master** for the expansion
+range. The bus is already wired up in the shipped firmware as `uart_modbus`; what
+you add is a `modbus:` block and one package per module.
+
+#### Bus parameters
+
+| Parameter | Value |
+|---|---|
+| Baud rate | 19200 |
+| Data bits | 8 |
+| Parity | None |
+| Stop bits | 1 |
+| Terminals | A / B / COM — order on this module is **COM-B-A** |
+| Termination | 120 Ω at the two physical ends of the bus only |
+
+Every module on the bus must use the same parameters. Wiring rules are in
+[RS-485 / Modbus RTU](#rs-485--modbus-rtu).
+
+#### Procedure
+
+1. **Set the module's address.** Expansion modules carry a WebConfig page; set a
+   unique Modbus address there before putting the module on the bus. Two modules
+   at the same address will not both answer.
+2. **Wire A, B and COM** to the module, respecting the silkscreen on each board —
+   the terminal order is not the same across the range.
+3. **Fit 120 Ω** at the two ends of the bus, and nowhere else.
+4. **Power up** and check the ESPHome log. A module that answers appears in the
+   `[modbus]` traffic; one that does not logs a timeout.
+5. **Import the module's package** into your YAML, as below, and install.
+
+#### Worked example — one DIO-430-R1 at address 4
+
+```yaml
+uart:
+  id: uart_modbus
+  tx_pin: 17
+  rx_pin: 16
+  baud_rate: 19200
+  parity: NONE
+  stop_bits: 1
+
+modbus:
+  id: modbus_bus
+  uart_id: uart_modbus
+  turnaround_time: 100ms
+  send_wait_time: 250ms
+
+packages:
+  dio1:
+    url: https://github.com/isystemsautomation/homemaster-dev
+    ref: main
+    files:
+      - path: DIO-430-R1/Firmware/v0.2.0/default_dio_430_r1_plc/default_dio_430_r1_plc.yaml
+        vars:
+          dio_prefix: "DIO#1"
+          dio_id: dio_1
+          dio_address: 4       # the address set in the module's WebConfig
+    refresh: 1d
+```
+
+For a second module, duplicate the `dio1:` block as `dio2:` with its own
+`dio_id`, `dio_prefix` and `dio_address`. Each module's own README carries its
+package path, its register map and a manual mapping example if you would rather
+write the entities yourself.
+
+> ⚠️ **Set `turnaround_time` and `send_wait_time` explicitly.** ESPHome
+> **2026.7.0** raised the Modbus client defaults to 600 ms and 2000 ms. At those
+> values the bus carries roughly **1.5 transactions per second** whatever the baud
+> rate, because the controller stays silent for 600 ms after every response. Two
+> modules on one bus become sluggish; with three or more, a module can stop being
+> polled altogether — with no timeout and no CRC error in the log. The MiniPLC
+> requires ESPHome 2026.7.0 or newer, so this applies to every installation. The
+> two lines in the example restore the previous behaviour.
+
+#### How many modules, and how far
+
+Two different limits apply, and the one you hit first is almost never the
+electrical one.
+
+**Polling — the limit that matters.** Seven to ten modules per controller is the
+practical working point for a HomeMaster bus. Every module's registers are read
+in turn over one half-duplex line, so each module you add lengthens the cycle for
+all the others. Beyond ten, split the installation across more than one
+controller rather than lengthening the bus.
+
+**Electrical.** RS-485 budgets a bus at **32 unit loads**. The number of devices
+that allows depends on each device's unit load: the MiniPLC's MAX485 is a
+full-unit-load transceiver, not one of the reduced-load parts, so it counts as
+one. Check the unit load of anything else you put on the line.
+
+**Length.** At 19200 baud the cable is not the constraint in a building
+installation; termination, the COM reference and separation from power wiring
+are. Keep the bus to one trunk with short spurs, terminate only at the two ends,
+and run COM to every node.
+
+Any standard Modbus RTU slave can be added the same way, with a
+`modbus_controller:` block of your own.
+
+### 6.4 Configuring the inputs and outputs
+
+Everything below is edited in **your** copy of the configuration, after
+**Take control**. The shipped `miniplc.yaml` is the starting point, not the file
+you edit.
+
+#### Digital inputs
+
+The four inputs are plain `binary_sensor` entries on GPIO36, GPIO39, GPIO34 and
+GPIO35. Two things are usually wanted:
+
+```yaml
+binary_sensor:
+  - platform: gpio
+    id: di_1
+    name: "DI #1"
+    pin:
+      number: GPIO36
+      inverted: true          # closed contact reads ON
+    filters:
+      - delayed_on: 20ms      # debounce a mechanical contact
+      - delayed_off: 20ms
+```
+
+`inverted: true` flips the sense of the contact. The `delayed_on` / `delayed_off`
+filters are the debounce: raise them if a worn contact chatters, but keep them
+below the shortest pulse you need to catch.
+
+#### Relay outputs
+
+The six relays are GPIO switches on the two PCF8574 expanders. What the relay
+does at power-on is set by `restore_mode`:
+
+```yaml
+switch:
+  - platform: gpio
+    id: relay_1
+    name: "RELAY #1"
+    restore_mode: RESTORE_DEFAULT_OFF
+    pin:
+      pcf8574: pcf8574_hub_b
+      number: 2
+      mode:
+        output: true
+      inverted: true
+```
+
+| `restore_mode` | After a power cut the relay comes back |
+|---|---|
+| `RESTORE_DEFAULT_OFF` | in its previous state; off the first time ever |
+| `RESTORE_DEFAULT_ON` | in its previous state; on the first time ever |
+| `ALWAYS_OFF` | always off, whatever it was |
+| `ALWAYS_ON` | always on, whatever it was |
+
+The shipped configuration sets none of these, so the ESPHome default applies and
+the relays come up **off**. Choose deliberately for anything that must fail safe.
+
+#### Analog inputs
+
+Each input is an `ads1115` sensor. The `multiplexer` and the `× 3` filter map the
+0–10 V terminal to the chip's input range — leave both alone. The two things
+worth changing are how often it reads and how much it smooths:
+
+```yaml
+sensor:
+  - platform: ads1115
+    id: ai_1
+    ads1115_id: ads1115_hub
+    multiplexer: 'A3_GND'
+    gain: 6.144
+    name: "AI 1"
+    update_interval: 10s      # shipped value is 60s
+    filters:
+      - multiply: 3
+      - median:
+          window_size: 5
+```
+
+**The shipped `update_interval` is 60 s.** A sensor that seems to lag is usually
+this and not the wiring.
+
+#### Analog output
+
+The 0–10 V output is an MCP4725 exposed as a `fan` so it appears in Home
+Assistant with a percentage slider. To drive it from an automation, set the fan
+speed; 100 % is 10 V.
+
+#### User LEDs and the buzzer
+
+U.1, U.2 and U.3 are GPIO switches on the expanders. **U.3 is the status LED by
+default** — reassign `status_led:` to another pin before you use U.3 for your own
+purpose, or the firmware will keep writing to it.
+
+The buzzer is a template switch on GPIO2. Turn it on from an automation for an
+audible signal; it is silent otherwise.
+
+### 6.5 Modbus addresses
+
+Every module on the bus needs its own address. Get this right before wiring, and
+keep a written list — an address clash does not announce itself, it just means
+one module never answers.
+
+| | |
+|---|---|
+| Valid range | **1 – 247** |
+| Factory address | **3** on every expansion module |
+| Baud rates | 9600, 19200, 38400, 57600, 115200 — the MiniPLC's bus runs at **19200** |
+| Frame | 8 data bits, no parity, 1 stop bit |
+
+**Every module ships on address 3.** Two un-addressed modules on one bus will
+both try to answer. Address them one at a time, before they go on the line.
+
+#### Setting an address
+
+Over USB-C, on the module's own WebConfig page — this is the way to do it for a
+module you have in your hand. Connect the module to a computer, open WebConfig,
+set the Modbus address and baud rate, save.
+
+Over Modbus, for a module already installed and reachable: write holding
+register **3** (`MB_ADDR`) and, if needed, holding register **4** (`MB_BAUD`).
+The change takes effect immediately, so the current connection drops and you
+reconnect at the new address. Pulse coil **6** (`SAVE_CFG`) to store it and coil
+**7** (`REBOOT`) if the module needs restarting. Each module's own README carries
+its register map.
+
+#### Keeping the plan
+
+Write the addresses down with the installation, not only in the YAML. A useful
+habit is to leave gaps — 11, 12, 13 for lighting, 21, 22 for shutters — so a
+module added later does not force a renumber.
+
+| Address | Module | Where |
+|---|---|---|
+| 11 | DIO-430-R1 | hallway cabinet |
+| 12 | DIM-420-R1 | hallway cabinet |
+| 21 | STR-3221-R1 | stairwell |
+
+### 6.6 Backup, and getting back to a known state
+
+#### What to keep a copy of
+
+- **Your YAML.** This is the real backup: with it, a replacement unit is a flash
+  and an install away. Keep it where your Home Assistant configuration is backed
+  up, or in version control.
+- **The API encryption key**, generated for this device at Take control. You need
+  it to add the device to a different Home Assistant instance, or to add it again
+  after removing it. It can be read later from the device page in Home Assistant,
+  under **Device info → Show encryption key**, while the device is still adopted.
+- **The OTA password**, generated at the same time.
+- **The module addresses** on the RS-485 bus, as above.
+
+A Home Assistant backup covers the ESPHome dashboard, and therefore your YAML, if
+ESPHome runs as a Home Assistant add-on. If you run ESPHome elsewhere, back it up
+yourself.
+
+#### There is no factory-reset button
+
+The MiniPLC has no reset combination and no reset entity: nothing on the device
+erases its configuration. What you can do instead:
+
+- **Change the Wi-Fi network** — re-provision over USB-C with Improv at any time.
+  The serial path works regardless of the state the device is in.
+- **Move the device to another Home Assistant** — add it there with its
+  encryption key; no reset is needed.
+- **Return it to the factory image** — reflash over USB-C, which erases what was
+  on it. See [9.3 Recovery](#93-recovery--usb-flashing-of-the-factory-image).
+
+## 7. Modbus role
 
 The MiniPLC publishes no Modbus register map of its own. It is the **master** on the RS-485 bus: the shipped firmware exposes the UART as `uart_modbus` and leaves the `modbus_controller:` blocks to the integrator, so the register map that matters is the one belonging to each expansion module on the bus. Those are documented in each module's own README.
 
@@ -763,7 +1112,7 @@ If you remove these blocks, update via ESPHome OTA or USB instead.
 
 #### ESPHome compatibility
 
-- Minimum ESPHome version for firmware **1.1.0**: **2026.7.0** (`esphome.min_version`)
+- Minimum ESPHome version for firmware **1.2.0**: **2026.7.0** (`esphome.min_version`)
 
 ### 8.2 Entities exposed
 
@@ -774,7 +1123,7 @@ If you remove these blocks, update via ESPHome OTA or USB instead.
 |---|---|---|---|
 | ESP Status | Binary Sensor | Enabled | Wi-Fi / API connection status |
 | DI #1 – DI #4 | Binary Sensor | Enabled | 24 V DC digital inputs (GPIO36/39/34/35) |
-| Button #1 – Button #4 | Binary Sensor | Enabled | Front-panel buttons (PCF8574A pins 0–3) |
+| Button #1 – Button #4 | Binary Sensor | Enabled | Front-panel buttons (PCF8574 #A pins 0–3) |
 | RELAY #1 – RELAY #6 | Switch | Enabled | SPDT relay outputs (PCF8574 pins) |
 | LED #2, LED #3 | Switch | Enabled | User LEDs |
 | Buzzer | Switch | Enabled | Front-panel piezo buzzer (PWM, GPIO2) |
@@ -877,7 +1226,30 @@ The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for seria
 
 **Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
 
-### 9.2 Flashing — USB recovery / factory firmware
+### 9.2 Installing your own firmware
+
+This is the normal route, and it needs no USB cable. The device arrives already
+flashed; in ordinary use you never open a flashing tool at all.
+
+1. **Have ESPHome running.** As a Home Assistant add-on, or standalone — either
+   is fine, as long as it is on the same network as the device.
+2. **Finish commissioning** ([5. Getting Started](#5-getting-started)). The
+   device then shows up in ESPHome Device Builder on its own.
+3. **Press Take control.** The shipped configuration is imported into your
+   dashboard as your own file.
+4. **Edit that file** — see [6.4 Configuring the inputs and
+   outputs](#64-configuring-the-inputs-and-outputs).
+5. **Press Install.** The useful choice is **Wirelessly** (OTA): the device is
+   rebuilt and updated over the network. **Plug into this computer** and
+   **Manual download** are there for when the network path is not available.
+
+> ⚠️ Once you install your own build, vendor-managed updates stop applying to
+> this device unless you keep the `update:`, `http_request:` and
+> `ota: platform: http_request` blocks in your YAML. That is usually what you
+> want — you are now the one deciding when it updates — but it is a choice, so
+> make it knowingly.
+
+### 9.3 Recovery — USB flashing of the factory image
 
 Use this when the flash has been erased, or when the unit ran other firmware and OTA alone cannot restore the factory image. The factory binary is a full image (bootloader + partition table + app) flashed at offset `0x0`.
 
@@ -889,7 +1261,7 @@ Use this when the flash has been erased, or when the unit ran other firmware and
 
 The OTA app image (`homemaster-miniplc-firmware.ota.bin`) remains for managed HTTP updates and does not replace a missing bootloader or partition table.
 
-### 9.3 Firmware updates
+### 9.4 Firmware updates
 
 The device supports two firmware update methods:
 
@@ -978,9 +1350,9 @@ In normal operation the MiniPLC synchronises time from Home Assistant on every W
 
 ### Version history
 
-Firmware release history is kept in [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md). The current factory image is **1.1.0**; `esphome.min_version` for it is **2026.7.0**.
+Firmware release history is kept in [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md). The current factory image is **1.2.0**; `esphome.min_version` for it is **2026.7.0**. Release 1.2.0 removed the Wi-Fi fallback access point and the captive portal, for RED Art. 3(3)(d) / EN 18031-1. Provisioning is Improv only — see [5. Getting Started](#5-getting-started).
 
-## Open Source & Licensing
+## 12. Open Source & Licensing
 
 HomeMaster is published under more than one licence, because the parts have
 different origins. The table says which licence covers what, and where the terms
@@ -1035,7 +1407,7 @@ Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
 **Telephone:** +40 747 757 798
 **Website:** [https://www.home-master.eu](https://www.home-master.eu)
 
-## 12. Compliance & Certifications
+## 13. Compliance & Certifications
 
 The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand) maintains the technical documentation, a signed EU Declaration of Conformity (DoC), and a signed UK PSTI statement of compliance for Great Britain.
 
@@ -1059,7 +1431,7 @@ The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® br
 
 **HomeMaster®** is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L., EUTM No. 019082911, registered with EUIPO on 15 January 2025.
 
-## 13. Support
+## 14. Support
 
 | Channel | Link |
 |---|---|
