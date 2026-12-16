@@ -63,7 +63,7 @@
   <rect x="60" y="540" width="1080" height="38" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
   <text x="76" y="565" font-size="14" font-weight="600" fill="#B42318">The inputs are sourcing and wetted by the module. Never apply an external voltage to I.1–I.4.</text>
   <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
-  <text x="84" y="620" font-size="15" fill="#0B1220">Logic 0 at 0–9.2 V DC, undefined at 9.2–15.8 V DC, logic 1 at 15.8–24 V DC.</text>
-  <text x="84" y="644" font-size="14" fill="#5B667A">Per-channel PTC fuse, TVS surge suppression and EMI filtering. Inputs are not galvanically isolated. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
+  <text x="84" y="620" font-size="15" fill="#0B1220">IEC 61131-2 Type 3: logic 0 below 8.7 V DC, undefined 8.7–10.95 V DC, logic 1 above 10.95 V DC.</text>
+  <text x="84" y="644" font-size="14" fill="#5B667A">PTC fuse, TVS and EMI per channel. Channel isolated from the MCU, no barrier to the field. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
   <text x="1140" y="700" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster MiniPLC · wiring</text>
 </svg>
