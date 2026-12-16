@@ -433,12 +433,30 @@ Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7
 
 ##### Terminal mapping (per RTD block)
 
-| Terminal | Signal |
-|---|---|
-| 1 | FORCE+ |
-| 2 | RTDIN+ |
-| 3 | RTDIN− |
-| 4 | FORCE− |
+| Terminal | Signal | Used by |
+|---|---|---|
+| 1 | FORCE− | 4-wire only |
+| 2 | RTDIN− | every mode |
+| 3 | RTDIN+ | every mode |
+| 4 | FORCE+ | 3- and 4-wire |
+
+##### Which terminals to use
+
+| Mode | Terminals | How the sensor lands on them |
+|---|---|---|
+| 2-wire | **2 and 3** | One lead to each. J1 and J8 tie the FORCE pins to the RTDIN pins on the board, so terminals 1 and 4 stay empty. |
+| 3-wire | **2, 3 and 4** | The two leads at one end of the sensor go to **3 and 4**; the single lead at the other end goes to **2**. Terminal 1 stays empty — J8 still ties it to terminal 2. |
+| 4-wire | **1, 2, 3 and 4** | Two leads at each end: one end to **1 and 2**, the other to **3 and 4**. |
+
+> **Correction (2026-12-17).** Until this revision the table above ran
+> the other way round — terminal 1 as FORCE+ — and the figure showed a
+> 3-wire sensor on terminals 1, 2 and 3. The order was read back from
+> the fabrication netlist: terminal 1 is the chip's pin 9 and terminal 4
+> its pin 5, and the jumper block confirms which pair is which, because
+> J8 bridges terminals 1 and 2 and is the jumper that stays fitted in
+> 3-wire. A 2-wire sensor is unaffected: it uses the middle two
+> terminals either way, which is why this went unnoticed. If you have a
+> 3- or 4-wire sensor wired to an earlier version of this page, move it.
 
 ##### How to change sensor type or wiring
 

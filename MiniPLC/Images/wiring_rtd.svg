@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
   <rect width="1200" height="720" fill="#FFFFFF"/>
   <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MiniPLC — RTD inputs PT100 / PT1000</text>
-  <text x="60" y="90" font-size="15" fill="#5B667A">Bottom row, positions 8 to 15. Two channels, four terminals each: FORCE+, RTDIN+, RTDIN−, FORCE−.</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">Bottom row, positions 8 to 15. Two channels, four terminals each: FORCE−, RTDIN−, RTDIN+, FORCE+.</text>
   <rect x="60" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
   <rect x="60" y="126" width="340" height="44" rx="10" fill="#0B5ED7"/>
   <rect x="60" y="156" width="340" height="14" fill="#0B5ED7"/>
@@ -59,13 +59,13 @@
   <path d="M548 244 L652 200" stroke="#0B1220" stroke-width="2"/>
   <text x="600" y="192" font-size="14" fill="#5B667A" text-anchor="middle">PT100 / PT1000</text>
   <path d="M540 222 H504 V250" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <path d="M516 380 V250 H504" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <circle cx="504" cy="250" r="5" fill="#0B5ED7"/>
-  <path d="M572 380 V278 H516" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <circle cx="516" cy="278" r="5" fill="#0B5ED7"/>
   <path d="M660 222 H696 V250" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <path d="M628 380 V250 H696" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M684 380 V250 H696" fill="none" stroke="#0B5ED7" stroke-width="3"/>
   <circle cx="696" cy="250" r="5" fill="#0B5ED7"/>
+  <path d="M628 380 V278 H684" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <circle cx="684" cy="278" r="5" fill="#0B5ED7"/>
+  <path d="M572 380 V250 H504" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <circle cx="504" cy="250" r="5" fill="#0B5ED7"/>
   <text x="454" y="474" font-size="15" fill="#0B1220">Two leads at one end.</text>
   <text x="454" y="498" font-size="14" fill="#5B667A">The usual compromise for long runs.</text>
   <rect x="800" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
@@ -93,15 +93,15 @@
   <path d="M918 244 L1022 200" stroke="#0B1220" stroke-width="2"/>
   <text x="970" y="192" font-size="14" fill="#5B667A" text-anchor="middle">PT100 / PT1000</text>
   <path d="M910 222 H874 V250" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <path d="M886 380 V250 H874" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <circle cx="874" cy="250" r="5" fill="#0B5ED7"/>
-  <path d="M942 380 V278 H886" fill="none" stroke="#0B5ED7" stroke-width="3"/>
-  <circle cx="886" cy="278" r="5" fill="#0B5ED7"/>
   <path d="M1030 222 H1066 V250" fill="none" stroke="#0B5ED7" stroke-width="3"/>
   <path d="M1054 380 V250 H1066" fill="none" stroke="#0B5ED7" stroke-width="3"/>
   <circle cx="1066" cy="250" r="5" fill="#0B5ED7"/>
   <path d="M998 380 V278 H1054" fill="none" stroke="#0B5ED7" stroke-width="3"/>
   <circle cx="1054" cy="278" r="5" fill="#0B5ED7"/>
+  <path d="M886 380 V250 H874" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <circle cx="874" cy="250" r="5" fill="#0B5ED7"/>
+  <path d="M942 380 V278 H886" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <circle cx="886" cy="278" r="5" fill="#0B5ED7"/>
   <text x="824" y="474" font-size="15" fill="#0B1220">Two leads at each end.</text>
   <text x="824" y="498" font-size="14" fill="#5B667A">Best accuracy.</text>
   <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
