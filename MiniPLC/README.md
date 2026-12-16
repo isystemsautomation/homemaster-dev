@@ -91,9 +91,10 @@ cabinet, and [4.8 RS-485](#48-rs-485) says what to do about it.
 ## 3. Mount it and bring it online
 ### 3.1 What you need
 
-**In the box:** the module, with the CR2032 clock battery already
-fitted, and the external Wi-Fi antenna with its SMA connector. No
-power supply, no sensors and no DIN rail — those are listed below.
+**In the box:** the module and the external Wi-Fi antenna with its SMA
+connector. Nothing else: no power supply, no DIN rail, and no cell in the
+RTC holder — see [7.3 Real-time clock battery](#73-real-time-clock-battery).
+You supply everything in the list below.
 
 - A 35 mm DIN rail inside a closed, ventilated control cabinet.
 - One power source: a 24 V DC SELV supply, **or** a mains feed through an MCB. Never both at once.
@@ -308,7 +309,7 @@ returns and references.*
 | SD card |  |  |
 | USB-C |  |  |
 | ANTENNA | SMA |  |
-| DISPLAY |  | on-board screen with four navigation buttons |
+| DISPLAY |  | on-board screen; four buttons, nothing bound to them in the factory firmware |
 
 **Housing notes**
 
@@ -649,7 +650,7 @@ Four things are present in the hardware and deliberately quiet in the shipped fi
 | **microSD** | Slot wired to SPI with chip select on GPIO15. The factory firmware has no SD component and needs no card. |
 | **Buzzer** | Present on GPIO2 and silent. It sounds only when you turn the **Buzzer** switch on. |
 
-The display is on and shows two things: **HOMEMASTER** and the time from the on-board clock, refreshed once a second. The four buttons do not navigate it; they are plain binary sensors.
+The display is on and shows two things: **HOMEMASTER** and the time from the on-board clock, refreshed once a second. The four buttons do not navigate it. Nothing is bound to them in the factory firmware: they appear in Home Assistant as binary sensors, free for you to use in your own automations.
 
 ### 6.2 Where the configuration lives
 
