@@ -4,7 +4,7 @@ Storage,"16 MB flash on the module; microSD slot (SPI, power-switched 3.3 V rail
 Power Input,"24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N)"
 Power consumption,"150 mA @ 24 V DC (≈ 3.6 W), measured"
 RTC,"RTC (PCF8563); backup battery holder, battery not fitted"
-Document revision,DS-MiniPLC Rev. B · 2026-09 · Hardware V1.0
+Document revision,DS-MiniPLC Rev. C · 2026-12 · Hardware V1.0
 Digital Inputs,"4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver with IEC 61131-2 Type 3 characteristics; the channel is isolated from the controller, while the loop is wetted from the module's own +24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering"
 Relay outputs,6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit)
 Analog Inputs,"4 × 0–10 V, 16-bit (ADS1115)"
@@ -13,8 +13,8 @@ Temperature Inputs,"2 × RTD (PT100/PT1000 via MAX31865), 2 × 1-Wire (DS18B20 c
 Display,128 × 64 OLED (SH1106)
 User Interface,"4 buttons, 16 LEDs: PWR ×1, user ×3 (U.1–U.3; U.3 is the status LED by default, reassignable), RX/TX ×2, DI ×4, relay ×6"
 RS-485,"non-isolated RS-485 (MAX485; transceiver shares logic ground); half-duplex Modbus RTU, not galvanically isolated"
-Wi-Fi,Wi-Fi (ESP32)
-Ethernet,Optional Ethernet (LAN8720 PHY)
+Wi-Fi,"Wi-Fi (ESP32), external antenna on SMA; antenna supplied"
+Ethernet,LAN8720 PHY and RJ45 fitted on every unit; not enabled in the factory firmware
 USB,"USB-C (ESD protected, CC detection, data to ESP32)"
 Operating temperature,0 °C to +40 °C
 Storage temperature,−10 °C to +55 °C
