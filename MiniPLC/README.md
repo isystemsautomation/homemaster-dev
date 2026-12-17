@@ -8,7 +8,7 @@ The flagship HomeMaster controller: relays, digital inputs, 0–10 V analog in a
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MiniPLC Rev. B · 2026-12-17
+**Document:** UM-MiniPLC Rev. C · 2026-12-17
 
 Install it in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). Everything after that is for changing what it does, and the [appendix](#appendix) is reference.
 
