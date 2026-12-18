@@ -1,0 +1,104 @@
+# Translation register
+
+Every HomeMaster customer document, the language it exists in, and whether that language is up to date with the English.
+
+English is the source. Every document is generated from files in our own repository, and the register records the SHA-256 of those files. A translation records the hash it was made from; when the English source changes, the hash no longer matches and the row says so. That is the whole mechanism — there is no judgement in it, and nothing to remember to update.
+
+Languages tracked: French, German, Italian, Spanish, Romanian. A language with no row for a document has no translation of it yet.
+
+| State | Meaning |
+|---|---|
+| `source` | the English document — what everything else is compared against |
+| `current` | translated from exactly this English source |
+| `stale` | the English changed afterwards; the translation needs re-reading |
+| `missing` | not translated into this language yet |
+
+## Documents
+
+| Document | Module | Type | Number | Revision | EN source (SHA-256) |
+|---|---|---|---|---|---|
+| `MiniPLC/datasheet` | MiniPLC | Datasheet | DS-MiniPLC Rev. C | DS-MiniPLC Rev. C · 2026-12 · Hardware V1.0 | `255cf1f900b16dcd…` |
+| `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `830b425b0e507068…` |
+| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. D | UM-MiniPLC Rev. D · 2026-12-18 | `050295b581e8b655…` |
+| `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC |  | `0ba7f1c2f1348fc9…` |
+| `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
+| `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
+| `STR-3221-R1/manual` | STR-3221-R1 | User Manual | UM-STR-3221-R1 |  | `7bb57c670c6fa12f…` |
+| `AIO-422-R1/manual` | AIO-422-R1 | User Manual | UM-AIO-422-R1 |  | `4a6e75b61ae3ba94…` |
+| `DIO-430-R1/manual` | DIO-430-R1 | User Manual | UM-DIO-430-R1 |  | `044b1ca53843d735…` |
+| `RGB-621-R1/manual` | RGB-621-R1 | User Manual | UM-RGB-621-R1 |  | `764a6b3fa664ccbd…` |
+| `DIM-420-R1/manual` | DIM-420-R1 | User Manual | UM-DIM-420-R1 |  | `bff35a9fe215ff45…` |
+| `ENM-223-R1/manual` | ENM-223-R1 | User Manual | UM-ENM-223-R1 |  | `b0fa9d104f3bd535…` |
+| `WLD-521-R1/manual` | WLD-521-R1 | User Manual | UM-WLD-521-R1 |  | `b2bae1197b550a94…` |
+
+## Languages
+
+| Document | Language | State | Revision | Note |
+|---|---|---|---|---|
+| `MiniPLC/datasheet` | French | `missing` |  |  |
+| `MiniPLC/datasheet` | German | `missing` |  |  |
+| `MiniPLC/datasheet` | Italian | `missing` |  |  |
+| `MiniPLC/datasheet` | Spanish | `missing` |  |  |
+| `MiniPLC/datasheet` | Romanian | `missing` |  |  |
+| `MiniPLC/declaration` | French | `missing` |  |  |
+| `MiniPLC/declaration` | German | `missing` |  |  |
+| `MiniPLC/declaration` | Italian | `missing` |  |  |
+| `MiniPLC/declaration` | Spanish | `missing` |  |  |
+| `MiniPLC/declaration` | Romanian | `missing` |  |  |
+| `MiniPLC/manual` | French | `missing` |  |  |
+| `MiniPLC/manual` | German | `missing` |  |  |
+| `MiniPLC/manual` | Italian | `missing` |  |  |
+| `MiniPLC/manual` | Spanish | `missing` |  |  |
+| `MiniPLC/manual` | Romanian | `missing` |  |  |
+| `MicroPLC/manual` | French | `missing` |  |  |
+| `MicroPLC/manual` | German | `missing` |  |  |
+| `MicroPLC/manual` | Italian | `missing` |  |  |
+| `MicroPLC/manual` | Spanish | `missing` |  |  |
+| `MicroPLC/manual` | Romanian | `missing` |  |  |
+| `OpenthermGateway/manual` | French | `missing` |  |  |
+| `OpenthermGateway/manual` | German | `missing` |  |  |
+| `OpenthermGateway/manual` | Italian | `missing` |  |  |
+| `OpenthermGateway/manual` | Spanish | `missing` |  |  |
+| `OpenthermGateway/manual` | Romanian | `missing` |  |  |
+| `ALM-173-R1/manual` | French | `missing` |  |  |
+| `ALM-173-R1/manual` | German | `missing` |  |  |
+| `ALM-173-R1/manual` | Italian | `missing` |  |  |
+| `ALM-173-R1/manual` | Spanish | `missing` |  |  |
+| `ALM-173-R1/manual` | Romanian | `missing` |  |  |
+| `STR-3221-R1/manual` | French | `missing` |  |  |
+| `STR-3221-R1/manual` | German | `missing` |  |  |
+| `STR-3221-R1/manual` | Italian | `missing` |  |  |
+| `STR-3221-R1/manual` | Spanish | `missing` |  |  |
+| `STR-3221-R1/manual` | Romanian | `missing` |  |  |
+| `AIO-422-R1/manual` | French | `missing` |  |  |
+| `AIO-422-R1/manual` | German | `missing` |  |  |
+| `AIO-422-R1/manual` | Italian | `missing` |  |  |
+| `AIO-422-R1/manual` | Spanish | `missing` |  |  |
+| `AIO-422-R1/manual` | Romanian | `missing` |  |  |
+| `DIO-430-R1/manual` | French | `missing` |  |  |
+| `DIO-430-R1/manual` | German | `missing` |  |  |
+| `DIO-430-R1/manual` | Italian | `missing` |  |  |
+| `DIO-430-R1/manual` | Spanish | `missing` |  |  |
+| `DIO-430-R1/manual` | Romanian | `missing` |  |  |
+| `RGB-621-R1/manual` | French | `missing` |  |  |
+| `RGB-621-R1/manual` | German | `missing` |  |  |
+| `RGB-621-R1/manual` | Italian | `missing` |  |  |
+| `RGB-621-R1/manual` | Spanish | `missing` |  |  |
+| `RGB-621-R1/manual` | Romanian | `missing` |  |  |
+| `DIM-420-R1/manual` | French | `missing` |  |  |
+| `DIM-420-R1/manual` | German | `missing` |  |  |
+| `DIM-420-R1/manual` | Italian | `missing` |  |  |
+| `DIM-420-R1/manual` | Spanish | `missing` |  |  |
+| `DIM-420-R1/manual` | Romanian | `missing` |  |  |
+| `ENM-223-R1/manual` | French | `missing` |  |  |
+| `ENM-223-R1/manual` | German | `missing` |  |  |
+| `ENM-223-R1/manual` | Italian | `missing` |  |  |
+| `ENM-223-R1/manual` | Spanish | `missing` |  |  |
+| `ENM-223-R1/manual` | Romanian | `missing` |  |  |
+| `WLD-521-R1/manual` | French | `missing` |  |  |
+| `WLD-521-R1/manual` | German | `missing` |  |  |
+| `WLD-521-R1/manual` | Italian | `missing` |  |  |
+| `WLD-521-R1/manual` | Spanish | `missing` |  |  |
+| `WLD-521-R1/manual` | Romanian | `missing` |  |  |
+
+Generated by `tools/translation_register.py`. Do not edit by hand.

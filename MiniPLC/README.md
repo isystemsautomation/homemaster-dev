@@ -8,7 +8,7 @@ The flagship HomeMaster controller: relays, digital inputs, 0–10 V analog in a
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MiniPLC Rev. C · 2026-12-17
+**Document:** UM-MiniPLC Rev. D · 2026-12-18
 
 Install it in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). Everything after that is for changing what it does, and the [appendix](#appendix) is reference.
 
@@ -212,9 +212,12 @@ With the device powered and adopted, you should see all of the following:
 
 The clock on the display refreshes every second, so it is the first sign
 the device is running. Entities appear in Home Assistant as soon as the
-API connects, but the analog, RTD and 1-Wire values are polled on a
-60-second interval in the shipped configuration — a channel can read
-*unknown* for up to a minute after power-up without anything being wrong.
+API connects, but the analog inputs are polled on a 60-second interval in
+the shipped configuration — a channel can read *unknown* for up to a minute
+after power-up without anything being wrong. **The RTD and 1-Wire sensors
+are not in the shipped configuration at all** and no values appear for them
+until you enable them yourself; see
+[6.3 What is already configured](#63-what-is-already-configured).
 The vendor firmware-update check runs 10 seconds after the network comes
 up. Shorten `update_interval` on a sensor if you want it faster.
 
@@ -237,91 +240,7 @@ One channel at a time. Each figure is followed by the rules that are not on it, 
 *Both terminal rows with position numbers. Red marks mains, blue SELV, grey
 returns and references.*
 
-<!-- hm:terminal-map:begin -->
-
-**Top row** (220Vac | 24Vdc | 1-WIRE/1 | 1-WIRE/2 | RELAY1-6)
-
-| Pos | Label | Group | Function |
-|-----|-------|-------|----------|
-| 1 | L | POWER_AC | AC line (MAINS) |
-| 2 | N | POWER_AC | AC neutral (MAINS) |
-| 3 | V+ | POWER_DC | 24 V DC input |
-| 4 | 0V | POWER_DC | 24 V DC return |
-| 5 | +5V | BUS1 | 1-Wire bus 1 supply |
-| 6 | D | BUS1 | 1-Wire bus 1 data |
-| 7 | Gnd | BUS1 | 1-Wire bus 1 ground |
-| 8 | +5V | BUS2 | 1-Wire bus 2 supply |
-| 9 | D | BUS2 | 1-Wire bus 2 data |
-| 10 | Gnd | BUS2 | 1-Wire bus 2 ground |
-| 11 | NO | RELAY1 | Relay 1 normally open |
-| 12 | C | RELAY1 | Relay 1 common |
-| 13 | NC | RELAY1 | Relay 1 normally closed |
-| 14 | NO | RELAY2 | Relay 2 normally open |
-| 15 | C | RELAY2 | Relay 2 common |
-| 16 | NC | RELAY2 | Relay 2 normally closed |
-| 17 | NO | RELAY3 | Relay 3 normally open |
-| 18 | C | RELAY3 | Relay 3 common |
-| 19 | NC | RELAY3 | Relay 3 normally closed |
-| 20 | NO | RELAY4 | Relay 4 normally open |
-| 21 | C | RELAY4 | Relay 4 common |
-| 22 | NC | RELAY4 | Relay 4 normally closed |
-| 23 | NO | RELAY5 | Relay 5 normally open |
-| 24 | C | RELAY5 | Relay 5 common |
-| 25 | NC | RELAY5 | Relay 5 normally closed |
-| 26 | NO | RELAY6 | Relay 6 normally open |
-| 27 | C | RELAY6 | Relay 6 common |
-| 28 | NC | RELAY6 | Relay 6 normally closed |
-
-**Bottom row** (AI 0-10V | AO 0-10V | RTD/1 | RTD/2 | DI 24Vdc | RS-485)
-
-| Pos | Label | Group | Function |
-|-----|-------|-------|----------|
-| 1 | GND | ANALOG_INPUT | Common return for AI1-AI4 |
-| 2 | AI1 | ANALOG_INPUT | Analog input 1, 0-10 V |
-| 3 | AI2 | ANALOG_INPUT | Analog input 2, 0-10 V |
-| 4 | AI3 | ANALOG_INPUT | Analog input 3, 0-10 V |
-| 5 | AI4 | ANALOG_INPUT | Analog input 4, 0-10 V |
-| 6 | AO | ANALOG_OUTPUT | Analog output, 0-10 V |
-| 7 | GND | ANALOG_OUTPUT | Analog output return |
-| 8 | 1 | RTD1 | RTD 1 terminal 1 |
-| 9 | 2 | RTD1 | RTD 1 terminal 2 |
-| 10 | 3 | RTD1 | RTD 1 terminal 3 |
-| 11 | 4 | RTD1 | RTD 1 terminal 4 |
-| 12 | 1 | RTD2 | RTD 2 terminal 1 |
-| 13 | 2 | RTD2 | RTD 2 terminal 2 |
-| 14 | 3 | RTD2 | RTD 2 terminal 3 |
-| 15 | 4 | RTD2 | RTD 2 terminal 4 |
-| 16 | GND | DI1 | DI1 return |
-| 17 | I.1 | DI1 | DI1 input |
-| 18 | GND | DI2 | DI2 return |
-| 19 | I.2 | DI2 | DI2 input |
-| 20 | GND | DI3 | DI3 return |
-| 21 | I.3 | DI3 | DI3 input |
-| 22 | GND | DI4 | DI4 return |
-| 23 | I.4 | DI4 | DI4 input |
-| 24 | COM | RS485 | RS-485 signal reference |
-| 25 | B | RS485 | RS-485 data - |
-| 26 | A | RS485 | RS-485 data + |
-
-**Ports & service interfaces**
-
-| Id | Type | Note |
-|----|------|------|
-| ETHERNET | RJ45 |  |
-| SD card |  |  |
-| USB-C |  |  |
-| ANTENNA | SMA |  |
-| DISPLAY |  | on-board screen; four buttons, nothing bound to them in the factory firmware |
-
-**Housing notes**
-
-- Analog inputs share one GND, printed first.
-- ONE analog output (AO + GND), not two.
-- Two 1-Wire buses on separate blocks, 1-WIRE/1 and 1-WIRE/2.
-- Dual supply, 230 V AC or 24 V DC.
-- Only module in the range with Ethernet.
-
-<!-- hm:terminal-map:end -->
+Every terminal with its position number is in [A13. Terminal position tables](#a13-terminal-position-tables).
 
 ### 4.2 Digital inputs
 
@@ -381,7 +300,7 @@ A 275 V rms metal-oxide varistor sits across each contact pair. That is why a ca
 
 *2-wire, 3-wire and 4-wire PT100 or PT1000 on one channel.*
 
-The sensor type (PT100 vs PT1000) and wiring mode (2/3/4-wire) are selected by on-board jumpers J-RTD/1 and J-RTD/2 — see [RTD Jumper Configuration](#rtd-jumper-configuration) below.
+The sensor type (PT100 vs PT1000) and wiring mode (2/3/4-wire) are selected by on-board jumpers J-RTD/1 and J-RTD/2 — see [A14. RTD jumper configuration](#a14-rtd-jumper-configuration).
 
 
 
@@ -397,81 +316,6 @@ MAX31865 front end: 15-bit ADC, nominal resolution 0.03125 °C, total accuracy n
 - Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
 - In 2-wire mode the lead resistance is added to the measurement: keep the run short, or use 3- or 4-wire.
 - Shielding: overall shield; individually shielded pairs where accuracy matters.
-
-#### RTD jumper configuration
-
-
-> **Chip select follows the label on the case, not the net name.** Terminal block **RTD/1**, with jumper block **J - RTD/1**, answers on **GPIO3**. Terminal block **RTD/2**, with **J - RTD/2**, answers on **GPIO1**. The schematic nets are named `CS_RTD1` (GPIO1) and `CS_RTD2` (GPIO3) — the other way round from the silkscreen. Go by the label on the case. Both channels ship as **PT100, 2-wire**.
->
-> **Correction (2026-12-16).** Earlier versions of this page, and the ESPHome examples in it, put `rtd_1` on GPIO1 and `rtd_2` on GPIO3. A sensor wired to RTD/1 and configured with `cs_pin: GPIO1` then reads the other channel, which has nothing connected: the log shows `RTDIN- < 0.85 x V_BIAS (FORCE- open)`, `REFIN- > 0.85 x V_BIAS`, `RTD High Threshold` and `0xFFFF`, and the temperature is `nan`. If you copied an earlier example, swap the two `cs_pin` values and add `rtd_wires: 2`.
-
-The MiniPLC includes **two MAX31865 RTD interface ICs** for direct connection of **PT100 and PT1000 sensors** in **2-, 3-, or 4-wire** configurations.
-
-RTD configuration jumpers sit on the **field/RTD front-end** for each channel (**J - RTD/1**, **J - RTD/2**). Each block has eight positions **J1–J8**. Factory default is **PT100** and **2-wire** on both channels. Use the table below when changing sensor type or wiring topology.
-
-![RTD jumper blocks](https://config.home-master.eu/MiniPLC/Images/jumpers.png)
-
-*RTD jumper blocks.*
-
-##### Factory configuration (as shipped)
-
-Both channels: **PT100, 2-wire**.
-
-| Jumper | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| State | **ON** | **ON** | **OFF** | **OFF** | **ON** | **ON** | **OFF** | **ON** |
-
-##### Jumper logic (per channel, J-RTD/1 and J-RTD/2)
-
-| Mode | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 |
-|---|---|---|---|---|---|---|---|---|
-| **PT100** | — | ON | OFF | — | — | ON | OFF | — |
-| **PT1000** | — | OFF | ON | — | — | OFF | ON | — |
-| **2-wire** | ON | — | — | OFF | ON | — | — | ON |
-| **3-wire** | OFF | — | — | ON | OFF | — | — | ON |
-| **4-wire** | OFF | — | — | OFF | ON | — | — | OFF |
-
-Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7** select sensor type. The full pattern must be set consistently.
-
-##### Terminal mapping (per RTD block)
-
-| Terminal | Signal | Used by |
-|---|---|---|
-| 1 | FORCE− | 4-wire only |
-| 2 | RTDIN− | every mode |
-| 3 | RTDIN+ | every mode |
-| 4 | FORCE+ | 3- and 4-wire |
-
-##### Which terminals to use
-
-| Mode | Terminals | How the sensor lands on them |
-|---|---|---|
-| 2-wire | **2 and 3** | One lead to each. J1 and J8 tie the FORCE pins to the RTDIN pins on the board, so terminals 1 and 4 stay empty. |
-| 3-wire | **2, 3 and 4** | The two leads at one end of the sensor go to **3 and 4**; the single lead at the other end goes to **2**. Terminal 1 stays empty — J8 still ties it to terminal 2. |
-| 4-wire | **1, 2, 3 and 4** | Two leads at each end: one end to **1 and 2**, the other to **3 and 4**. |
-
-> **Correction (2026-12-17).** Until this revision the table above ran
-> the other way round — terminal 1 as FORCE+ — and the figure showed a
-> 3-wire sensor on terminals 1, 2 and 3. The order was read back from
-> the fabrication netlist: terminal 1 is the chip's pin 9 and terminal 4
-> its pin 5, and the jumper block confirms which pair is which, because
-> J8 bridges terminals 1 and 2 and is the jumper that stays fitted in
-> 3-wire. A 2-wire sensor is unaffected: it uses the middle two
-> terminals either way, which is why this went unnoticed. If you have a
-> 3- or 4-wire sensor wired to an earlier version of this page, move it.
-
-##### How to change sensor type or wiring
-
-1. Power OFF the MiniPLC.
-2. Set jumpers J1–J8 per the logic table above.
-3. Update ESPHome YAML for both the sensor type and the reference resistance, and set `rtd_wires` (2, 3, or 4):
-   - **PT100** (factory jumpers): `rtd_nominal_resistance: 100 Ω` and `reference_resistance: 400 Ω`.
-   - **PT1000** (J2/J3 and J6/J7): the jumpers put 3.6 kΩ in series with the 400 Ω reference (R1 400 Ω + R2 3.6 kΩ for channel 1; R3/R4 for channel 2), so set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω`.
-4. Power ON and verify temperature readings.
-
-**Fixed by hardware:** MAX31865 IC, SPI pins, CS pins (block RTD/1 = GPIO3, block RTD/2 = GPIO1), reference resistor network, terminal order.
-
-**Configurable in YAML:** sensor type (`rtd_nominal_resistance` + matching `reference_resistance`), wiring mode (`rtd_wires: 2/3/4`), update interval, filters, alarm thresholds.
 
 ### 4.7 1-Wire sensors
 
@@ -867,7 +711,7 @@ To enable RTD sensors, after taking control of the device:
        update_interval: 60s
 ```
 
-4. Match YAML to the jumper settings — see [RTD Jumper Configuration](#rtd-jumper-configuration). For PT1000 set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω` (not 400 Ω). Set `rtd_wires` to `2`, `3`, or `4` — it is `rtd_wires`, not `wires`, and ESPHome defaults it to `4` while the factory jumpers are 2-wire.
+4. Match YAML to the jumper settings — see [A14. RTD jumper configuration](#a14-rtd-jumper-configuration). For PT1000 set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω` (not 400 Ω). Set `rtd_wires` to `2`, `3`, or `4` — it is `rtd_wires`, not `wires`, and ESPHome defaults it to `4` while the factory jumpers are 2-wire.
 
 ### 6.6 Several sensors on one 1-Wire bus
 
@@ -1379,6 +1223,190 @@ The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® br
 | 📷 Instagram | [instagram.com/home_master.eu](https://instagram.com/home_master.eu) |
 | 🔬 Hackster | [hackster.io/homemaster](https://hackster.io/homemaster) |
 | 🐙 GitHub | [isystemsautomation/homemaster-dev](https://github.com/isystemsautomation/homemaster-dev) |
+
+### A13. Terminal position tables
+
+
+Every terminal of both rows, with its position number, group and function.
+The picture of the same thing is in [4.1 Terminal map](#41-terminal-map).
+
+<details>
+<summary>Click to expand the terminal position tables</summary>
+
+<!-- hm:terminal-map:begin -->
+
+**Top row** (220Vac | 24Vdc | 1-WIRE/1 | 1-WIRE/2 | RELAY1-6)
+
+| Pos | Label | Group | Function |
+|-----|-------|-------|----------|
+| 1 | L | POWER_AC | AC line (MAINS) |
+| 2 | N | POWER_AC | AC neutral (MAINS) |
+| 3 | V+ | POWER_DC | 24 V DC input |
+| 4 | 0V | POWER_DC | 24 V DC return |
+| 5 | +5V | BUS1 | 1-Wire bus 1 supply |
+| 6 | D | BUS1 | 1-Wire bus 1 data |
+| 7 | Gnd | BUS1 | 1-Wire bus 1 ground |
+| 8 | +5V | BUS2 | 1-Wire bus 2 supply |
+| 9 | D | BUS2 | 1-Wire bus 2 data |
+| 10 | Gnd | BUS2 | 1-Wire bus 2 ground |
+| 11 | NO | RELAY1 | Relay 1 normally open |
+| 12 | C | RELAY1 | Relay 1 common |
+| 13 | NC | RELAY1 | Relay 1 normally closed |
+| 14 | NO | RELAY2 | Relay 2 normally open |
+| 15 | C | RELAY2 | Relay 2 common |
+| 16 | NC | RELAY2 | Relay 2 normally closed |
+| 17 | NO | RELAY3 | Relay 3 normally open |
+| 18 | C | RELAY3 | Relay 3 common |
+| 19 | NC | RELAY3 | Relay 3 normally closed |
+| 20 | NO | RELAY4 | Relay 4 normally open |
+| 21 | C | RELAY4 | Relay 4 common |
+| 22 | NC | RELAY4 | Relay 4 normally closed |
+| 23 | NO | RELAY5 | Relay 5 normally open |
+| 24 | C | RELAY5 | Relay 5 common |
+| 25 | NC | RELAY5 | Relay 5 normally closed |
+| 26 | NO | RELAY6 | Relay 6 normally open |
+| 27 | C | RELAY6 | Relay 6 common |
+| 28 | NC | RELAY6 | Relay 6 normally closed |
+
+**Bottom row** (AI 0-10V | AO 0-10V | RTD/1 | RTD/2 | DI 24Vdc | RS-485)
+
+| Pos | Label | Group | Function |
+|-----|-------|-------|----------|
+| 1 | GND | ANALOG_INPUT | Common return for AI1-AI4 |
+| 2 | AI1 | ANALOG_INPUT | Analog input 1, 0-10 V |
+| 3 | AI2 | ANALOG_INPUT | Analog input 2, 0-10 V |
+| 4 | AI3 | ANALOG_INPUT | Analog input 3, 0-10 V |
+| 5 | AI4 | ANALOG_INPUT | Analog input 4, 0-10 V |
+| 6 | AO | ANALOG_OUTPUT | Analog output, 0-10 V |
+| 7 | GND | ANALOG_OUTPUT | Analog output return |
+| 8 | 1 | RTD1 | RTD 1 terminal 1 |
+| 9 | 2 | RTD1 | RTD 1 terminal 2 |
+| 10 | 3 | RTD1 | RTD 1 terminal 3 |
+| 11 | 4 | RTD1 | RTD 1 terminal 4 |
+| 12 | 1 | RTD2 | RTD 2 terminal 1 |
+| 13 | 2 | RTD2 | RTD 2 terminal 2 |
+| 14 | 3 | RTD2 | RTD 2 terminal 3 |
+| 15 | 4 | RTD2 | RTD 2 terminal 4 |
+| 16 | GND | DI1 | DI1 return |
+| 17 | I.1 | DI1 | DI1 input |
+| 18 | GND | DI2 | DI2 return |
+| 19 | I.2 | DI2 | DI2 input |
+| 20 | GND | DI3 | DI3 return |
+| 21 | I.3 | DI3 | DI3 input |
+| 22 | GND | DI4 | DI4 return |
+| 23 | I.4 | DI4 | DI4 input |
+| 24 | COM | RS485 | RS-485 signal reference |
+| 25 | B | RS485 | RS-485 data - |
+| 26 | A | RS485 | RS-485 data + |
+
+**Ports & service interfaces**
+
+| Id | Type | Note |
+|----|------|------|
+| ETHERNET | RJ45 |  |
+| SD card |  |  |
+| USB-C |  |  |
+| ANTENNA | SMA |  |
+| DISPLAY |  | on-board screen; four buttons, nothing bound to them in the factory firmware |
+
+**Housing notes**
+
+- Analog inputs share one GND, printed first.
+- ONE analog output (AO + GND), not two.
+- Two 1-Wire buses on separate blocks, 1-WIRE/1 and 1-WIRE/2.
+- Dual supply, 230 V AC or 24 V DC.
+- Only module in the range with Ethernet.
+
+<!-- hm:terminal-map:end -->
+
+</details>
+
+
+### A14. RTD jumper configuration
+
+
+The sensor type (PT100 or PT1000) and the wiring mode (2-, 3- or 4-wire) are
+set by the on-board jumpers J-RTD/1 and J-RTD/2. Wiring the sensor itself is
+[4.6 RTD inputs](#46-rtd-inputs); enabling the channels in YAML is
+[6.5 Enabling the RTD inputs](#65-enabling-the-rtd-inputs).
+
+<details>
+<summary>Click to expand the jumper tables</summary>
+
+> **Chip select follows the label on the case, not the net name.** Terminal block **RTD/1**, with jumper block **J - RTD/1**, answers on **GPIO3**. Terminal block **RTD/2**, with **J - RTD/2**, answers on **GPIO1**. The schematic nets are named `CS_RTD1` (GPIO1) and `CS_RTD2` (GPIO3) — the other way round from the silkscreen. Go by the label on the case. Both channels ship as **PT100, 2-wire**.
+>
+> **Correction (2026-12-16).** Earlier versions of this page, and the ESPHome examples in it, put `rtd_1` on GPIO1 and `rtd_2` on GPIO3. A sensor wired to RTD/1 and configured with `cs_pin: GPIO1` then reads the other channel, which has nothing connected: the log shows `RTDIN- < 0.85 x V_BIAS (FORCE- open)`, `REFIN- > 0.85 x V_BIAS`, `RTD High Threshold` and `0xFFFF`, and the temperature is `nan`. If you copied an earlier example, swap the two `cs_pin` values and add `rtd_wires: 2`.
+
+The MiniPLC includes **two MAX31865 RTD interface ICs** for direct connection of **PT100 and PT1000 sensors** in **2-, 3-, or 4-wire** configurations.
+
+RTD configuration jumpers sit on the **field/RTD front-end** for each channel (**J - RTD/1**, **J - RTD/2**). Each block has eight positions **J1–J8**. Factory default is **PT100** and **2-wire** on both channels. Use the table below when changing sensor type or wiring topology.
+
+![RTD jumper blocks](https://config.home-master.eu/MiniPLC/Images/jumpers.png)
+
+*RTD jumper blocks.*
+
+##### Factory configuration (as shipped)
+
+Both channels: **PT100, 2-wire**.
+
+| Jumper | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| State | **ON** | **ON** | **OFF** | **OFF** | **ON** | **ON** | **OFF** | **ON** |
+
+##### Jumper logic (per channel, J-RTD/1 and J-RTD/2)
+
+| Mode | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 |
+|---|---|---|---|---|---|---|---|---|
+| **PT100** | — | ON | OFF | — | — | ON | OFF | — |
+| **PT1000** | — | OFF | ON | — | — | OFF | ON | — |
+| **2-wire** | ON | — | — | OFF | ON | — | — | ON |
+| **3-wire** | OFF | — | — | ON | OFF | — | — | ON |
+| **4-wire** | OFF | — | — | OFF | ON | — | — | OFF |
+
+Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7** select sensor type. The full pattern must be set consistently.
+
+##### Terminal mapping (per RTD block)
+
+| Terminal | Signal | Used by |
+|---|---|---|
+| 1 | FORCE− | 4-wire only |
+| 2 | RTDIN− | every mode |
+| 3 | RTDIN+ | every mode |
+| 4 | FORCE+ | 3- and 4-wire |
+
+##### Which terminals to use
+
+| Mode | Terminals | How the sensor lands on them |
+|---|---|---|
+| 2-wire | **2 and 3** | One lead to each. J1 and J8 tie the FORCE pins to the RTDIN pins on the board, so terminals 1 and 4 stay empty. |
+| 3-wire | **2, 3 and 4** | The two leads at one end of the sensor go to **3 and 4**; the single lead at the other end goes to **2**. Terminal 1 stays empty — J8 still ties it to terminal 2. |
+| 4-wire | **1, 2, 3 and 4** | Two leads at each end: one end to **1 and 2**, the other to **3 and 4**. |
+
+> **Correction (2026-12-17).** Until this revision the table above ran
+> the other way round — terminal 1 as FORCE+ — and the figure showed a
+> 3-wire sensor on terminals 1, 2 and 3. The order was read back from
+> the fabrication netlist: terminal 1 is the chip's pin 9 and terminal 4
+> its pin 5, and the jumper block confirms which pair is which, because
+> J8 bridges terminals 1 and 2 and is the jumper that stays fitted in
+> 3-wire. A 2-wire sensor is unaffected: it uses the middle two
+> terminals either way, which is why this went unnoticed. If you have a
+> 3- or 4-wire sensor wired to an earlier version of this page, move it.
+
+##### How to change sensor type or wiring
+
+1. Power OFF the MiniPLC.
+2. Set jumpers J1–J8 per the logic table above.
+3. Update ESPHome YAML for both the sensor type and the reference resistance, and set `rtd_wires` (2, 3, or 4):
+   - **PT100** (factory jumpers): `rtd_nominal_resistance: 100 Ω` and `reference_resistance: 400 Ω`.
+   - **PT1000** (J2/J3 and J6/J7): the jumpers put 3.6 kΩ in series with the 400 Ω reference (R1 400 Ω + R2 3.6 kΩ for channel 1; R3/R4 for channel 2), so set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω`.
+4. Power ON and verify temperature readings.
+
+**Fixed by hardware:** MAX31865 IC, SPI pins, CS pins (block RTD/1 = GPIO3, block RTD/2 = GPIO1), reference resistor network, terminal order.
+
+**Configurable in YAML:** sensor type (`rtd_nominal_resistance` + matching `reference_resistance`), wiring mode (`rtd_wires: 2/3/4`), update interval, filters, alarm thresholds.
+
+</details>
+
 
 ---
 
