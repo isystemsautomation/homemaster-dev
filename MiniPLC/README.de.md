@@ -1347,7 +1347,7 @@ die Steckbrücken J-RTD/1 und J-RTD/2 auf der Platine. Den Sensor selbst zu verd
 
 > **Chip-Select folgt der Beschriftung auf dem Gehäuse, nicht dem Netznamen.** Klemmenblock **RTD/1**, mit Steckbrückenblock **J - RTD/1**, antwortet auf **GPIO3**. Klemmenblock **RTD/2**, mit **J - RTD/2**, antwortet auf **GPIO1**. Die Netze im Schaltplan heißen `CS_RTD1` (GPIO1) und `CS_RTD2` (GPIO3) — umgekehrt zum Aufdruck. Richten Sie sich nach der Beschriftung auf dem Gehäuse. Beide Kanäle werden als **PT100, 2-Leiter** ausgeliefert.
 >
-> **Korrektur (2026-12-16).** Frühere Fassungen dieser Seite, und die ESPHome-Beispiele darin, setzten `rtd_1` auf GPIO1 und `rtd_2` auf GPIO3. Mit dieser Einstellung liest ein Sensor an RTD/1, konfiguriert mit `cs_pin: GPIO1`, den anderen Kanal, an dem nichts hängt. Das Log zeigt dann `RTDIN- < 0,85 x V_BIAS (FORCE- open)`, `REFIN- > 0,85 x V_BIAS`, `RTD High Threshold` und `0xFFFF`, und die Temperatur ist `nan`. Haben Sie ein früheres Beispiel kopiert, tauschen Sie die zwei `cs_pin`-Werte und ergänzen Sie `rtd_wires: 2`.
+> **Korrektur (2026-12-16).** Frühere Fassungen dieser Seite, und die ESPHome-Beispiele darin, setzten `rtd_1` auf GPIO1 und `rtd_2` auf GPIO3. Mit dieser Einstellung liest ein Sensor an RTD/1, konfiguriert mit `cs_pin: GPIO1`, den anderen Kanal, an dem nichts hängt. Das Log zeigt dann `RTDIN- < 0.85 x V_BIAS (FORCE- open)`, `REFIN- > 0.85 x V_BIAS`, `RTD High Threshold` und `0xFFFF`, und die Temperatur ist `nan`. Haben Sie ein früheres Beispiel kopiert, tauschen Sie die zwei `cs_pin`-Werte und ergänzen Sie `rtd_wires: 2`.
 
 Die MiniPLC enthält **zwei RTD-Schnittstellenbausteine MAX31865** zum direkten Anschluss von **Sensoren PT100 und PT1000** in **2-, 3- oder 4-Leiter**.
 
