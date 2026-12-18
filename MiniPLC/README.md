@@ -1152,7 +1152,11 @@ components continue to work over Ethernet without changes. (Factory firmware
 | 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-miniplc-55) |
 | 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC) |
 | 📄 Datasheet (PDF) | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
+| 📄 Datasheet, German (PDF) | [MiniPLC_Datasheet_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_de.pdf) |
+| 📄 Datasheet, French (PDF) | [MiniPLC_Datasheet_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_fr.pdf) |
 | 📘 User Manual (PDF) | [MiniPLC_UserManual.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual.pdf) |
+| 📘 User Manual, German (PDF) | [MiniPLC_UserManual_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_de.pdf) |
+| 📘 User Manual, French (PDF) | [MiniPLC_UserManual_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_fr.pdf) |
 | 📄 UK PSTI statement (PDF) | [MiniPLC_PSTI.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_PSTI.pdf) |
 | ⚙️ Default firmware (YAML) | [miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml) |
 | 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
@@ -1220,7 +1224,11 @@ The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® br
 | EU Declaration of Conformity (DoC) | [MiniPLC_DoC.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_DoC.pdf) |
 | UK PSTI Statement of Compliance | [MiniPLC_PSTI.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_PSTI.pdf) |
 | Datasheet | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
+| Datasheet, German | [MiniPLC_Datasheet_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_de.pdf) |
+| Datasheet, French | [MiniPLC_Datasheet_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_fr.pdf) |
 | User Manual | [MiniPLC_UserManual.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual.pdf) |
+| User Manual, German | [MiniPLC_UserManual_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_de.pdf) |
+| User Manual, French | [MiniPLC_UserManual_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_fr.pdf) |
 
 #### Trademark
 
