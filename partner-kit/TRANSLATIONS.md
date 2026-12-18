@@ -19,7 +19,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 |---|---|---|---|---|---|
 | `MiniPLC/datasheet` | MiniPLC | Datasheet | DS-MiniPLC Rev. D | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 | `e64395980b1c083e…` |
 | `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `576e2babc1d6153a…` |
-| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. E | UM-MiniPLC Rev. E · 2026-12-18 | `06e073290cef8a6a…` |
+| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. E | UM-MiniPLC Rev. E · 2026-12-18 | `d3c0a562f75bb407…` |
 | `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC |  | `0ba7f1c2f1348fc9…` |
 | `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
 | `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
@@ -39,7 +39,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 | `MiniPLC/datasheet` | German | `current` | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 |  |
 | `MiniPLC/datasheet` | Italian | `missing` |  |  |
 | `MiniPLC/datasheet` | Spanish | `missing` |  |  |
-| `MiniPLC/datasheet` | Romanian | `missing` |  |  |
+| `MiniPLC/datasheet` | Romanian | `current` | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 |  |
 | `MiniPLC/declaration` | French | `missing` |  |  |
 | `MiniPLC/declaration` | German | `missing` |  |  |
 | `MiniPLC/declaration` | Italian | `missing` |  |  |
@@ -49,7 +49,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 | `MiniPLC/manual` | German | `current` | UM-MiniPLC Rev. E · 2026-12-18 |  |
 | `MiniPLC/manual` | Italian | `missing` |  |  |
 | `MiniPLC/manual` | Spanish | `missing` |  |  |
-| `MiniPLC/manual` | Romanian | `missing` |  |  |
+| `MiniPLC/manual` | Romanian | `current` | UM-MiniPLC Rev. E · 2026-12-18 |  |
 | `MicroPLC/manual` | French | `missing` |  |  |
 | `MicroPLC/manual` | German | `missing` |  |  |
 | `MicroPLC/manual` | Italian | `missing` |  |  |
