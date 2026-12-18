@@ -2,21 +2,21 @@
 
 # MiniPLC — ESP32 DIN-Rail Controller with Onboard I/O
 
-The flagship HomeMaster controller: relays, digital inputs, 0–10 V analog in and out, RTD and 1-Wire on the board, plus an RS-485 Modbus RTU master for the HomeMaster expansion range. ESPHome is pre-installed — the controller runs the logic, Home Assistant provides dashboards and history.
+The MiniPLC is the largest HomeMaster controller. On the board: relays, digital inputs, 0–10 V analog inputs and one analog output, RTD inputs and 1-Wire inputs. It is also an RS-485 Modbus RTU master for the HomeMaster expansion modules. ESPHome is pre-installed. The controller runs the logic; Home Assistant shows the dashboards and keeps the history.
 
 ![Device](https://config.home-master.eu/MiniPLC/Images/MiniPLC.png)
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MiniPLC Rev. D · 2026-12-18
+**Document:** UM-MiniPLC Rev. E · 2026-12-18
 
-Install it in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). Everything after that is for changing what it does, and the [appendix](#appendix) is reference.
+Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
 ## 1. What it is
 
-Everything the module can do is in the table below. The RS-485 master
-is not galvanically isolated — that matters when the bus leaves the
-cabinet, and [4.8 RS-485](#48-rs-485) says what to do about it.
+The table below lists everything the module can do. The RS-485 master
+is not galvanically isolated. This matters when the bus leaves the
+cabinet. [4.8 RS-485](#48-rs-485) explains what to do about it.
 
 ### 1.1 Specifications
 
@@ -29,7 +29,7 @@ cabinet, and [4.8 RS-485](#48-rs-485) says what to do about it.
 | Power Input | 24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N) |
 | Power consumption | 150 mA @ 24 V DC (≈ 3.6 W), measured |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
-| Document revision | DS-MiniPLC Rev. C · 2026-12 · Hardware V1.0 |
+| Document revision | DS-MiniPLC Rev. D · 2026-12 · Hardware V1.0 |
 | Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver with IEC 61131-2 Type 3 characteristics; the channel is isolated from the controller, while the loop is wetted from the module's own +24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit) |
 | Analog Inputs | 4 × 0–10 V, 16-bit (ADS1115) |
@@ -68,23 +68,31 @@ cabinet, and [4.8 RS-485](#48-rs-485) says what to do about it.
 
 
 > ⚠️ **Safety — read before installation:**
-> - **L / N terminals carry hazardous mains voltage.** Installation by qualified personnel only.
-> - **Use only ONE power input at a time** (24 V DC at V+/0V, OR 85–265 V AC at L/N). Never connect multiple power inputs simultaneously.
+> - **L / N terminals carry hazardous mains voltage.** Only qualified personnel may install this module.
+> - **Use only ONE power input at a time:** 24 V DC at V+/0V, **or** 85–265 V AC at L/N. Never connect both at once.
 > - **Disconnect all power before wiring changes.**
 > - Relay outputs are **not internally fused**. Protect every channel with an external fuse or breaker, not more than **3 A per channel**.
-> - If several channels share one common breaker, its rating is **not** the sum of the channel currents. The common device must still protect each channel — so not more than **3 A**.
-> - Loads above 3 A or inductive/high-inrush loads MUST be switched using an external contactor; the MiniPLC relay acts as a control signal.
+> - If several channels share one breaker, do **not** add the channel currents together to size it. The shared breaker must still protect each channel on its own, so **3 A** remains the limit.
+> - Switch loads above 3 A through an external contactor. Do the same for inductive loads and for loads with a high inrush current. The MiniPLC relay then carries only the control signal.
 >
-> ⚠️ **Capacitor motors (roller shutters, blinds, awnings, gate and garage tubular
-> motors) must NOT be connected directly to the relay outputs.** Each relay contact
-> carries a 275 V arc-suppression varistor. While one direction runs, the motor's
-> phase-shift capacitor raises the voltage across the open contact of the other
-> direction above 330 V; the varistor conducts continuously and is destroyed within
-> seconds, regardless of motor current. Drive such motors through an interposing
-> relay or contactor with ≥ 400 V contacts and **no RC or varistor across the
-> contacts**; the MiniPLC relay switches the interposing relay coil only. Follow the
-> motor manufacturer's rules: the same phase for UP and DOWN, never UP and DOWN
-> simultaneously, direction change through OFF with a pause of at least 0.5 s.
+> ⚠️ **Do NOT connect capacitor motors directly to the relay outputs.** This
+> covers roller shutters, blinds, awnings, and the tubular motors used on gates
+> and garage doors.
+>
+> Here is why. Every relay contact carries a 275 V varistor that suppresses
+> arcing. When the motor runs in one direction, its phase-shift capacitor pushes
+> the voltage across the open contact of the other direction above 330 V. The
+> varistor then conducts all the time, and it burns out within seconds. This
+> happens at any motor current.
+>
+> Drive such a motor through an interposing relay or a contactor. Its contacts
+> must be rated **400 V or more**. It must have **no RC network and no varistor
+> across the contacts**. The MiniPLC relay then switches only the coil of that
+> interposing relay.
+>
+> Follow the motor manufacturer's rules as well: use the same phase for UP and
+> DOWN, never energise UP and DOWN at the same time, and change direction only
+> through OFF, with a pause of at least 0.5 s.
 >
 > - Install inside a closed control cabinet only. Protect all terminals from accidental contact.
 > - **24 V DC input** is SELV (Safety Extra-Low Voltage).
@@ -93,9 +101,9 @@ cabinet, and [4.8 RS-485](#48-rs-485) says what to do about it.
 ## 3. Mount it and bring it online
 ### 3.1 What you need
 
-**In the box:** the module and the external Wi-Fi antenna with its SMA
-connector. Nothing else: no power supply, no DIN rail, and no cell in the
-RTC holder — see [7.3 Real-time clock battery](#73-real-time-clock-battery).
+**In the box:** the module, and the external Wi-Fi antenna with its SMA
+connector. Nothing else. There is no power supply, no DIN rail, and no cell
+in the RTC holder — see [7.3 Real-time clock battery](#73-real-time-clock-battery).
 You supply everything in the list below.
 
 - A 35 mm DIN rail inside a closed, ventilated control cabinet.
@@ -104,27 +112,27 @@ You supply everything in the list below.
 - Home Assistant reachable on the same subnet, with ESPHome installed.
 
 - Device and Home Assistant must be on the **same subnet**.
-- **mDNS** must be functional on the network for auto-discovery. In VLAN setups, configure an mDNS repeater or use a static IP assigned via ESPHome YAML.
-- ESPHome API uses **TCP port 6053**. Ensure this port is not blocked by firewall rules between the device and Home Assistant.
-- Vendor-managed OTA updates require outbound **HTTPS (port 443)** access to GitHub Pages from the device.
+- Auto-discovery needs **mDNS** to work on the network. On a VLAN setup, add an mDNS repeater, or give the device a static IP in its ESPHome YAML.
+- The ESPHome API uses **TCP port 6053**. Make sure that no firewall between the device and Home Assistant blocks this port.
+- Managed OTA updates need the device to reach GitHub Pages over **HTTPS (port 443)**.
 
 ### 3.2 DIN rail mounting
 
 
 - Mount on 35 mm DIN rail. The device occupies 9 DIN modules (≈ 158 mm width).
 - Install only inside a ventilated control cabinet.
-- The cabinet must include a protective front plate covering all terminals and a closing protective door.
+- The cabinet must have a protective front plate that covers every terminal, and a protective door that closes.
 - Not suitable for outdoor or exposed installation.
 
 ### 3.3 Opening the enclosure
 
 
-The white top cover is held by latches on both sides of the unit; release them and lift off the cover to access the board (RTC battery holder, RTD jumpers, microSD).
+Latches on both sides of the unit hold the white top cover. Release them and lift the cover off. This gives access to the board: the RTC battery holder, the RTD jumpers and the microSD slot.
 
 ### 3.4 Power
 
 
-> ⚠️ **Critical:** Exactly **ONE** power input may be used at a time. V+/0V and L/N must never be connected simultaneously.
+> ⚠️ **Critical:** Use exactly **ONE** power input at a time. Never connect V+/0V and L/N at the same time.
 
 | Input | Terminals | Range |
 |---|---|---|
@@ -148,17 +156,18 @@ The 24 V DC input is SELV. Mains terminals L and N are not. See
 ### 3.5 Wi-Fi provisioning and adoption
 
 
-From firmware **1.1.0** the factory image ships with an encrypted native API and a
-timed provisioning window (EN 18031-1 / RED Art. 3(3)(d)). Commissioning has two
-stages: put the device on the network, then adopt it so each unit gets its own API
-encryption key. No key is baked into the published factory binary — that binary is
-identical for every unit and downloadable by anyone, so a baked-in key would be
-public.
+From firmware **1.1.0** the factory image has an encrypted native API and a
+timed provisioning window (EN 18031-1 / RED Art. 3(3)(d)). Commissioning takes
+two stages. First you put the device on the network. Then you adopt it, which
+gives that unit its own API encryption key.
+
+The published factory binary carries no key. The binary is the same for every
+unit and anyone can download it, so a key inside it would be public.
 
 #### 1. Wi-Fi provisioning
 
-Provision over **Bluetooth (BLE)** or **USB-C (Serial)** — whichever is
-convenient. BLE suits a module already mounted in a cabinet.
+Provision over **Bluetooth (BLE)** or over **USB-C (Serial)**. Use whichever
+is easier. BLE suits a module that is already mounted in a cabinet.
 
 1. Power on the device.
 2. Open <https://improv-wifi.com> in Chrome or Edge, desktop or mobile.
@@ -166,9 +175,9 @@ convenient. BLE suits a module already mounted in a cabinet.
 4. Enter your Wi-Fi SSID and password, press **Connect**.
 5. Wait a few seconds — the device joins your Wi-Fi.
 
-> **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
+> **Known issue (Nov 2026):** over USB Serial, improv-wifi.com sometimes does not open the Wi-Fi setup dialog. This is a bug in the site's Improv SDK, not in the device. If it happens, use https://web.esphome.io in Chrome or Edge instead: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
 
-ℹ️ BLE Improv provisioning is open (`authorizer: none`) until the device successfully connects to Wi-Fi for the first time. Provision in a private location and avoid leaving an un-provisioned device powered on within BLE range of untrusted devices.
+ℹ️ BLE Improv provisioning stays open (`authorizer: none`) until the device connects to Wi-Fi for the first time. So provision the device in a private place, and do not leave an un-provisioned device powered on within BLE range of devices you do not trust.
 
 If the Wi-Fi credentials change later, power-cycle the device to reopen
 the 15-minute window and provision again.
@@ -182,63 +191,68 @@ window closes:
 - BLE Improv stops accepting credentials
 
 **Power-cycle the device** to reopen the window for another 15 minutes. Serial
-provisioning over USB continues to work regardless, because it requires physical
-access (unless RTD sensors have claimed GPIO1/GPIO3 — see [Enabling RTD sensors in YAML](#65-enabling-the-rtd-inputs)).
+provisioning over USB keeps working either way, because it needs physical
+access to the device. The one exception is when the RTD sensors have claimed
+GPIO1 and GPIO3 — see [Enabling RTD sensors in YAML](#65-enabling-the-rtd-inputs).
 
 #### 3. Take control / adoption
 
-The device appears in ESPHome Device Builder as `homemaster-miniplc-<mac>` running
-`homemaster.miniplc 1.2.0`. Press **Take control** to import the full configuration
-into your dashboard. That step generates the **API encryption key** and **OTA
-password** for this device.
+The device appears in ESPHome Device Builder as `homemaster-miniplc-<mac>`,
+running `homemaster.miniplc 1.2.0`. Press **Take control** to import the full
+configuration into your dashboard. That step creates the **API encryption key**
+and the **OTA password** for this device.
 
 #### 4. Encryption key — save it
 
-Each device gets its own key at commissioning. Save it — you need it when moving
-the device to another Home Assistant instance or re-adding it after removal. You
-can retrieve it later from **Device info → Show encryption key**.
+Each device gets its own key at commissioning. Save that key. You need it if
+you move the device to another Home Assistant instance, or if you remove the
+device and add it again. You can read it later under **Device info → Show
+encryption key**.
 
 ### 3.6 Verify
 
 
-With the device powered and adopted, you should see all of the following:
+Once the device is powered and adopted, check that all of the following is true:
 
 - **PWR** solid on.
-- **U.3** off. A slow blink means a warning is active — most often no API client connected yet.
+- **U.3** off. A slow blink means a warning is active. Most often no API client has connected yet.
 - The device listed in Home Assistant under Settings → Devices & Services → ESPHome.
 - Each **DI** LED following its input when you close the contact.
 - Each **R** LED following its relay when you toggle the switch entity in Home Assistant.
 - **RX** and **TX** blinking once expansion modules are polled on the RS-485 bus.
 
-The clock on the display refreshes every second, so it is the first sign
-the device is running. Entities appear in Home Assistant as soon as the
-API connects, but the analog inputs are polled on a 60-second interval in
-the shipped configuration — a channel can read *unknown* for up to a minute
-after power-up without anything being wrong. **The RTD and 1-Wire sensors
-are not in the shipped configuration at all** and no values appear for them
-until you enable them yourself; see
+The clock on the display refreshes every second. That is the first sign that
+the device is running.
+
+Entities appear in Home Assistant as soon as the API connects. The shipped
+configuration polls the analog inputs every 60 seconds, so a channel can read
+*unknown* for up to a minute after power-up. Nothing is wrong when it does.
+
+**The RTD and 1-Wire sensors are not in the shipped configuration at all.** No
+values appear for them until you enable them yourself; see
 [6.3 What is already configured](#63-what-is-already-configured).
-The vendor firmware-update check runs 10 seconds after the network comes
-up. Shorten `update_interval` on a sensor if you want it faster.
+
+The vendor firmware-update check runs 10 seconds after the network comes up.
+To poll a sensor faster, shorten its `update_interval`.
 
 If any of these is missing, go to [7.1 Common issues](#71-common-issues).
 
 ## 4. Wiring
 
-One channel at a time. Each figure is followed by the rules that are not on it, and by what the cable has to be. The terminal numbers are the positions printed on the case.
+This section takes one channel at a time. Each figure is followed by the rules that the figure does not show, and by the cable the channel needs. Terminal numbers are the positions printed on the case.
 
 ### 4.1 Terminal map
 
 
 - Terminal type: fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch — not pluggable.
-- Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper (within the terminal part rating).
+- Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper, within the rating of the terminal part.
 - Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
-- All wiring terminals must be protected against accidental contact by an insulating front plate, wiring duct, or terminal cover. **Exposed live terminals are not permitted.**
+- Protect every wiring terminal against accidental contact. Use an insulating front plate, a wiring duct or a terminal cover. **Live terminals must never be left exposed.**
 
 ![Terminal map](https://config.home-master.eu/MiniPLC/Images/terminal_map.png)
 
-*Both terminal rows with position numbers. Red marks mains, blue SELV, grey
-returns and references.*
+*Both terminal rows with position numbers. Red marks mains, blue marks SELV,
+grey marks returns and references.*
 
 Every terminal with its position number is in [A13. Terminal position tables](#a13-terminal-position-tables).
 
@@ -249,25 +263,25 @@ Every terminal with its position number is in [A13. Terminal position tables](#a
 
 *One potential-free contact per input, or several inputs with a common return to the module.*
 
-Switching thresholds come from the ISO1212 with the 1 kΩ R_THR fitted here: logic 0 below **8.7 V DC**, undefined **8.7 … 10.95 V DC**, logic 1 above **10.95 V DC** — the IEC 61131-2 Type 3 band. The inputs are sourcing and must not be used to power anything.
+The ISO1212 sets the switching thresholds, with the 1 kΩ R_THR fitted on this board: logic 0 below **8.7 V DC**, undefined between **8.7 and 10.95 V DC**, logic 1 above **10.95 V DC**. That is the IEC 61131-2 Type 3 band. The inputs source current. Do not use them to power anything.
 
 ### 4.3 Relay outputs
 
 
-> ⚠️ **Not internally fused.** Protect every channel with an external fuse
-> or breaker of **not more than 3 A**, and size a shared device to 3 A as
-> well — it still has to protect each channel, so its rating is not the sum
-> of them. Loads above 3 A, inductive loads and high-inrush loads go through
-> an external contactor, with the relay driving the coil. Capacitor motors
-> and the full rules: [2. Before you wire](#2-before-you-wire).
+> ⚠️ **No internal fuse.** Protect every channel with an external fuse or
+> breaker of **3 A or less**. Size a shared device to 3 A as well: it still
+> has to protect each channel, so its rating is not the sum of the channels.
+> Loads above 3 A, inductive loads and high-inrush loads go through an
+> external contactor, and the relay drives its coil. For capacitor motors and
+> the full rules, see [2. Before you wire](#2-before-you-wire).
 
 ![Relay outputs](https://config.home-master.eu/MiniPLC/Images/wiring_relay.png)
 
 *A load up to 3 A on the contact, or a contactor coil when the load is larger or inductive.*
 
-For inductive or DC loads, use appropriate suppression (RC snubbers, MOVs, or flyback diodes).
+For inductive loads and DC loads, add suppression: an RC snubber, an MOV, or a flyback diode.
 
-A 275 V rms metal-oxide varistor sits across each contact pair. That is why a capacitor motor must not be wired straight to a relay — see [2. Before you wire](#2-before-you-wire).
+A 275 V rms metal-oxide varistor sits across each contact pair. That is why a capacitor motor must never be wired straight to a relay — see [2. Before you wire](#2-before-you-wire).
 
 ### 4.4 Analog inputs, 0–10 V
 
@@ -277,8 +291,8 @@ A 275 V rms metal-oxide varistor sits across each contact pair. That is why a ca
 *One 0–10 V sensor, or several sensors sharing the single GND.*
 
 - Reference: connect sensor 0 V to AI GND.
-- Construction: twisted pair (Signal + GND) per channel.
-- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+- Use one twisted pair per channel: signal and GND.
+- Conductor: 0.5–2.5 mm², stranded copper. That is the range the terminal accepts.
 - Shielding: overall shield in a cabinet; individually shielded pairs in high-EMI installations.
 - Bond the shield at the PLC end only — see [4.9 Cable routing and shields](#49-cable-routing-and-shields).
 - Keep AI wiring away from relay outputs, mains, and motor cables.
@@ -308,12 +322,12 @@ The sensor type (PT100 vs PT1000) and wiring mode (2/3/4-wire) are selected by o
 |---|---|---|
 | RTD #1, RTD #2 | PT100 / PT1000 (MAX31865) | −200 … +850 °C (sensor range) |
 
-MAX31865 front end: 15-bit ADC, nominal resolution 0.03125 °C, total accuracy not worse than 0.5 °C (0.05 % of full scale) over the operating conditions, conversion time up to 21 ms, ±45 V input protection, with fault detection for an open or shorted sensor and for out-of-range voltage.
+MAX31865 front end. 15-bit ADC. Nominal resolution 0.03125 °C. Total accuracy no worse than 0.5 °C (0.05 % of full scale) over the operating conditions. Conversion time up to 21 ms. Input protection ±45 V. The chip detects three faults: an open sensor, a shorted sensor, and a voltage out of range.
 
 
 
 - Construction: shielded multi-core for 2- and 3-wire; a shielded pair per lead pair for 4-wire.
-- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+- Conductor: 0.5–2.5 mm², stranded copper. That is the range the terminal accepts.
 - In 2-wire mode the lead resistance is added to the measurement: keep the run short, or use 3- or 4-wire.
 - Shielding: overall shield; individually shielded pairs where accuracy matters.
 
@@ -330,7 +344,7 @@ MAX31865 front end: 15-bit ADC, nominal resolution 0.03125 °C, total accuracy n
 
 - Measuring range: −55 … +125 °C, ±0.5 °C between −10 and +85 °C (DS18B20 data).
 - Construction: shielded 3-core (+5 V / DATA / GND).
-- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+- Conductor: 0.5–2.5 mm², stranded copper. That is the range the terminal accepts.
 - High-EMI or long runs: shielded pairs with an overall shield.
 - Topology: **daisy-chain (bus) only** — star wiring is not supported.
 - Keep sensor stubs ≤ **0.5 m**.
@@ -368,7 +382,7 @@ All HomeMaster controllers and modules share the same RS-485 front end.
 - Run **COM** to every node. Required, not optional: the ports are not isolated, and COM is what bounds the common-mode voltage the transceivers see.
 - Prefer one power supply for the whole bus, distributed in star topology. With separate supplies, additionally tie the 0 V references together at a single point.
 - Bond the cable shield to cabinet PE at one end only. Never land a shield on A, B or COM.
-- Where the bus crosses into a different electrical installation with its own earthing reference — a utility or billing meter, another building, another cabinet's PE system — fit an external galvanic RS-485 isolator at that boundary. The on-board components are transient protection, not isolation, and will not survive a sustained ground-potential difference.
+- Fit an external galvanic RS-485 isolator wherever the bus crosses into a different electrical installation that has its own earthing reference. A utility or billing meter, another building and another cabinet's PE system are all such boundaries. The on-board components give transient protection, not isolation. They will not survive a sustained difference in ground potential.
 
 ![RS-485 bus](https://config.home-master.eu/MiniPLC/Images/wiring_rs485.png)
 
@@ -664,7 +678,7 @@ audible signal; it is silent otherwise.
 ### 6.5 Enabling the RTD inputs
 
 
-RTD inputs are **disabled in the factory firmware** because the MAX31865 chip-select lines are wired to **GPIO1** and **GPIO3**, which are the ESP32 UART0 TX/RX pins used by the USB serial logger and Improv Serial provisioning.
+RTD inputs are **disabled in the factory firmware**. The MAX31865 chip-select lines are wired to **GPIO1** and **GPIO3**. Those are the ESP32 UART0 TX and RX pins, and the USB serial logger and Improv Serial provisioning both use them.
 
 > ⚠️ **Trade-off:** Enabling RTD sensors disables the USB serial logger and Improv Serial. After this change, the device can be flashed only via OTA (Wi-Fi or Ethernet).
 >
@@ -904,7 +918,7 @@ To fit a backup battery (holder is on the board; cell not fitted):
 
 The PCF8563 draws negligible current from the battery in standby — a typical CR-series coin cell will last for years.
 
-In normal operation the MiniPLC synchronises time from Home Assistant on every Wi-Fi connect (see `time: platform: homeassistant` in the default firmware), so timekeeping works fully without a battery as long as the network is reachable. The battery only matters if you want correct timestamps on the OLED display and in local time-based automations during a power outage.
+In normal operation the MiniPLC takes the time from Home Assistant on every Wi-Fi connect (see `time: platform: homeassistant` in the default firmware). Timekeeping therefore works without a battery, as long as the network is reachable. The battery matters only during a power cut, and only if you want correct timestamps on the OLED display and in local time-based automations.
 
 ### 7.4 Recovery — USB flashing of the factory image
 
@@ -925,10 +939,10 @@ The OTA app image (`homemaster-miniplc-firmware.ota.bin`) remains for managed HT
 The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
 
 - **Windows** — The CP210x driver installs automatically via **Windows Update** on first connect. The port appears as `COMx` in Device Manager.
-- **macOS** — Install the **Silicon Labs CP210x VCP driver**, then **enable its system extension**: on **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**; on older macOS, use **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if prompted.
+- **macOS** — Install the **Silicon Labs CP210x VCP driver**. Then **enable its system extension**. On **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**. On older macOS, open **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if you are asked to.
 - **Linux** — Support is **in-kernel** (`cp210x`). Add your user to the **`dialout`** group (`sudo usermod -aG dialout $USER`), then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
 
-**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
+**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome and Edge on most platforms. On **desktop Linux** it is **off by default**: use USB Serial, or enable the browser flag. **Firefox** and **iOS** do not support Web Bluetooth at all. For BLE provisioning there, use USB Serial, or Chrome or Edge on Android.
 
 ## Appendix
 
@@ -1004,7 +1018,7 @@ All hardware-assigned GPIOs are listed below. Do not reassign reserved GPIOs in 
 | P3 | LED #2 | User LED |
 | P4 | LED #3 | User LED |
 
-> ℹ️ Relays #4, #5, #6 share PCF8574 #A pins P6, P5, P4 with the user LEDs U.3 / U.2 / U.1 silkscreen labels — they are the same physical signal lines driving both the relay coil and the front-panel relay-status LED.
+> ℹ️ Relays #4, #5 and #6 share PCF8574 #A pins P6, P5 and P4 with the user LEDs labelled U.3, U.2 and U.1 on the silkscreen. These are the same physical signal lines: each line drives both the relay coil and the front-panel relay-status LED.
 
 ### A3. I²C addresses
 
@@ -1057,7 +1071,7 @@ You can add automations in ESPHome or Home Assistant to assign actions (e.g., to
 ### A5. Ethernet
 
 
-The LAN8720 PHY and the RJ45 socket are fitted on every MiniPLC. "Optional" refers to the firmware, not the hardware: Ethernet is **not enabled in the factory firmware** — Wi-Fi is used by default, and the `ethernet:` block ships commented out in `miniplc.yaml`.
+The LAN8720 PHY and the RJ45 socket are fitted on every MiniPLC. "Optional" refers to the firmware, not to the hardware. Ethernet is **not enabled in the factory firmware**: Wi-Fi is used by default, and the `ethernet:` block ships commented out in `miniplc.yaml`.
 
 ESPHome does not allow `wifi:` and `ethernet:` to be enabled at the same time, so switching to Ethernet means **replacing** the Wi-Fi setup, not adding to it.
 
@@ -1335,7 +1349,7 @@ set by the on-board jumpers J-RTD/1 and J-RTD/2. Wiring the sensor itself is
 
 > **Chip select follows the label on the case, not the net name.** Terminal block **RTD/1**, with jumper block **J - RTD/1**, answers on **GPIO3**. Terminal block **RTD/2**, with **J - RTD/2**, answers on **GPIO1**. The schematic nets are named `CS_RTD1` (GPIO1) and `CS_RTD2` (GPIO3) — the other way round from the silkscreen. Go by the label on the case. Both channels ship as **PT100, 2-wire**.
 >
-> **Correction (2026-12-16).** Earlier versions of this page, and the ESPHome examples in it, put `rtd_1` on GPIO1 and `rtd_2` on GPIO3. A sensor wired to RTD/1 and configured with `cs_pin: GPIO1` then reads the other channel, which has nothing connected: the log shows `RTDIN- < 0.85 x V_BIAS (FORCE- open)`, `REFIN- > 0.85 x V_BIAS`, `RTD High Threshold` and `0xFFFF`, and the temperature is `nan`. If you copied an earlier example, swap the two `cs_pin` values and add `rtd_wires: 2`.
+> **Correction (2026-12-16).** Earlier versions of this page, and the ESPHome examples in it, put `rtd_1` on GPIO1 and `rtd_2` on GPIO3. With that setting, a sensor wired to RTD/1 and configured with `cs_pin: GPIO1` reads the other channel, which has nothing connected. The log then shows `RTDIN- < 0.85 x V_BIAS (FORCE- open)`, `REFIN- > 0.85 x V_BIAS`, `RTD High Threshold` and `0xFFFF`, and the temperature is `nan`. If you copied an earlier example, swap the two `cs_pin` values and add `rtd_wires: 2`.
 
 The MiniPLC includes **two MAX31865 RTD interface ICs** for direct connection of **PT100 and PT1000 sensors** in **2-, 3-, or 4-wire** configurations.
 
@@ -1398,7 +1412,7 @@ Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7
 2. Set jumpers J1–J8 per the logic table above.
 3. Update ESPHome YAML for both the sensor type and the reference resistance, and set `rtd_wires` (2, 3, or 4):
    - **PT100** (factory jumpers): `rtd_nominal_resistance: 100 Ω` and `reference_resistance: 400 Ω`.
-   - **PT1000** (J2/J3 and J6/J7): the jumpers put 3.6 kΩ in series with the 400 Ω reference (R1 400 Ω + R2 3.6 kΩ for channel 1; R3/R4 for channel 2), so set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω`.
+   - **PT1000** (J2/J3 and J6/J7): the jumpers put 3.6 kΩ in series with the 400 Ω reference — R1 400 Ω plus R2 3.6 kΩ for channel 1, R3 and R4 for channel 2. Set `rtd_nominal_resistance: 1000 Ω` **and** `reference_resistance: 4000 Ω`.
 4. Power ON and verify temperature readings.
 
 **Fixed by hardware:** MAX31865 IC, SPI pins, CS pins (block RTD/1 = GPIO3, block RTD/2 = GPIO1), reference resistor network, terminal order.
@@ -1410,10 +1424,14 @@ Jumpers **J1, J4–J5 and J8** select wiring mode. Jumpers **J2–J3 and J6–J7
 
 ---
 
-**Manufacturer:** ISYSTEMS AUTOMATION S.R.L. (HomeMaster® brand)  
+## Manufacturer
+
+<!-- hm:manufacturer:start -->
+**ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)  
 **Registered office:** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania  
-**Office / contact address:** Diligentei 18, Ploiesti, Romania  
+**Office / contact address:** Str. Diligentei 18, 100575 Ploiesti, Jud. Prahova, Romania  
 **CUI / VAT:** RO 21537032  
 **EUID:** ROONRC.J2007000919293  
-**Telephone:** +40 747 757 798  
+**Tel:** +40 747 757 798  
 **Website:** [https://www.home-master.eu](https://www.home-master.eu)
+<!-- hm:manufacturer:end -->
