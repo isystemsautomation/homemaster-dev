@@ -8,7 +8,7 @@ The MiniPLC is the largest HomeMaster controller. On the board: relays, digital 
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MiniPLC Rev. E · 2026-12-18
+**Document:** UM-MiniPLC Rev. F · 2026-12-19
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
@@ -29,7 +29,7 @@ cabinet. [4.8 RS-485](#48-rs-485) explains what to do about it.
 | Power Input | 24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N) |
 | Power consumption | 150 mA @ 24 V DC (≈ 3.6 W), measured |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
-| Document revision | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 |
+| Document revision | DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0 |
 | Digital Inputs | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver with IEC 61131-2 Type 3 characteristics; the channel is isolated from the controller, while the loop is wetted from the module's own +24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit) |
 | Analog Inputs | 4 × 0–10 V, 16-bit (ADS1115) |

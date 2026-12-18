@@ -4,7 +4,7 @@ Storage,"16 MB flash on the module; microSD slot (SPI, power-switched 3.3 V rail
 Power Input,"24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N)"
 Power consumption,"150 mA @ 24 V DC (≈ 3.6 W), measured"
 RTC,"RTC (PCF8563); backup battery holder, battery not fitted"
-Document revision,DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0
+Document revision,DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0
 Digital Inputs,"4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver with IEC 61131-2 Type 3 characteristics; the channel is isolated from the controller, while the loop is wetted from the module's own +24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering"
 Relay outputs,6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit)
 Analog Inputs,"4 × 0–10 V, 16-bit (ADS1115)"
