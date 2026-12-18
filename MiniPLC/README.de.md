@@ -26,35 +26,35 @@ Schaltschrank verlässt. [4.8 RS-485](#48-rs-485) erklärt, was Sie dann tun.
 <!-- hm:specs:start -->
 | Angabe | Wert |
 |---|---|
-| Mikrocontroller | ESP32-WROOM-32U-N16 (dual-core) |
-| Speicher | 16 MB flash on the module; microSD slot (SPI, power-switched 3.3 V rail), not used by the factory firmware |
-| Versorgung | 24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N) |
-| Leistungsaufnahme | 150 mA @ 24 V DC (≈ 3.6 W), measured |
-| RTC | RTC (PCF8563); backup battery holder, battery not fitted |
+| Mikrocontroller | ESP32-WROOM-32U-N16 (zwei Kerne) |
+| Speicher | 16 MB Flash auf dem Modul; microSD-Steckplatz (SPI, geschaltete Schiene 3.3 V), von der Werksfirmware nicht genutzt |
+| Versorgung | 24 V DC Nennwert oder 85–265 V AC, 47–63 Hz (L / N) |
+| Leistungsaufnahme | 150 mA @ 24 V DC (≈ 3.6 W), gemessen |
+| RTC | RTC (PCF8563); Halter für die Pufferbatterie, Batterie nicht eingesetzt |
 | Dokumentrevision | DS-MiniPLC Rev. D · 2026-12 · Hardware V1.0 |
-| Digitaleingänge | 4 × 24 V DC discrete inputs (DIx + GNDx), dry-contact closure (ISO1212 input receiver with IEC 61131-2 Type 3 characteristics; the channel is isolated from the controller, while the loop is wetted from the module's own +24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
-| Relaisausgänge | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC per contact (module limit) |
-| Analogeingänge | 4 × 0–10 V, 16-bit (ADS1115) |
-| Analogausgänge | 1 × 0–10 V, 12-bit (MCP4725) |
-| Temperatureingänge | 2 × RTD (PT100/PT1000 via MAX31865), 2 × 1-Wire (DS18B20 compatible) |
+| Digitaleingänge | 4 × diskrete Eingänge 24 V DC (DIx + GNDx), Schluss eines potentialfreien Kontakts (Eingangsempfänger ISO1212 mit den Merkmalen IEC 61131-2 Typ 3; der Kanal ist von der Steuerung getrennt, die Schleife wird aber von der eigenen Schiene +24VDC_FUSED des Moduls gespeist, deshalb gibt es keine galvanische Trennung zwischen Feld und Modul); PTC-Sicherung je Kanal, TVS-Überspannungsschutz und EMI-Filter |
+| Relaisausgänge | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC je Kontakt (Modulgrenze) |
+| Analogeingänge | 4 × 0–10 V, 16 Bit (ADS1115) |
+| Analogausgänge | 1 × 0–10 V, 12 Bit (MCP4725) |
+| Temperatureingänge | 2 × RTD (PT100/PT1000 über MAX31865), 2 × 1-Wire (DS18B20-kompatibel) |
 | Anzeige | 128 × 64 OLED (SH1106) |
-| Bedienung | 4 buttons, 16 LEDs: PWR ×1, user ×3 (U.1–U.3; U.3 is the status LED by default, reassignable), RX/TX ×2, DI ×4, relay ×6 |
-| RS-485 | non-isolated RS-485 (MAX485; transceiver shares logic ground); half-duplex Modbus RTU, not galvanically isolated |
-| Wi-Fi | Wi-Fi (ESP32), external antenna on SMA; antenna supplied |
-| Ethernet | LAN8720 PHY and RJ45 fitted on every unit; not enabled in the factory firmware |
-| USB | USB-C (ESD protected, CC detection, data to ESP32) |
-| Betriebstemperatur | 0 °C to +40 °C |
-| Lagertemperatur | −10 °C to +55 °C |
-| Relative Luftfeuchte | 0–90 % RH, non-condensing |
-| Schutzart | IP20 (inside cabinet only) |
-| Einbau | Indoor control cabinet only; not for outdoor or exposed installation |
+| Bedienung | 4 Tasten, 16 LEDs: PWR ×1, Benutzer ×3 (U.1–U.3; U.3 ist als Vorgabe die Status-LED, neu zuweisbar), RX/TX ×2, DI ×4, Relais ×6 |
+| RS-485 | nicht getrenntes RS-485 (MAX485; der Transceiver teilt die Logikmasse); Halbduplex Modbus RTU, nicht galvanisch getrennt |
+| Wi-Fi | Wi-Fi (ESP32), externe Antenne an SMA; Antenne im Lieferumfang |
+| Ethernet | LAN8720 PHY und RJ45 auf jedem Gerät bestückt; in der Werksfirmware nicht eingeschaltet |
+| USB | USB-C (ESD-geschützt, CC-Erkennung, Daten zum ESP32) |
+| Betriebstemperatur | 0 °C bis +40 °C |
+| Lagertemperatur | −10 °C bis +55 °C |
+| Relative Luftfeuchte | 0–90 % RH, nicht kondensierend |
+| Schutzart | IP20 (nur im Schaltschrank) |
+| Einbau | Nur Schaltschrank innen; nicht für den Einbau im Freien oder an ungeschützter Stelle |
 | Maximale Höhe | 2000 m |
 | Verschmutzungsgrad | 2 |
 | Abmessungen | 158 × 90.6 × 67.3 mm (L × W × H) |
-| DIN-Breite | 9 modules (≈ 158 mm) |
-| Montage | 35 mm DIN rail |
-| Gehäuse | PC/ABS industrial enclosure |
-| Klemmenart | Fixed PCB screw terminals (DB129V-5.08 / DB129R-5.08), 5.08 mm pitch |
+| DIN-Breite | 9 Module (≈ 158 mm) |
+| Montage | DIN-Schiene 35 mm |
+| Gehäuse | Industriegehäuse PC/ABS |
+| Klemmenart | Feste Schraubklemmen auf der Leiterplatte (DB129V-5.08 / DB129R-5.08), Raster 5.08 mm |
 | Leiterquerschnitt | 0.5–2.5 mm² (AWG 20–14) |
 | Anzugsdrehmoment | 0.5 Nm |
 | Nettogewicht | 515 g |
