@@ -17,9 +17,9 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 
 | Document | Module | Type | Number | Revision | EN source (SHA-256) |
 |---|---|---|---|---|---|
-| `MiniPLC/datasheet` | MiniPLC | Datasheet | DS-MiniPLC Rev. C | DS-MiniPLC Rev. C · 2026-12 · Hardware V1.0 | `255cf1f900b16dcd…` |
-| `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `830b425b0e507068…` |
-| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. D | UM-MiniPLC Rev. D · 2026-12-18 | `050295b581e8b655…` |
+| `MiniPLC/datasheet` | MiniPLC | Datasheet | DS-MiniPLC Rev. D | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 | `e64395980b1c083e…` |
+| `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `576e2babc1d6153a…` |
+| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. E | UM-MiniPLC Rev. E · 2026-12-18 | `677387feb513efc2…` |
 | `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC |  | `0ba7f1c2f1348fc9…` |
 | `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
 | `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
@@ -36,7 +36,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 | Document | Language | State | Revision | Note |
 |---|---|---|---|---|
 | `MiniPLC/datasheet` | French | `missing` |  |  |
-| `MiniPLC/datasheet` | German | `missing` |  |  |
+| `MiniPLC/datasheet` | German | `current` | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 |  |
 | `MiniPLC/datasheet` | Italian | `missing` |  |  |
 | `MiniPLC/datasheet` | Spanish | `missing` |  |  |
 | `MiniPLC/datasheet` | Romanian | `missing` |  |  |
@@ -46,7 +46,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 | `MiniPLC/declaration` | Spanish | `missing` |  |  |
 | `MiniPLC/declaration` | Romanian | `missing` |  |  |
 | `MiniPLC/manual` | French | `missing` |  |  |
-| `MiniPLC/manual` | German | `missing` |  |  |
+| `MiniPLC/manual` | German | `current` | UM-MiniPLC Rev. E · 2026-12-18 |  |
 | `MiniPLC/manual` | Italian | `missing` |  |  |
 | `MiniPLC/manual` | Spanish | `missing` |  |  |
 | `MiniPLC/manual` | Romanian | `missing` |  |  |

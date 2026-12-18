@@ -31,7 +31,7 @@ Schaltschrank verlässt. [4.8 RS-485](#48-rs-485) erklärt, was Sie dann tun.
 | Versorgung | 24 V DC Nennwert oder 85–265 V AC, 47–63 Hz (L / N) |
 | Leistungsaufnahme | 150 mA @ 24 V DC (≈ 3,6 W), gemessen |
 | RTC | RTC (PCF8563); Halter für die Pufferbatterie, Batterie nicht eingesetzt |
-| Dokumentrevision | DS-MiniPLC Rev. E · 2026-12 · Hardware V1.0 |
+| Dokumentrevision | DS-MiniPLC Rev. D · 2026-12-18 · Hardware V1.0 |
 | Digitaleingänge | 4 × diskrete Eingänge 24 V DC (DIx + GNDx), Schluss eines potentialfreien Kontakts (Eingangsempfänger ISO1212 mit den Merkmalen IEC 61131-2 Typ 3; der Kanal ist von der Steuerung getrennt, die Schleife wird aber von der eigenen Schiene +24VDC_FUSED des Moduls gespeist, deshalb gibt es keine galvanische Trennung zwischen Feld und Modul); PTC-Sicherung je Kanal, TVS-Überspannungsschutz und EMI-Filter |
 | Relaisausgänge | 6 × SPDT (NO / C / NC); 3 A @ 250 VAC je Kontakt (Modulgrenze) |
 | Analogeingänge | 4 × 0–10 V, 16 Bit (ADS1115) |
@@ -1425,7 +1425,7 @@ Die Steckbrücken **J1, J4–J5 und J8** wählen die Anschlussart. Die Steckbrü
 ## Hersteller
 
 <!-- hm:manufacturer:start -->
-**ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)  
+**ISYSTEMS AUTOMATION S.R.L.** (Marke HomeMaster®)  
 **Sitz:** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania  
 **Büro / Kontaktadresse:** Str. Diligentei 18, 100575 Ploiesti, Jud. Prahova, Romania  
 **CUI / USt-IdNr.:** RO 21537032  
