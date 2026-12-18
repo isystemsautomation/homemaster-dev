@@ -27,9 +27,9 @@ Schaltschrank verlässt. [4.8 RS-485](#48-rs-485) erklärt, was Sie dann tun.
 | Angabe | Wert |
 |---|---|
 | Mikrocontroller | ESP32-WROOM-32U-N16 (zwei Kerne) |
-| Speicher | 16 MB Flash auf dem Modul; microSD-Steckplatz (SPI, geschaltete Schiene 3.3 V), von der Werksfirmware nicht genutzt |
+| Speicher | 16 MB Flash auf dem Modul; microSD-Steckplatz (SPI, geschaltete Schiene 3,3 V), von der Werksfirmware nicht genutzt |
 | Versorgung | 24 V DC Nennwert oder 85–265 V AC, 47–63 Hz (L / N) |
-| Leistungsaufnahme | 150 mA @ 24 V DC (≈ 3.6 W), gemessen |
+| Leistungsaufnahme | 150 mA @ 24 V DC (≈ 3,6 W), gemessen |
 | RTC | RTC (PCF8563); Halter für die Pufferbatterie, Batterie nicht eingesetzt |
 | Dokumentrevision | DS-MiniPLC Rev. D · 2026-12 · Hardware V1.0 |
 | Digitaleingänge | 4 × diskrete Eingänge 24 V DC (DIx + GNDx), Schluss eines potentialfreien Kontakts (Eingangsempfänger ISO1212 mit den Merkmalen IEC 61131-2 Typ 3; der Kanal ist von der Steuerung getrennt, die Schleife wird aber von der eigenen Schiene +24VDC_FUSED des Moduls gespeist, deshalb gibt es keine galvanische Trennung zwischen Feld und Modul); PTC-Sicherung je Kanal, TVS-Überspannungsschutz und EMI-Filter |
@@ -50,13 +50,13 @@ Schaltschrank verlässt. [4.8 RS-485](#48-rs-485) erklärt, was Sie dann tun.
 | Einbau | Nur Schaltschrank innen; nicht für den Einbau im Freien oder an ungeschützter Stelle |
 | Maximale Höhe | 2000 m |
 | Verschmutzungsgrad | 2 |
-| Abmessungen | 158 × 90.6 × 67.3 mm (L × W × H) |
+| Abmessungen | 158 × 90,6 × 67,3 mm (L × W × H) |
 | DIN-Breite | 9 Module (≈ 158 mm) |
 | Montage | DIN-Schiene 35 mm |
 | Gehäuse | Industriegehäuse PC/ABS |
-| Klemmenart | Feste Schraubklemmen auf der Leiterplatte (DB129V-5.08 / DB129R-5.08), Raster 5.08 mm |
-| Leiterquerschnitt | 0.5–2.5 mm² (AWG 20–14) |
-| Anzugsdrehmoment | 0.5 Nm |
+| Klemmenart | Feste Schraubklemmen auf der Leiterplatte (DB129V-5.08 / DB129R-5.08), Raster 5,08 mm |
+| Leiterquerschnitt | 0,5–2,5 mm² (AWG 20–14) |
+| Anzugsdrehmoment | 0,5 Nm |
 | Nettogewicht | 515 g |
 | Bruttogewicht | 651 g |
 | Packmaß | 230 × 140 × 87 mm (L × W × H) |
@@ -94,7 +94,7 @@ Schaltschrank verlässt. [4.8 RS-485](#48-rs-485) erklärt, was Sie dann tun.
 >
 > Befolgen Sie außerdem die Regeln des Motorherstellers: verwenden Sie dieselbe Phase für AUF und
 > AB, schalten Sie AUF und AB nie zugleich ein, und wechseln Sie die Richtung nur
-> über AUS, mit einer Pause von mindestens 0.5 s.
+> über AUS, mit einer Pause von mindestens 0,5 s.
 >
 > - Bauen Sie das Modul nur in einen geschlossenen Schaltschrank ein. Schützen Sie alle Klemmen vor zufälliger Berührung.
 > - Der **Eingang 24 V DC** ist SELV (Schutzkleinspannung).
@@ -145,10 +145,10 @@ Rasten an beiden Seiten halten die weiße obere Abdeckung. Lösen Sie sie und he
 
 *24 V DC an V+ und 0V, oder 85–265 V AC an L und N. Schließen Sie nur eine Versorgung an.*
 
-Typischer Betriebsstrom: 150 mA @ 24 V DC (≈ 3.6 W), gemessen.
-Vorgeschalteter Schutz: externe Sicherung T0.5 A oder Leitungsschutzschalter 0.5 A an V+.
+Typischer Betriebsstrom: 150 mA @ 24 V DC (≈ 3,6 W), gemessen.
+Vorgeschalteter Schutz: externe Sicherung T0.5 A oder Leitungsschutzschalter 0,5 A an V+.
 
-- Interne Servicesicherung: **1.0 A** (eingelötet).
+- Interne Servicesicherung: **1,0 A** (eingelötet).
 - Der AC-Eingang läuft über ein getrenntes AC/DC-Netzteil (MYRRA 47156), das die interne 24-V-Schiene erzeugt. Dieses Modul ist bemessen mit 24 V, 220 mA, 5 W, 79 % Wirkungsgrad bei Ta +50 °C.
 
 
@@ -246,9 +246,9 @@ Dieser Abschnitt nimmt einen Kanal nach dem anderen. Jeder Abbildung folgen die 
 ### 4.1 Klemmenplan
 
 
-- Klemmenart: feste Schraubklemmen auf der Leiterplatte (DB129V-5.08 / DB129R-5.08), Raster 5.08 mm — nicht steckbar.
-- Leiterquerschnitt: 0.5–2.5 mm² (AWG 20–14), massiv oder feindrähtig, Kupfer, innerhalb der Bemessung der Klemme.
-- Verwenden Sie Aderendhülsen bei feindrähtigem Leiter. Anzugsdrehmoment: 0.5 Nm.
+- Klemmenart: feste Schraubklemmen auf der Leiterplatte (DB129V-5.08 / DB129R-5.08), Raster 5,08 mm — nicht steckbar.
+- Leiterquerschnitt: 0,5–2,5 mm² (AWG 20–14), massiv oder feindrähtig, Kupfer, innerhalb der Bemessung der Klemme.
+- Verwenden Sie Aderendhülsen bei feindrähtigem Leiter. Anzugsdrehmoment: 0,5 Nm.
 - Schützen Sie jede Anschlussklemme gegen zufällige Berührung. Verwenden Sie eine isolierende Frontplatte, einen Kabelkanal oder eine Klemmenabdeckung. **Spannungsführende Klemmen dürfen nie offen bleiben.**
 
 ![Klemmenplan](https://config.home-master.eu/MiniPLC/Images/terminal_map.png)
@@ -265,7 +265,7 @@ Jede Klemme mit ihrer Positionsnummer steht in [A13. Klemmenpositionstabellen](#
 
 *Ein potentialfreier Kontakt je Eingang, oder mehrere Eingänge mit gemeinsamem Rückleiter zum Modul.*
 
-Der ISO1212 setzt die Schaltschwellen, mit dem bestückten 1 kΩ R_THR auf dieser Platine: logisch 0 unter **8.7 V DC**, undefiniert zwischen **8.7 und 10.95 V DC**, logisch 1 über **10.95 V DC**. Das ist das Band IEC 61131-2 Typ 3. Die Eingänge liefern Strom. Verwenden Sie sie nicht, um etwas zu versorgen.
+Der ISO1212 setzt die Schaltschwellen, mit dem bestückten 1 kΩ R_THR auf dieser Platine: logisch 0 unter **8,7 V DC**, undefiniert zwischen **8,7 und 10,95 V DC**, logisch 1 über **10,95 V DC**. Das ist das Band IEC 61131-2 Typ 3. Die Eingänge liefern Strom. Verwenden Sie sie nicht, um etwas zu versorgen.
 
 ### 4.3 Relaisausgänge
 
@@ -294,7 +294,7 @@ Ein Metalloxid-Varistor 275 V rms sitzt über jedem Kontaktpaar. Deshalb darf ei
 
 - Bezug: verbinden Sie Sensor-0 V mit AI GND.
 - Verwenden Sie ein verdrilltes Paar je Kanal: Signal und GND.
-- Leiter: 0.5–2.5 mm², Kupfer feindrähtig. Das ist der Bereich, den die Klemme annimmt.
+- Leiter: 0,5–2,5 mm², Kupfer feindrähtig. Das ist der Bereich, den die Klemme annimmt.
 - Schirmung: Gesamtschirm im Schaltschrank; einzeln geschirmte Paare in Anlagen mit hoher EMV-Störung.
 - Legen Sie den Schirm nur am PLC-Ende auf — siehe [4.9 Kabelführung und Schirme](#49-kabelführung-und-schirme).
 - Halten Sie AI-Leitungen fern von Relaisausgängen, Netz und Motorleitungen.
@@ -324,12 +324,12 @@ Sensortyp (PT100 oder PT1000) und Anschlussart (2/3/4-Leiter) wählen die Steckb
 |---|---|---|
 | RTD #1, RTD #2 | PT100 / PT1000 (MAX31865) | −200 … +850 °C (Sensorbereich) |
 
-MAX31865-Eingang. ADC mit 15 bit. Nominelle Auflösung 0.03125 °C. Gesamtgenauigkeit nicht schlechter als 0.5 °C (0.05 % vom Endwert) über die Betriebsbedingungen. Wandlungszeit bis 21 ms. Eingangsschutz ±45 V. Der Baustein erkennt drei Fehler: offenen Sensor, kurzgeschlossenen Sensor und Spannung außerhalb des Bereichs.
+MAX31865-Eingang. ADC mit 15 bit. Nominelle Auflösung 0,03125 °C. Gesamtgenauigkeit nicht schlechter als 0,5 °C (0,05 % vom Endwert) über die Betriebsbedingungen. Wandlungszeit bis 21 ms. Eingangsschutz ±45 V. Der Baustein erkennt drei Fehler: offenen Sensor, kurzgeschlossenen Sensor und Spannung außerhalb des Bereichs.
 
 
 
 - Aufbau: geschirmt mehradrig für 2- und 3-Leiter; ein geschirmtes Paar je Leiterpaar für 4-Leiter.
-- Leiter: 0.5–2.5 mm², Kupfer feindrähtig. Das ist der Bereich, den die Klemme annimmt.
+- Leiter: 0,5–2,5 mm², Kupfer feindrähtig. Das ist der Bereich, den die Klemme annimmt.
 - Im 2-Leiter-Betrieb addiert sich der Leitungswiderstand zur Messung: halten Sie den Weg kurz, oder verwenden Sie 3- oder 4-Leiter.
 - Schirmung: Gesamtschirm; einzeln geschirmte Paare, wo die Genauigkeit zählt.
 
@@ -338,18 +338,18 @@ MAX31865-Eingang. ADC mit 15 bit. Nominelle Auflösung 0.03125 °C. Gesamtgenaui
 
 ![1-Wire-Bus](https://config.home-master.eu/MiniPLC/Images/wiring_1wire.png)
 
-*DS18B20-Sensoren in Daisy-Chain an einem Bus, mit Stichen von 0.5 m oder weniger.*
+*DS18B20-Sensoren in Daisy-Chain an einem Bus, mit Stichen von 0,5 m oder weniger.*
 
 > ⚠️ **Ein Sensor je Bus als Vorgabe.** Die ausgelieferte Konfiguration legt keine Sensoradressen fest. Bei mehreren Sensoren am selben 1-Wire-Bus liest ESPHome den ersten Sensor, den es findet — die Zuordnung ist über Neustarts nicht bestimmt. Für mehrere Sensoren je Bus setzen Sie ausdrückliche `address:`-Werte in YAML (sichtbar in den ESPHome-Logs beim Start).
 
 
 
-- Messbereich: −55 … +125 °C, ±0.5 °C zwischen −10 und +85 °C (Datenblatt DS18B20).
+- Messbereich: −55 … +125 °C, ±0,5 °C zwischen −10 und +85 °C (Datenblatt DS18B20).
 - Aufbau: geschirmt 3-adrig (+5 V / DATA / GND).
-- Leiter: 0.5–2.5 mm², Kupfer feindrähtig. Das ist der Bereich, den die Klemme annimmt.
+- Leiter: 0,5–2,5 mm², Kupfer feindrähtig. Das ist der Bereich, den die Klemme annimmt.
 - Hohe EMV-Störung oder lange Wege: geschirmte Paare mit Gesamtschirm.
 - Topologie: **nur Daisy-Chain (Bus)** — Sternverdrahtung wird nicht unterstützt.
-- Halten Sie Sensorstiche ≤ **0.5 m**.
+- Halten Sie Sensorstiche ≤ **0,5 m**.
 - Maximale gesamte Buslänge: **100 m** (DS18B20 mit externer Versorgung).
 - Empfohlene Höchstzahl Sensoren je Bus: **10**.
 
@@ -373,8 +373,8 @@ Alle HomeMaster-Steuerungen und Module teilen dieselbe RS-485-Eingangsstufe.
 | Gleichtaktbereich | −7 V … +12 V bezogen auf die eigene Masse des Geräts (Grenze des MAX485) |
 | Klemmen | A / B / COM |
 | Überspannungsschutz | 3 × SMAJ6.8CA TVS (A–COM, B–COM, A–B) |
-| Überstrom | 2 × rückstellbare PTC, 1.5 A Haltestrom, in Reihe mit A und B |
-| EMV-Filter | Gleichtaktdrossel auf dem Paar A/B; COM bezogen über 1 MΩ ∥ 4.7 nF |
+| Überstrom | 2 × rückstellbare PTC, 1,5 A Haltestrom, in Reihe mit A und B |
+| EMV-Filter | Gleichtaktdrossel auf dem Paar A/B; COM bezogen über 1 MΩ ∥ 4,7 nF |
 | Ruhezustand | Fail-safe-Vorspannung auf der Platine — setzen Sie keine externen Vorspannungswiderstände |
 | Abschluss | 120 Ω nur an den zwei physischen Enden des Busses |
 
@@ -394,7 +394,7 @@ Alle HomeMaster-Steuerungen und Module teilen dieselbe RS-485-Eingangsstufe.
 
 **Kabelanforderung:**
 
-- Leiter: 0.5 mm² oder größer, Kupfer feindrähtig.
+- Leiter: 0,5 mm² oder größer, Kupfer feindrähtig.
 - Schirmung: Gesamtschirm in Schaltschränken; einzeln geschirmte Paare plus Gesamtschirm in Anlagen mit hoher EMV-Störung.
 - Das Kabel muss EN 50290-2-23 oder einer gleichwertigen Datenkabelnorm entsprechen.
 
@@ -484,7 +484,7 @@ die Entitäten lieber selbst schreiben.
 
 > ⚠️ **Setzen Sie `turnaround_time` und `send_wait_time` ausdrücklich.** ESPHome
 > **2026.7.0** hat die Vorgaben des Modbus-Clients auf 600 ms und 2000 ms angehoben. Bei diesen
-> Werten trägt der Bus etwa **1.5 Transaktionen je Sekunde**, unabhängig von der Baudrate,
+> Werten trägt der Bus etwa **1,5 Transaktionen je Sekunde**, unabhängig von der Baudrate,
 > weil die Steuerung nach jeder Antwort 600 ms schweigt. Zwei
 > Module an einem Bus werden träge; bei drei oder mehr kann ein Modul ganz aus der
 > Abfrage fallen — ohne Timeout und ohne CRC-Fehler im Log. Die MiniPLC
@@ -882,7 +882,7 @@ Das Gerät fragt das Firmware-Manifest alle 6 Stunden ab (`update_interval: 6h`)
 | Analogeingang liest 0 V | Sensor-0 V mit AI GND verbunden? Sensor versorgt? | Sensorbezug mit AI GND verbinden. Prüfen, dass der Sensorausgang wirklich im Bereich 0–10 V liegt (manche Sensoren geben 4–20 mA aus — die brauchen einen eigenen Widerstand 250 Ω oder ein Modul für 4–20 mA). |
 | RTD liest `nan` mit `FORCE- open` / `0xFFFF` | Passt `cs_pin` zu dem Block, an dem der Sensor hängt? Block **RTD/1** ist **GPIO3**, Block **RTD/2** ist **GPIO1**. | Die übliche Ursache ist ein Sensor an RTD/1, konfiguriert mit `cs_pin: GPIO1`, der den leeren Kanal liest. Die zwei `cs_pin`-Werte tauschen. |
 | RTD liest `NaN` oder konstant −242 °C | Steckbrücken J-RTD/1 und J-RTD/2 richtig für Sensortyp und Anschlussart gesetzt? YAML `rtd_nominal_resistance` und `rtd_wires` passend? | Steckbrückentabelle oben gegen die Sensorverdrahtung prüfen. Verwechslung von PT100 und PT1000 ist die häufigste Ursache. |
-| 1-Wire-Sensor zeigt unknown / keinen Wert | Sensor richtig verdrahtet (+5 V / DATA / Gnd)? Stiche ≤ 0.5 m? Daisy-Chain? | Bei mehreren Sensoren an einem Bus ausdrückliche Adressen in YAML setzen. |
+| 1-Wire-Sensor zeigt unknown / keinen Wert | Sensor richtig verdrahtet (+5 V / DATA / Gnd)? Stiche ≤ 0,5 m? Daisy-Chain? | Bei mehreren Sensoren an einem Bus ausdrückliche Adressen in YAML setzen. |
 | OLED-Anzeige leer | I²C-Bus in Ordnung? | ESPHome-Logs auf die I²C-Suche beim Start ansehen. Prüfen, dass 0x3C erscheint. |
 | Modbus-Slave antwortet nicht | Adresse auf der WebConfig des Slave richtig? Dieselbe Baudrate / Parität? A/B nicht vertauscht? | ESPHome-Logs auf `[modbus]`-Timeouts prüfen. A→A und B→B bestätigen (nicht gekreuzt). Bestätigen, dass COM zwischen allen Teilnehmern verbunden ist. |
 | Firmware-Update schlägt fehl | Hat das Gerät Internetzugang? | Prüfen, dass die Manifest-URL erreichbar ist: `https://isystemsautomation.github.io/homemaster-dev/MiniPLC/Firmware/manifest.json`. Sind die Blöcke `http_request` / `update` aus dem YAML entfernt, stattdessen ESPHome-OTA nutzen. |
@@ -1202,7 +1202,7 @@ Firmware-Historie: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
 ### A10. Konformität und Zertifizierung
 
 
-Das Modul MiniPLC ist CE-gekennzeichnet. **ISYSTEMS AUTOMATION S.R.L.** (Marke HomeMaster®) hält die technische Dokumentation, eine unterzeichnete EU-Konformitätserklärung (DoC) und eine unterzeichnete UK-PSTI-Konformitätserklärung für Großbritannien.
+Das Modul MiniPLC ist CE-gekennzeichnet. **ISYSTEMS AUTOMATION S.R.L.** (Marke HomeMaster®) führt die technische Dokumentation, eine unterzeichnete EU-Konformitätserklärung (DoC) und eine unterzeichnete UK-PSTI-Konformitätserklärung für Großbritannien.
 
 #### Geltende EU-Richtlinien
 
@@ -1347,7 +1347,7 @@ die Steckbrücken J-RTD/1 und J-RTD/2 auf der Platine. Den Sensor selbst zu verd
 
 > **Chip-Select folgt der Beschriftung auf dem Gehäuse, nicht dem Netznamen.** Klemmenblock **RTD/1**, mit Steckbrückenblock **J - RTD/1**, antwortet auf **GPIO3**. Klemmenblock **RTD/2**, mit **J - RTD/2**, antwortet auf **GPIO1**. Die Netze im Schaltplan heißen `CS_RTD1` (GPIO1) und `CS_RTD2` (GPIO3) — umgekehrt zum Aufdruck. Richten Sie sich nach der Beschriftung auf dem Gehäuse. Beide Kanäle werden als **PT100, 2-Leiter** ausgeliefert.
 >
-> **Korrektur (2026-12-16).** Frühere Fassungen dieser Seite, und die ESPHome-Beispiele darin, setzten `rtd_1` auf GPIO1 und `rtd_2` auf GPIO3. Mit dieser Einstellung liest ein Sensor an RTD/1, konfiguriert mit `cs_pin: GPIO1`, den anderen Kanal, an dem nichts hängt. Das Log zeigt dann `RTDIN- < 0.85 x V_BIAS (FORCE- open)`, `REFIN- > 0.85 x V_BIAS`, `RTD High Threshold` und `0xFFFF`, und die Temperatur ist `nan`. Haben Sie ein früheres Beispiel kopiert, tauschen Sie die zwei `cs_pin`-Werte und ergänzen Sie `rtd_wires: 2`.
+> **Korrektur (2026-12-16).** Frühere Fassungen dieser Seite, und die ESPHome-Beispiele darin, setzten `rtd_1` auf GPIO1 und `rtd_2` auf GPIO3. Mit dieser Einstellung liest ein Sensor an RTD/1, konfiguriert mit `cs_pin: GPIO1`, den anderen Kanal, an dem nichts hängt. Das Log zeigt dann `RTDIN- < 0,85 x V_BIAS (FORCE- open)`, `REFIN- > 0,85 x V_BIAS`, `RTD High Threshold` und `0xFFFF`, und die Temperatur ist `nan`. Haben Sie ein früheres Beispiel kopiert, tauschen Sie die zwei `cs_pin`-Werte und ergänzen Sie `rtd_wires: 2`.
 
 Die MiniPLC enthält **zwei RTD-Schnittstellenbausteine MAX31865** zum direkten Anschluss von **Sensoren PT100 und PT1000** in **2-, 3- oder 4-Leiter**.
 
@@ -1410,7 +1410,7 @@ Die Steckbrücken **J1, J4–J5 und J8** wählen die Anschlussart. Die Steckbrü
 2. Steckbrücken J1–J8 nach der Logiktabelle oben setzen.
 3. ESPHome-YAML für Sensortyp und Referenzwiderstand aktualisieren, und `rtd_wires` setzen (2, 3 oder 4):
    - **PT100** (Werks-Steckbrücken): `rtd_nominal_resistance: 100 Ω` und `reference_resistance: 400 Ω`.
-   - **PT1000** (J2/J3 und J6/J7): die Steckbrücken legen 3.6 kΩ in Reihe mit dem Referenzwiderstand 400 Ω — R1 400 Ω plus R2 3.6 kΩ für Kanal 1, R3 und R4 für Kanal 2. Setzen Sie `rtd_nominal_resistance: 1000 Ω` **und** `reference_resistance: 4000 Ω`.
+   - **PT1000** (J2/J3 und J6/J7): die Steckbrücken legen 3,6 kΩ in Reihe mit dem Referenzwiderstand 400 Ω — R1 400 Ω plus R2 3,6 kΩ für Kanal 1, R3 und R4 für Kanal 2. Setzen Sie `rtd_nominal_resistance: 1000 Ω` **und** `reference_resistance: 4000 Ω`.
 4. Einschalten und die Temperaturwerte prüfen.
 
 **Durch die Hardware festgelegt:** Baustein MAX31865, SPI-Pins, CS-Pins (Block RTD/1 = GPIO3, Block RTD/2 = GPIO1), Netz der Referenzwiderstände, Klemmenreihenfolge.
