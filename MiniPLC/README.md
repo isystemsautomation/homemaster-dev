@@ -1152,8 +1152,8 @@ components continue to work over Ethernet without changes. (Factory firmware
 | 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-miniplc-55) |
 | 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC) |
 | 📄 Datasheet (PDF) | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
-| 📘 User Manual (PDF) | [User Manual.pdf](https://config.home-master.eu/MiniPLC/Manuals/User%20Manual.pdf) |
-| 📄 UK PSTI statement (PDF) | [PSTI_MiniPLC.pdf](https://config.home-master.eu/MiniPLC/Manuals/PSTI_MiniPLC.pdf) |
+| 📘 User Manual (PDF) | [MiniPLC_UserManual.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual.pdf) |
+| 📄 UK PSTI statement (PDF) | [MiniPLC_PSTI.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_PSTI.pdf) |
 | ⚙️ Default firmware (YAML) | [miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml) |
 | 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
 | 🔧 Schematics | [Schematics/](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC/Schematics) |
@@ -1217,10 +1217,10 @@ The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® br
 
 | Document | File |
 |---|---|
-| EU Declaration of Conformity (DoC) | [DoC_MiniPLC.pdf](https://config.home-master.eu/MiniPLC/Manuals/DoC_MiniPLC.pdf) |
-| UK PSTI Statement of Compliance | [PSTI_MiniPLC.pdf](https://config.home-master.eu/MiniPLC/Manuals/PSTI_MiniPLC.pdf) |
+| EU Declaration of Conformity (DoC) | [MiniPLC_DoC.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_DoC.pdf) |
+| UK PSTI Statement of Compliance | [MiniPLC_PSTI.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_PSTI.pdf) |
 | Datasheet | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
-| User Manual | [User Manual.pdf](https://config.home-master.eu/MiniPLC/Manuals/User%20Manual.pdf) |
+| User Manual | [MiniPLC_UserManual.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual.pdf) |
 
 #### Trademark
 
