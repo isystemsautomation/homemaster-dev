@@ -19,7 +19,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 |---|---|---|---|---|---|
 | `MiniPLC/datasheet` | MiniPLC | Datasheet | DS-MiniPLC Rev. E | DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0 | `efe6533cfc8ea279…` |
 | `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `576e2babc1d6153a…` |
-| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. F | UM-MiniPLC Rev. F · 2026-12-19 | `6246925373656404…` |
+| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. G | UM-MiniPLC Rev. G · 2026-12-19 | `c0175ec4da121d54…` |
 | `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC |  | `0ba7f1c2f1348fc9…` |
 | `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
 | `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
@@ -45,11 +45,11 @@ Languages tracked: French, German, Italian, Spanish, Romanian. A language with n
 | `MiniPLC/declaration` | Italian | `missing` |  |  |
 | `MiniPLC/declaration` | Spanish | `missing` |  |  |
 | `MiniPLC/declaration` | Romanian | `missing` |  |  |
-| `MiniPLC/manual` | French | `current` | UM-MiniPLC Rev. F · 2026-12-19 |  |
-| `MiniPLC/manual` | German | `current` | UM-MiniPLC Rev. F · 2026-12-19 |  |
-| `MiniPLC/manual` | Italian | `current` | UM-MiniPLC Rev. F · 2026-12-19 |  |
+| `MiniPLC/manual` | French | `current` | UM-MiniPLC Rev. G · 2026-12-19 |  |
+| `MiniPLC/manual` | German | `current` | UM-MiniPLC Rev. G · 2026-12-19 |  |
+| `MiniPLC/manual` | Italian | `current` | UM-MiniPLC Rev. G · 2026-12-19 |  |
 | `MiniPLC/manual` | Spanish | `missing` |  |  |
-| `MiniPLC/manual` | Romanian | `current` | UM-MiniPLC Rev. F · 2026-12-19 |  |
+| `MiniPLC/manual` | Romanian | `current` | UM-MiniPLC Rev. G · 2026-12-19 |  |
 | `MicroPLC/manual` | French | `missing` |  |  |
 | `MicroPLC/manual` | German | `missing` |  |  |
 | `MicroPLC/manual` | Italian | `missing` |  |  |
