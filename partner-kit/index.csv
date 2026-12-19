@@ -1,5 +1,5 @@
 code,name,gtin,mpn,shop_url,datasheet_rev,datasheet_released,manual_rev,manual_released,languages
-MiniPLC,"HomeMaster MiniPLC — ESP32 DIN-Rail PLC, Modbus, Ethernet, ESPHome",5940031036867,ESP32-MiniPLC,https://www.home-master.eu/shop/esp32-miniplc-55,E,2026-12-19,I,2026-12-19,"en, de, fr, it, es, ro, pl"
+MiniPLC,"HomeMaster MiniPLC — ESP32 DIN-Rail PLC, Modbus, Ethernet, ESPHome",5940031036867,ESP32-MiniPLC,https://www.home-master.eu/shop/esp32-miniplc-55,E,2026-12-19,J,2026-12-19,"en, de, fr, it, es, ro, pl, nl"
 MicroPLC,"HomeMaster MicroPLC — ESP32 DIN-Rail Controller, Modbus, ESPHome",5940031101725,ESP32-MicroPLC,https://www.home-master.eu/shop/esp32-microplc-56,B,2026-09,,,en
 OpenthermGateway,HomeMaster OpenTherm Gateway — ESPHome Smart Boiler Control,5940031101794,OpenTherm-Gateway,https://www.home-master.eu/shop/opentherm-gateway-59,B,2026-09,,,en
 ALM-173-R1,"HomeMaster ALM-173-R1 — 17-Zone Modbus Alarm Module, DIN-Rail",5940031101817,ALM-173-R1,https://www.home-master.eu/shop/alm-173-r1-alarm-systems-733,B,2026-09,,,en
