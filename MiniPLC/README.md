@@ -4,11 +4,11 @@
 
 The MiniPLC is the largest HomeMaster controller. On the board: relays, digital inputs, 0–10 V analog inputs and one analog output, RTD inputs and 1-Wire inputs. It is also an RS-485 Modbus RTU master for the HomeMaster expansion modules. ESPHome is pre-installed. The controller runs the logic; Home Assistant shows the dashboards and keeps the history.
 
-![Device](https://config.home-master.eu/MiniPLC/Images/MiniPLC.png)
+![Device](https://www.home-master.eu/files/MiniPLC/Images/MiniPLC.png)
 
 **Part No.:** MiniPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MiniPLC Rev. J · 2026-12-19
+**Document:** UM-MiniPLC Rev. K · 2026-12-19
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
@@ -60,7 +60,7 @@ cabinet. [4.8 RS-485](#48-rs-485) explains what to do about it.
 | Pack size | 230 × 140 × 87 mm (L × W × H) |
 <!-- hm:specs:end -->
 
-![Mechanical Drawing](https://config.home-master.eu/MiniPLC/Images/dimension.png)
+![Mechanical Drawing](https://www.home-master.eu/files/MiniPLC/Images/dimension.png)
 
 *Mechanical drawing: front and side view, dimensions in mm*
 
@@ -139,7 +139,7 @@ Latches on both sides of the unit hold the white top cover. Release them and lif
 | 24 V DC | V+ / 0V | 24 V DC nominal |
 | AC Mains | L / N | 85–265 V AC, 47–63 Hz |
 
-![Power input](https://config.home-master.eu/MiniPLC/Images/wiring_power.png)
+![Power input](https://www.home-master.eu/files/MiniPLC/Images/wiring_power.png)
 
 *24 V DC to V+ and 0V, or 85–265 V AC to L and N. Connect one supply only.*
 
@@ -249,7 +249,7 @@ This section takes one channel at a time. Each figure is followed by the rules t
 - Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
 - Protect every wiring terminal against accidental contact. Use an insulating front plate, a wiring duct or a terminal cover. **Live terminals must never be left exposed.**
 
-![Terminal map](https://config.home-master.eu/MiniPLC/Images/terminal_map.png)
+![Terminal map](https://www.home-master.eu/files/MiniPLC/Images/terminal_map.png)
 
 *Both terminal rows with position numbers. Red marks mains, blue marks SELV,
 grey marks returns and references.*
@@ -259,7 +259,7 @@ Every terminal with its position number is in [A13. Terminal position tables](#a
 ### 4.2 Digital inputs
 
 
-![Digital inputs](https://config.home-master.eu/MiniPLC/Images/wiring_di.png)
+![Digital inputs](https://www.home-master.eu/files/MiniPLC/Images/wiring_di.png)
 
 *One potential-free contact per input, or several inputs with a common return to the module.*
 
@@ -275,7 +275,7 @@ The ISO1212 sets the switching thresholds, with the 1 kΩ R_THR fitted on this b
 > external contactor, and the relay drives its coil. For capacitor motors and
 > the full rules, see [2. Before you wire](#2-before-you-wire).
 
-![Relay outputs](https://config.home-master.eu/MiniPLC/Images/wiring_relay.png)
+![Relay outputs](https://www.home-master.eu/files/MiniPLC/Images/wiring_relay.png)
 
 *A load up to 3 A on the contact, or a contactor coil when the load is larger or inductive.*
 
@@ -286,7 +286,7 @@ A 275 V rms metal-oxide varistor sits across each contact pair. That is why a ca
 ### 4.4 Analog inputs, 0–10 V
 
 
-![Analog inputs](https://config.home-master.eu/MiniPLC/Images/wiring_ai.png)
+![Analog inputs](https://www.home-master.eu/files/MiniPLC/Images/wiring_ai.png)
 
 *One 0–10 V sensor, or several sensors sharing the single GND.*
 
@@ -300,7 +300,7 @@ A 275 V rms metal-oxide varistor sits across each contact pair. That is why a ca
 ### 4.5 Analog output, 0–10 V
 
 
-![Analog output](https://config.home-master.eu/MiniPLC/Images/wiring_ao.png)
+![Analog output](https://www.home-master.eu/files/MiniPLC/Images/wiring_ao.png)
 
 *0–10 V output to a drive or actuator, AO and GND as one pair.*
 
@@ -310,7 +310,7 @@ A 275 V rms metal-oxide varistor sits across each contact pair. That is why a ca
 ### 4.6 RTD inputs
 
 
-![RTD inputs](https://config.home-master.eu/MiniPLC/Images/wiring_rtd.png)
+![RTD inputs](https://www.home-master.eu/files/MiniPLC/Images/wiring_rtd.png)
 
 *2-wire, 3-wire and 4-wire PT100 or PT1000 on one channel.*
 
@@ -334,7 +334,7 @@ MAX31865 front end. 15-bit ADC. Nominal resolution 0.03125 °C. Total accuracy n
 ### 4.7 1-Wire sensors
 
 
-![1-Wire bus](https://config.home-master.eu/MiniPLC/Images/wiring_1wire.png)
+![1-Wire bus](https://www.home-master.eu/files/MiniPLC/Images/wiring_1wire.png)
 
 *Daisy-chained DS18B20 sensors on one bus, with stubs of 0.5 m or less.*
 
@@ -384,7 +384,7 @@ All HomeMaster controllers and modules share the same RS-485 front end.
 - Bond the cable shield to cabinet PE at one end only. Never land a shield on A, B or COM.
 - Fit an external galvanic RS-485 isolator wherever the bus crosses into a different electrical installation that has its own earthing reference. A utility or billing meter, another building and another cabinet's PE system are all such boundaries. The on-board components give transient protection, not isolation. They will not survive a sustained difference in ground potential.
 
-![RS-485 bus](https://config.home-master.eu/MiniPLC/Images/wiring_rs485.png)
+![RS-485 bus](https://www.home-master.eu/files/MiniPLC/Images/wiring_rs485.png)
 
 *Modbus RTU on one twisted pair plus COM, with 120 Ω only at the two ends of the bus.*
 
@@ -951,11 +951,11 @@ Reference material. Nothing here is needed to install the module or to bring it 
 ### A1. Pinout and block diagram
 
 
-![Pinout](https://config.home-master.eu/MiniPLC/Images/pinout.png)
+![Pinout](https://www.home-master.eu/files/MiniPLC/Images/pinout.png)
 
 *Module pinout — all 39 pins of the ESP32-WROOM-32U.*
 
-![System block diagram](https://config.home-master.eu/MiniPLC/Images/block_diagram.png)
+![System block diagram](https://www.home-master.eu/files/MiniPLC/Images/block_diagram.png)
 
 *System block diagram — what each terminal connects to, and over which bus.*
 
@@ -1151,23 +1151,18 @@ components continue to work over Ethernet without changes. (Factory firmware
 |---|---|
 | 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-miniplc-55) |
 | 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC) |
-| 📄 Datasheet (PDF) | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
-| 📄 Datasheet, German (PDF) | [MiniPLC_Datasheet_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_de.pdf) |
-| 📄 Datasheet, French (PDF) | [MiniPLC_Datasheet_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_fr.pdf) |
-| 📄 Datasheet, Romanian (PDF) | [MiniPLC_Datasheet_ro.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_ro.pdf) |
-| 📄 Datasheet, Italian (PDF) | [MiniPLC_Datasheet_it.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_it.pdf) |
-| 📄 Datasheet, Spanish (PDF) | [MiniPLC_Datasheet_es.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_es.pdf) |
-| 📄 Datasheet, Polish (PDF) | [MiniPLC_Datasheet_pl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_pl.pdf) |
-| 📄 Datasheet, Dutch (PDF) | [MiniPLC_Datasheet_nl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_nl.pdf) |
-| 📘 User Manual (PDF) | [MiniPLC_UserManual.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual.pdf) |
-| 📘 User Manual, German (PDF) | [MiniPLC_UserManual_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_de.pdf) |
-| 📘 User Manual, French (PDF) | [MiniPLC_UserManual_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_fr.pdf) |
-| 📘 User Manual, Romanian (PDF) | [MiniPLC_UserManual_ro.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_ro.pdf) |
-| 📘 User Manual, Italian (PDF) | [MiniPLC_UserManual_it.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_it.pdf) |
-| 📘 User Manual, Spanish (PDF) | [MiniPLC_UserManual_es.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_es.pdf) |
-| 📘 User Manual, Polish (PDF) | [MiniPLC_UserManual_pl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_pl.pdf) |
-| 📘 User Manual, Dutch (PDF) | [MiniPLC_UserManual_nl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_nl.pdf) |
-| 📄 UK PSTI statement (PDF) | [MiniPLC_PSTI.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_PSTI.pdf) |
+
+<!-- hm:documents:start -->
+| Document | HTML | PDF |
+|---|---|---|
+| User manual | EN · <a href="https://www.home-master.eu/docs/miniplc/user-manual-de" hreflang="de">DE</a> · <a href="https://www.home-master.eu/docs/miniplc/user-manual-fr" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/docs/miniplc/user-manual-ro" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/docs/miniplc/user-manual-it" hreflang="it">IT</a> · <a href="https://www.home-master.eu/docs/miniplc/user-manual-es" hreflang="es">ES</a> · <a href="https://www.home-master.eu/docs/miniplc/user-manual-pl" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/docs/miniplc/user-manual-nl" hreflang="nl">NL</a> | <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual.pdf" hreflang="en">EN</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_de.pdf" hreflang="de">DE</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_fr.pdf" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_ro.pdf" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_it.pdf" hreflang="it">IT</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_es.pdf" hreflang="es">ES</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_pl.pdf" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_UserManual_nl.pdf" hreflang="nl">NL</a> |
+| Datasheet | — | <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet.pdf" hreflang="en">EN</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_de.pdf" hreflang="de">DE</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_fr.pdf" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_ro.pdf" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_it.pdf" hreflang="it">IT</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_es.pdf" hreflang="es">ES</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_pl.pdf" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_Datasheet_nl.pdf" hreflang="nl">NL</a> |
+| EU Declaration of Conformity | — | <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_DoC.pdf" hreflang="en">EN</a> |
+| UK PSTI statement | — | <a href="https://www.home-master.eu/files/MiniPLC/Manuals/MiniPLC_PSTI.pdf" hreflang="en">EN</a> |
+<!-- hm:documents:end -->
+
+| Resource | Link |
+|---|---|
 | ⚙️ Default firmware (YAML) | [miniplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MiniPLC/Firmware/miniplc.yaml) |
 | 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
 | 🔧 Schematics | [Schematics/](https://github.com/isystemsautomation/homemaster-dev/tree/site/MiniPLC/Schematics) |
@@ -1229,26 +1224,7 @@ The MiniPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® br
 
 #### Compliance documents
 
-| Document | File |
-|---|---|
-| EU Declaration of Conformity (DoC) | [MiniPLC_DoC.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_DoC.pdf) |
-| UK PSTI Statement of Compliance | [MiniPLC_PSTI.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_PSTI.pdf) |
-| Datasheet | [MiniPLC_Datasheet.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet.pdf) |
-| Datasheet, German | [MiniPLC_Datasheet_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_de.pdf) |
-| Datasheet, French | [MiniPLC_Datasheet_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_fr.pdf) |
-| Datasheet, Romanian | [MiniPLC_Datasheet_ro.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_ro.pdf) |
-| Datasheet, Italian | [MiniPLC_Datasheet_it.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_it.pdf) |
-| Datasheet, Spanish | [MiniPLC_Datasheet_es.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_es.pdf) |
-| Datasheet, Polish | [MiniPLC_Datasheet_pl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_pl.pdf) |
-| Datasheet, Dutch | [MiniPLC_Datasheet_nl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_Datasheet_nl.pdf) |
-| User Manual | [MiniPLC_UserManual.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual.pdf) |
-| User Manual, German | [MiniPLC_UserManual_de.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_de.pdf) |
-| User Manual, French | [MiniPLC_UserManual_fr.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_fr.pdf) |
-| User Manual, Romanian | [MiniPLC_UserManual_ro.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_ro.pdf) |
-| User Manual, Italian | [MiniPLC_UserManual_it.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_it.pdf) |
-| User Manual, Spanish | [MiniPLC_UserManual_es.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_es.pdf) |
-| User Manual, Polish | [MiniPLC_UserManual_pl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_pl.pdf) |
-| User Manual, Dutch | [MiniPLC_UserManual_nl.pdf](https://config.home-master.eu/MiniPLC/Manuals/MiniPLC_UserManual_nl.pdf) |
+The compliance documents are listed in the documents table in [A8. Files](#a8-files).
 
 #### Trademark
 
@@ -1383,7 +1359,7 @@ The MiniPLC includes **two MAX31865 RTD interface ICs** for direct connection of
 
 RTD configuration jumpers sit on the **field/RTD front-end** for each channel (**J - RTD/1**, **J - RTD/2**). Each block has eight positions **J1–J8**. Factory default is **PT100** and **2-wire** on both channels. Use the table below when changing sensor type or wiring topology.
 
-![RTD jumper blocks](https://config.home-master.eu/MiniPLC/Images/jumpers.png)
+![RTD jumper blocks](https://www.home-master.eu/files/MiniPLC/Images/jumpers.png)
 
 *RTD jumper blocks.*
 

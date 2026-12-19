@@ -19,7 +19,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian, Polish, Dutch. A 
 |---|---|---|---|---|---|
 | `MiniPLC/datasheet` | MiniPLC | Datasheet | DS-MiniPLC Rev. E | DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0 | `efe6533cfc8ea279…` |
 | `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `576e2babc1d6153a…` |
-| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. J | UM-MiniPLC Rev. J · 2026-12-19 | `1b6e952f4008e412…` |
+| `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. K | UM-MiniPLC Rev. K · 2026-12-19 | `c79e74c40d1914f6…` |
 | `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC |  | `0ba7f1c2f1348fc9…` |
 | `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
 | `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
@@ -49,13 +49,13 @@ Languages tracked: French, German, Italian, Spanish, Romanian, Polish, Dutch. A 
 | `MiniPLC/declaration` | Romanian | `missing` |  |  |
 | `MiniPLC/declaration` | Polish | `missing` |  |  |
 | `MiniPLC/declaration` | Dutch | `missing` |  |  |
-| `MiniPLC/manual` | French | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
-| `MiniPLC/manual` | German | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
-| `MiniPLC/manual` | Italian | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
-| `MiniPLC/manual` | Spanish | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
-| `MiniPLC/manual` | Romanian | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
-| `MiniPLC/manual` | Polish | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
-| `MiniPLC/manual` | Dutch | `current` | UM-MiniPLC Rev. J · 2026-12-19 |  |
+| `MiniPLC/manual` | French | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
+| `MiniPLC/manual` | German | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
+| `MiniPLC/manual` | Italian | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
+| `MiniPLC/manual` | Spanish | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
+| `MiniPLC/manual` | Romanian | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
+| `MiniPLC/manual` | Polish | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
+| `MiniPLC/manual` | Dutch | `current` | UM-MiniPLC Rev. K · 2026-12-19 |  |
 | `MicroPLC/manual` | French | `missing` |  |  |
 | `MicroPLC/manual` | German | `missing` |  |  |
 | `MicroPLC/manual` | Italian | `missing` |  |  |
