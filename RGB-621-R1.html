@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB + CCT LED — HomeMaster</title>
+<meta name="description" content="RGB and tunable-white LED controller for Modbus RTU networks.">
+<link rel="icon" type="image/png" href="_shared/brand/homemaster-mark.png">
+<style>
+/* HomeMaster configurator — visual language taken from www.home-master.eu:
+   Roboto, link blue #085294, panel grey #F8F9FA, pale blue #C9E2EF, 2rem buttons. */
+:root{
+  --page:#ffffff; --card:#ffffff; --panel:#F8F9FA;
+  --ink:#0B1220; --text:#334155; --muted:#64748B;
+  --rule:#E4E9F0; --ruleStrong:#D7DEE7;
+  --link:#085294; --accent:#C9E2EF; --accentSoft:#EEF4FA;
+  --cta:#1F2937; --ctaHover:#0B1220;
+  --ok:#15803D; --warn:#B45309; --warnBg:#FFFBEB;
+  --r:12px; --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 20px rgba(11,18,32,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body,.body{background:var(--page);color:var(--text);
+  font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* header */
+.head-inner{display:flex;align-items:center;justify-content:space-between;
+  gap:24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink)}
+.brand img{height:30px;width:auto}
+.head-nav{display:flex;align-items:center;gap:22px;font-size:14.5px}
+.head-nav a:not(.head-cta){color:var(--text)}
+.head-nav a:not(.head-cta):hover{color:var(--ink);text-decoration:none}
+.head-cta{background:var(--cta);color:#fff;padding:8px 18px;border-radius:2rem;
+  font-size:14px;font-weight:500}
+.head-cta:hover{background:var(--ctaHover);color:#fff;text-decoration:none}
+
+/* hero — plain type, no box */
+.intro{padding:48px 0 8px;max-width:760px}
+.intro h1{margin:0 0 12px;font-size:34px;line-height:1.2;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.intro p{margin:0;font-size:17px;line-height:1.65;color:var(--text)}
+
+/* the browser requirement is a condition of use, not a footnote */
+.note{display:flex;gap:10px;align-items:flex-start;max-width:760px;
+  margin:22px 0 0;padding:12px 16px;background:var(--warnBg);
+  border:1px solid #FDE68A;border-left:3px solid #F59E0B;border-radius:0 var(--r) var(--r) 0;
+  font-size:14px;line-height:1.55;color:#7C4A0A}
+.note .dot{display:none}
+
+/* status legend — quiet, one line */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;
+  padding:14px 0 0;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.legend .item{display:flex;align-items:center;gap:8px}
+
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:5px;
+  font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.badge.current{background:#E9F7EF;color:var(--ok)}
+.badge.beta{background:#FFF4E5;color:var(--warn)}
+.badge.legacy{background:#EEF2F7;color:var(--muted)}
+.badge.old{background:#F1F5F9;color:#94A3B8}
+
+/* section heading with a rule running to the edge */
+.section-title{display:flex;align-items:center;gap:16px;margin:56px 0 20px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.section-title::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+/* grid of equal cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+@media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+
+.mod{display:flex;flex-direction:column;background:var(--card);
+  border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.mod:target{border-color:var(--link);box-shadow:0 0 0 3px rgba(8,82,148,.12)}
+
+/* one photo frame for every card, so the modules compare honestly */
+.thumb{background:var(--panel);border-bottom:1px solid var(--rule);
+  aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;padding:14px 18px}
+.thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+
+.mod > *:not(.thumb){padding-left:20px;padding-right:20px}
+.pnrow{display:flex;align-items:center;gap:10px;margin:18px 0 10px;height:26px}
+.pn{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;
+  background:var(--accentSoft);color:#1E4E79;font-size:12px;font-weight:600;
+  font-family:"Roboto Mono",ui-monospace,monospace;letter-spacing:.02em}
+.mfe img{height:18px;width:auto;display:block}
+
+.mod h3{margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:600;color:var(--ink)}
+.mod .desc{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:45px}
+
+.open-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  background:var(--cta);color:#fff;border-radius:2rem;padding:11px 18px;
+  font-size:14.5px;font-weight:500;text-align:center}
+.open-btn:hover{background:var(--ctaHover);color:#fff;text-decoration:none}
+.open-btn svg{flex:none}
+.open-btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ruleStrong)}
+.open-btn.alt:hover{background:var(--panel);color:var(--ink)}
+.ver-note{margin:9px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* the disclosures sit on the floor of the card, so every CTA lines up */
+.mod details.disc{margin-top:auto;border-top:1px solid var(--rule);padding:0 20px}
+.mod details.disc + details.disc{border-top:1px solid var(--rule)}
+.mod details.disc summary{display:flex;align-items:center;gap:8px;cursor:pointer;
+  list-style:none;padding:13px 0;font-size:14px;font-weight:500;color:var(--ink)}
+.mod details.disc summary::-webkit-details-marker{display:none}
+.mod details.disc .chev{transition:transform .15s ease;color:var(--muted);flex:none}
+.mod details.disc[open] .chev{transform:rotate(90deg)}
+.mod details.disc:first-of-type{margin-top:auto}
+
+.vlist{padding:0 0 16px}
+.vrow{padding:10px 0;border-top:1px dashed var(--rule)}
+.vrow:first-child{border-top:0;padding-top:0}
+.vhead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.vver{font-family:"Roboto Mono",ui-monospace,monospace;font-size:13px;font-weight:600;color:var(--ink)}
+.glabel{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 8px}
+.vlinks{display:flex;flex-wrap:wrap;gap:7px}
+.vlink{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:7px;
+  border:1px solid var(--rule);background:#fff;font-size:13px;color:var(--text)}
+.vlink:hover{border-color:var(--ruleStrong);background:var(--panel);color:var(--ink);text-decoration:none}
+.vlink svg{color:var(--muted);flex:none}
+.vlink.primary{background:var(--accentSoft);border-color:var(--accent);color:#1E4E79;font-weight:500}
+.vlink.lang{padding:4px 0;min-width:34px;justify-content:center;font-weight:500}
+
+/* footer */
+.foot-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:64px;padding:24px 0;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
+.foot-links{display:flex;gap:22px}
+.foot-inner a{color:var(--muted)}
+.foot-inner a:hover{color:var(--ink)}
+
+/* ---- index cards: one photo, one name, one line, one way in ---- */
+.mod--idx{cursor:pointer;transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease}
+.mod--idx:hover{border-color:var(--ruleStrong);box-shadow:0 2px 4px rgba(11,18,32,.05),0 14px 32px rgba(11,18,32,.09);transform:translateY(-2px)}
+.mod--idx .thumb{aspect-ratio:16/9;padding:18px 22px}
+.mod--idx .body{display:flex;flex-direction:column;flex:1;padding-bottom:18px}
+.mod--idx h3{margin:0 0 6px}
+.mod--idx .desc{margin:0 0 16px}
+.idx-go{margin-top:auto;display:inline-flex;align-items:center;gap:7px;
+  font-size:14.5px;font-weight:500;color:var(--link)}
+.mod--idx:hover .idx-go{text-decoration:underline}
+.idx-go svg{transition:transform .15s ease}
+.mod--idx:hover .idx-go svg{transform:translateX(3px)}
+
+/* ---- module page ---- */
+.mpage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start;
+  padding:36px 0 8px}
+@media (max-width:900px){.mpage{grid-template-columns:1fr;gap:28px}}
+.mpage__shot{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);
+  aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:26px}
+.mpage__shot img{max-width:100%;max-height:100%;object-fit:contain}
+.mpage h1{margin:10px 0 10px;font-size:34px;line-height:1.2;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.mpage__lead{margin:0 0 22px;font-size:17px;line-height:1.6;color:var(--text)}
+.mpage__act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mpage__act .open-btn{flex:0 0 auto;padding:12px 26px}
+.mpage__meta{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+.msec{margin:52px 0 0}
+.msec > h2{display:flex;align-items:center;gap:16px;margin:0 0 18px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.msec > h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.mrow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:baseline;
+  padding:16px 0;border-top:1px solid var(--rule)}
+.mrow:first-of-type{border-top:0}
+@media (max-width:700px){.mrow{grid-template-columns:1fr;gap:8px}}
+.mrow__k{font-size:14.5px;font-weight:500;color:var(--ink)}
+.mrow__k .sub{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+</style>
+<link rel="canonical" href="https://config.home-master.eu/RGB-621-R1.html">
+</head>
+<body>
+<header>
+  <div class="wrap head-inner">
+    <a class="brand" href="https://www.home-master.eu/" aria-label="HomeMaster">
+      <img src="_shared/brand/homemaster-logo.webp" width="236" height="72" alt="HomeMaster" decoding="async">
+    </a>
+    <nav class="head-nav" aria-label="Primary">
+      <a href="https://www.home-master.eu/shop">Products</a>
+      <a href="https://www.home-master.eu/support">Support</a>
+      <a href="https://github.com/isystemsautomation/homemaster-dev">GitHub</a>
+      <a class="head-cta" href="https://www.home-master.eu/" target="_blank" rel="noopener">home-master.eu</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="hm-crumb"><a href="index.html">All modules</a> / RGB + CCT LED</p>
+  <section class="mpage">
+    <div class="mpage__shot"><img src="_shared/products/RGB-621-R1.webp" alt="HomeMaster RGB-621-R1 RGB CCT LED controller"></div>
+    <div>
+      <div class="pnrow"><span class="pn">RGB-621-R1</span></div>
+      <h1>RGB + CCT LED</h1>
+      <p class="mpage__lead">RGB and tunable-white LED controller for Modbus RTU networks.</p>
+      <div class="mpage__act"><a class="open-btn" href="RGB-621-R1/Firmware/v0.3.0/ConfigToolPage.html">Open WebConfig <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <p class="mpage__meta">Current firmware v0.3.0</p>
+    </div>
+  </section>
+  <section class="msec"><h2>Firmware</h2>
+    <div class="mrow">
+      <div class="mrow__k">v0.1.0 <span class="badge legacy">Legacy</span></div>
+      <div class="vlinks"><a class="vlink primary" href="RGB-621-R1/Firmware/v0.1.0/ConfigToolPage.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>WebConfig</a><a class="vlink" href="RGB-621-R1/Firmware/v0.1.0/default_rgb_621_r1_plc/default_rgb_621_r1_plc.yaml"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>ESPHome YAML</a><a class="vlink" href="RGB-621-R1/Firmware/v0.1.0/default_rgb_621_r1/default_rgb_621_r1.ino"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Sketch (.ino)</a></div>
+    </div>
+    <div class="mrow">
+      <div class="mrow__k">v0.2.0 <span class="badge legacy">Legacy</span></div>
+      <div class="vlinks"><a class="vlink primary" href="RGB-621-R1/Firmware/v0.2.0/ConfigToolPage.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>WebConfig</a><a class="vlink" href="RGB-621-R1/Firmware/v0.2.0/default_rgb_621_r1_plc/default_rgb_621_r1_plc.yaml"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>ESPHome YAML</a><a class="vlink" href="RGB-621-R1/Firmware/v0.2.0/default_rgb_621_r1/default_rgb_621_r1.ino"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Sketch (.ino)</a><a class="vlink" href="RGB-621-R1/Firmware/v0.2.0/RGB-621-R1.uf2" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Firmware (UF2)</a></div>
+    </div>
+    <div class="mrow">
+      <div class="mrow__k">v0.3.0 <span class="badge current">Current</span></div>
+      <div class="vlinks"><a class="vlink primary" href="RGB-621-R1/Firmware/v0.3.0/ConfigToolPage.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>WebConfig</a><a class="vlink" href="RGB-621-R1/Firmware/v0.3.0/default_rgb_621_r1_plc/default_rgb_621_r1_plc.yaml"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>ESPHome YAML</a><a class="vlink" href="RGB-621-R1/Firmware/v0.3.0/default_rgb_621_r1/default_rgb_621_r1.ino"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Sketch (.ino)</a><a class="vlink" href="RGB-621-R1/Firmware/v0.3.0/RGB-621-R1.uf2" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Firmware (UF2)</a></div>
+    </div>
+  </section>
+  <section class="msec"><h2>Documentation</h2>
+    <div class="mrow">
+      <div class="mrow__k">Datasheet<span class="sub">PDF</span></div>
+      <div class="vlinks"><a class="vlink" href="RGB-621-R1/Manuals/RGB-621-R1_Datasheet.pdf" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Datasheet</a></div>
+    </div>
+    <div class="mrow">
+      <div class="mrow__k">Declaration of Conformity<span class="sub">PDF</span></div>
+      <div class="vlinks"><a class="vlink" href="RGB-621-R1/Manuals/DoC_RGB-621-R1.pdf" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Declaration of Conformity</a></div>
+    </div>
+  </section>
+  <section class="msec"><h2>Schematics</h2>
+    <div class="mrow">
+      <div class="mrow__k">MCU Board<span class="sub">PDF</span></div>
+      <div class="vlinks"><a class="vlink" href="RGB-621-R1/Schematics/RGB-621-R1-MCUBoard.pdf" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>MCU Board</a></div>
+    </div>
+    <div class="mrow">
+      <div class="mrow__k">Field Board<span class="sub">PDF</span></div>
+      <div class="vlinks"><a class="vlink" href="RGB-621-R1/Schematics/RGB-621-R1-FieldBoard.pdf" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Field Board</a></div>
+    </div>
+  </section>
+  <section class="msec"><h2>Resources</h2>
+    <div class="mrow">
+      <div class="mrow__k">README</div>
+      <div class="vlinks"><a class="vlink" href="https://github.com/isystemsautomation/homemaster-dev/blob/site/RGB-621-R1/README.md" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>README</a></div>
+    </div>
+    <div class="mrow">
+      <div class="mrow__k">Forum</div>
+      <div class="vlinks"><a class="vlink" href="https://www.home-master.eu/forum/rgb-621-r1-7" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>Forum</a></div>
+    </div>
+    <div class="mrow">
+      <div class="mrow__k">Shop</div>
+      <div class="vlinks"><a class="vlink" href="https://www.home-master.eu/shop/rgb-621-r1-rgbcct-module-57" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>Shop</a></div>
+    </div>
+  </section>
+  <img src="RGB-621-R1/Images/photo1_512kb.png" alt="" hidden>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Open-source hardware, firmware &amp; configuration tools.</span>
+    <span class="foot-links">
+      <a href="https://www.home-master.eu" target="_blank" rel="noopener">home-master.eu</a>
+      <a href="https://github.com/isystemsautomation/homemaster-dev" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.home-master.eu/support" target="_blank" rel="noopener">Support</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
