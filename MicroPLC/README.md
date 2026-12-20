@@ -8,7 +8,7 @@ The MicroPLC is a HomeMaster controller with one relay, one digital input and on
 
 **Part No.:** MicroPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MicroPLC Rev. A · 2026-12-20
+**Document:** UM-MicroPLC Rev. B · 2026-12-20
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
@@ -33,7 +33,7 @@ The table is the specification. The prose in this manual points here and does no
 | Power Input | 24 V DC nominal |
 | Power consumption | 50 mA typical, 100 mA maximum @ 24 V DC (≈ 1.2 W typical, ≈ 2.4 W maximum) |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
-| Document revision | DS-MicroPLC Rev. C · 2026-12-20 · Hardware V1.0 |
+| Document revision | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |
 | Digital Inputs | 1 × 24 V DC discrete input (DIx + GNDx), dry-contact closure (ISO1212 input receiver; the channel is isolated from the controller, while the loop is wetted from the module's own 24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC (module limit) |
 | Temperature Inputs | 1 × 1-Wire (DS18B20 compatible) |
@@ -77,7 +77,7 @@ The table is the specification. The prose in this manual points here and does no
 > - The **24 V DC** input is SELV.
 > - Follow the local electrical code.
 
-The relay board carries varistor RV1 (07D431K), optocoupler U8 (SFH6156), transistor Q2 and relay K1 (HF115F). Where the varistor sits in the circuit is not stated here.
+The relay board carries varistor RV1 (07D431K), optocoupler U8 (SFH6156), transistor Q2 and relay K1 (HF115F). The relay-board schematic connects RV1 across the two relay contact terminals, C and NC. RV1 is not connected from C to PE or to N.
 
 ## 3. Mount it and bring it online
 
@@ -104,7 +104,7 @@ The device and Home Assistant must be on the **same subnet**. Auto-discovery nee
 
 ### 3.3 Opening the enclosure
 
-The mechanical drawing shows the enclosure from the front and from the side. The side view shows two slots in the side wall. Open the enclosure only far enough to reach the MCU board. Do not force the cover. The RTC holder is on the MCU board. See [7.3 Real-time clock battery](#73-real-time-clock-battery).
+Latches on both sides of the unit hold the top cover. Release them and lift the cover off. This gives access to the MCU board and the CR2032 holder B1. The RTC holder is on the MCU board. See [7.3 Real-time clock battery](#73-real-time-clock-battery).
 
 ### 3.4 Power
 
@@ -282,7 +282,8 @@ The transceiver is MAX485CSA+T. It is half-duplex. The port is not galvanically 
 - Use one twisted pair for A and B.
 - Run **COM** to every node. This is required, because the port is not isolated.
 - The datasheet recommends a characteristic impedance of 120 Ω for that pair.
-- Fit termination only where the installation requires it. This manual does not state a fitted terminator.
+- No 120 Ω terminator is fitted on the board. Fit a 120 Ω resistor at the two physical ends of the bus only.
+- The MCU-board schematic shows MAX485 U9 with A and B leaving the transceiver. That sheet shows no bias resistor and no terminator on A or B. The relay-board schematic pulls A to +5 V through R1 (4.7 kΩ) and pulls B to GND through R2 (4.7 kΩ). C1 (100 pF) sits between A and B. With the bus idle, A sits above B.
 - Bond the cable shield to cabinet PE at one end only. Do not land a shield on A, B or COM.
 - Where the bus enters another earthing system, fit an external galvanic RS-485 isolator at that boundary.
 
@@ -301,9 +302,12 @@ This is the MicroPLC's main job. It is the Modbus RTU master. The factory YAML a
 | Parameter | Value |
 |---|---|
 | Baud rate | 19200 |
+| Data bits | 8 |
+| Parity | none |
+| Stop bits | 1 |
 | Terminals | A / B / COM — order on this module is **COM-B-A** |
 
-The factory YAML sets the baud rate. It does not set data bits, parity or stop bits. Those stay at the ESPHome defaults unless you set them. Every module on the bus must use the same parameters. Wiring rules are in [4.5 RS-485](#45-rs-485).
+The factory YAML sets only `baud_rate: 19200`. ESPHome 2026.10.2 defaults the UART to 8 data bits, no parity and 1 stop bit, which is 8N1. Every module on the bus must use the same parameters. Wiring rules are in [4.5 RS-485](#45-rs-485).
 
 ### Procedure
 
@@ -323,7 +327,15 @@ The DIO-430-R1 manual says the factory Modbus address is **3**, and that the add
 
 ### How many modules, and how far
 
-This manual does not state a maximum number of modules, or a maximum bus length. Keep one trunk, run COM to every node, and read the silkscreen on each module.
+Two different limits apply, and the one you hit first is almost never the electrical one.
+
+**Polling — the limit that matters.** Seven to ten modules per controller is the practical working point for a HomeMaster bus. Every module's registers are read in turn over one half-duplex line, so each module you add lengthens the cycle for all the others. Beyond ten, split the installation across more than one controller rather than lengthening the bus.
+
+**Electrical.** RS-485 budgets a bus at **32 unit loads**. The number of devices that allows depends on each device's unit load: the MicroPLC's MAX485 is a full-unit-load transceiver, not one of the reduced-load parts, so it counts as one. Check the unit load of anything else you put on the line.
+
+**Length.** At 19200 baud the cable is not the constraint in a building installation; termination, the COM reference and separation from power wiring are. Keep the bus to one trunk with short spurs, terminate only at the two ends, and run COM to every node.
+
+Any standard Modbus RTU slave can be added the same way, with a `modbus_controller:` block of your own.
 
 ## 6. Change what it does
 
@@ -428,7 +440,7 @@ The status LED is driven by ESPHome `status_led` on GPIO25, with `inverted: true
 
 The other front-panel LEDs are hardware-driven. This component does not control them.
 
-What the relay does when Wi-Fi drops, or when the device restarts, is not stated here.
+The factory YAML sets no `restore_mode` on `relay1`. ESPHome 2026.10.2 defaults a GPIO switch to `ALWAYS_OFF`. The YAML does not invert pin 26. On every boot and after every restart the Relay switch starts OFF, the coil is de-energised, C–NC is closed, and the load is powered. Losing Wi-Fi or Home Assistant does not change the relay. The logic runs on the device.
 
 ### 7.3 Real-time clock battery
 
@@ -439,21 +451,21 @@ While the device is powered, the factory YAML can take the time from Home Assist
 To fit a cell:
 
 1. Power the module off and disconnect the supply.
-2. The holder is on the MCU board. Open the enclosure only far enough to reach it. Do not force the cover.
+2. The holder is on the MCU board. Release the latches on both sides and lift the top cover off.
 3. Fit a CR2032 cell. Follow the polarity marked on the board.
 4. Close the enclosure if you opened it, then power the module on.
 
 ### 7.4 Recovery — USB flashing
 
-The published firmware folder contains the OTA image `homemaster-microplc-firmware.ota.bin`. It does not contain a factory image. This manual does not give a factory-image address.
+Use this when the flash has been erased, or when the unit ran other firmware and OTA alone cannot restore the factory image. The factory binary is a full image (bootloader + partition table + app) flashed at offset `0x0`.
 
-To recover over USB:
+1. In **Chrome** or **Edge**, open <https://espressif.github.io/esptool-js/>.
+2. Connect a USB-C cable from the MicroPLC to the computer → **Connect** → select **CP2102N USB to UART Bridge Controller**.
+3. Choose [`homemaster-microplc-firmware.factory.bin`](https://isystemsautomation.github.io/homemaster-dev/MicroPLC/Firmware/homemaster-microplc-firmware.factory.bin).
+4. Set **Flash Address** to `0x0` → **Program**.
+5. After reboot, provision Wi-Fi within **15 minutes** — see [3.5 Wi-Fi provisioning and adoption](#35-wi-fi-provisioning-and-adoption).
 
-1. Connect the MicroPLC with a USB-C cable.
-2. Open ESPHome Device Builder, or <https://web.esphome.io> in Chrome or Edge.
-3. Select **CP2102N USB to UART Bridge Controller**.
-4. Install the firmware, or use the published OTA image only with a tool that accepts that image.
-5. Provision Wi-Fi again within the 15-minute window.
+The OTA app image (`homemaster-microplc-firmware.ota.bin`) remains for managed HTTP updates and does not replace a missing bootloader or partition table.
 
 ### 7.5 USB serial driver and port access
 
@@ -532,6 +544,8 @@ The factory YAML sets `min_version` to **2026.7.0**. Firmware **1.3.2** is the v
 | Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-microplc-56) |
 | Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MicroPLC) |
 | Firmware YAML | [microplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/site/MicroPLC/Firmware/microplc.yaml) |
+| Factory image | [homemaster-microplc-firmware.factory.bin](https://isystemsautomation.github.io/homemaster-dev/MicroPLC/Firmware/homemaster-microplc-firmware.factory.bin) |
+| OTA image | [homemaster-microplc-firmware.ota.bin](https://isystemsautomation.github.io/homemaster-dev/MicroPLC/Firmware/homemaster-microplc-firmware.ota.bin) |
 | Firmware changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
 | Schematics | [Schematics/](Schematics/) |
 
@@ -553,7 +567,7 @@ HomeMaster is published under more than one licence. The table says which licenc
 |---|---|---|
 | Hardware design — schematics, PCB layout, BOM | CERN-OHL-W v2 | [`Schematics/LICENSE`](Schematics/LICENSE) · [about the licence](https://opensource.org/license/cern-ohl-w) |
 | Our ESPHome configuration — `microplc.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
-| The compiled firmware images — `homemaster-microplc-firmware.ota.bin` | GPL-3.0 | [`Firmware/LICENSE.esphome-gpl-3.0`](Firmware/LICENSE.esphome-gpl-3.0) · [full text](https://www.gnu.org/licenses/gpl-3.0.en.html) |
+| The compiled firmware images — `homemaster-microplc-firmware.factory.bin`, `homemaster-microplc-firmware.ota.bin` | GPL-3.0 | [`Firmware/LICENSE.esphome-gpl-3.0`](Firmware/LICENSE.esphome-gpl-3.0) · [full text](https://www.gnu.org/licenses/gpl-3.0.en.html) |
 
 #### Why the firmware images are GPL-3.0 and the YAML is not
 

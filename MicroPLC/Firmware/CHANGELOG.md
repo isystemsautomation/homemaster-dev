@@ -4,6 +4,7 @@ Firmware release history. OTA binaries and `manifest.json` live in this folder a
 
 ### v1.3.2 — current
 
+- The factory image `homemaster-microplc-firmware.factory.bin` is published beside the OTA image. It is the same 1.3.2 firmware, built with ESPHome 2026.10.2, and it is flashed at `0x0`.
 - The **Restart** button is gone, and the hardware it stood in for is exposed instead: the front-panel push button, as `Button` on **GPIO39**. SW1 pulls the pin to ground and a 10 kΩ resistor pulls it up to 3V3; GPIO39 is input-only and has no internal pull resistors, so that external resistor is what holds the idle level. Rebooting from Home Assistant is no longer offered as an entity — the device is restarted by its own button or by removing power.
 - `esp32_improv:` renamed to **`improv_ble:`**. ESPHome deprecated the old key and removes it in 2027.4.0; the component and its behaviour are unchanged.
 - Every component in the configuration now carries an `id`. The ESPHome device catalogue requires this of a Made for ESPHome submission, and the restart button was the one component without one.

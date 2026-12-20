@@ -1,5 +1,5 @@
 document,module,type,language,number,revision,source_sha256,state,note
-MiniPLC/datasheet,MiniPLC,Datasheet,en,DS-MiniPLC Rev. E,DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0,efe6533cfc8ea27933c6f9321812ed3978cb379a4cd071beb19c7a5eac976441,source,
+MiniPLC/datasheet,MiniPLC,Datasheet,en,DS-MiniPLC Rev. E,DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0,227222f61681e6a49544e6aec9d5af97c03e2b1b7f5fe70ecead6c29be1b9f91,source,
 MiniPLC/datasheet,MiniPLC,Datasheet,fr,DS-MiniPLC Rev. E,DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0,efe6533cfc8ea27933c6f9321812ed3978cb379a4cd071beb19c7a5eac976441,current,
 MiniPLC/datasheet,MiniPLC,Datasheet,de,DS-MiniPLC Rev. E,DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0,efe6533cfc8ea27933c6f9321812ed3978cb379a4cd071beb19c7a5eac976441,current,
 MiniPLC/datasheet,MiniPLC,Datasheet,it,DS-MiniPLC Rev. E,DS-MiniPLC Rev. E · 2026-12-19 · Hardware V1.0,efe6533cfc8ea27933c6f9321812ed3978cb379a4cd071beb19c7a5eac976441,current,
@@ -15,22 +15,30 @@ MiniPLC/declaration,MiniPLC,Declaration of Conformity,es,DoC-MiniPLC-V1.2,,,miss
 MiniPLC/declaration,MiniPLC,Declaration of Conformity,ro,DoC-MiniPLC-V1.2,,,missing,
 MiniPLC/declaration,MiniPLC,Declaration of Conformity,pl,DoC-MiniPLC-V1.2,,,missing,
 MiniPLC/declaration,MiniPLC,Declaration of Conformity,nl,DoC-MiniPLC-V1.2,,,missing,
-MiniPLC/manual,MiniPLC,User Manual,en,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,source,
-MiniPLC/manual,MiniPLC,User Manual,fr,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MiniPLC/manual,MiniPLC,User Manual,de,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MiniPLC/manual,MiniPLC,User Manual,it,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MiniPLC/manual,MiniPLC,User Manual,es,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MiniPLC/manual,MiniPLC,User Manual,ro,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MiniPLC/manual,MiniPLC,User Manual,pl,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MiniPLC/manual,MiniPLC,User Manual,nl,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,current,
-MicroPLC/manual,MicroPLC,User Manual,en,UM-MicroPLC,,0ba7f1c2f1348fc9a1e8ae21fa035d53cd0c9dad739def22e25bac341136939b,source,
-MicroPLC/manual,MicroPLC,User Manual,fr,UM-MicroPLC,,,missing,
-MicroPLC/manual,MicroPLC,User Manual,de,UM-MicroPLC,,,missing,
-MicroPLC/manual,MicroPLC,User Manual,it,UM-MicroPLC,,,missing,
-MicroPLC/manual,MicroPLC,User Manual,es,UM-MicroPLC,,,missing,
-MicroPLC/manual,MicroPLC,User Manual,ro,UM-MicroPLC,,,missing,
-MicroPLC/manual,MicroPLC,User Manual,pl,UM-MicroPLC,,,missing,
-MicroPLC/manual,MicroPLC,User Manual,nl,UM-MicroPLC,,,missing,
+MiniPLC/manual,MiniPLC,User Manual,en,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,f8f0416b7931e73580abf5f64c4a85f2a01ba9e48185affdc33b540394a831fc,source,
+MiniPLC/manual,MiniPLC,User Manual,fr,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MiniPLC/manual,MiniPLC,User Manual,de,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MiniPLC/manual,MiniPLC,User Manual,it,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MiniPLC/manual,MiniPLC,User Manual,es,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MiniPLC/manual,MiniPLC,User Manual,ro,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MiniPLC/manual,MiniPLC,User Manual,pl,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MiniPLC/manual,MiniPLC,User Manual,nl,UM-MiniPLC Rev. K,UM-MiniPLC Rev. K · 2026-12-19,c79e74c40d1914f6f2e77e56a9fe28fa95dd5f1bbe2c3de1a794c29a6de94b7c,stale,English source changed since 2026-12-19
+MicroPLC/datasheet,MicroPLC,Datasheet,en,DS-MicroPLC Rev. D,DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0,623eec362a0bb208bae07efe637adca9d070d621072ed45224c1ff9bc7da72c1,source,
+MicroPLC/datasheet,MicroPLC,Datasheet,fr,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/datasheet,MicroPLC,Datasheet,de,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/datasheet,MicroPLC,Datasheet,it,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/datasheet,MicroPLC,Datasheet,es,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/datasheet,MicroPLC,Datasheet,ro,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/datasheet,MicroPLC,Datasheet,pl,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/datasheet,MicroPLC,Datasheet,nl,DS-MicroPLC Rev. D,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,en,UM-MicroPLC Rev. B,UM-MicroPLC Rev. B · 2026-12-20,3f800a64e056656f5f1ae2eaa78230b209bf7598c6d8d45ba7396c310ed6d8b5,source,
+MicroPLC/manual,MicroPLC,User Manual,fr,UM-MicroPLC Rev. B,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,de,UM-MicroPLC Rev. B,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,it,UM-MicroPLC Rev. B,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,es,UM-MicroPLC Rev. B,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,ro,UM-MicroPLC Rev. B,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,pl,UM-MicroPLC Rev. B,,,missing,
+MicroPLC/manual,MicroPLC,User Manual,nl,UM-MicroPLC Rev. B,,,missing,
 OpenthermGateway/manual,OpenthermGateway,User Manual,en,UM-OpenthermGateway,,d61dedfcf7e79d0f1bc4aa30b6d60262c3c30826f9a7a36b4252186cccdf8b88,source,
 OpenthermGateway/manual,OpenthermGateway,User Manual,fr,UM-OpenthermGateway,,,missing,
 OpenthermGateway/manual,OpenthermGateway,User Manual,de,UM-OpenthermGateway,,,missing,
