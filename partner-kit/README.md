@@ -79,7 +79,7 @@ Slots `02-listing-1`, `03-listing-2` and `04-listing-3` for modules that use `mp
 - `Images/mplisting1.png` → `images/02-listing-1.webp`
 - `Images/mplisting2.png` → `images/03-listing-2.webp`
 - `Images/mplisting3.png` → `images/04-listing-3.webp`
-- `Images/package1.png` → `images/05-package.webp`
+- `Images/package1.png` → `images/05-angled.webp`
 - `Images/Dimensions.png` → `images/06-dimensions.webp`
 - `Images/AIO_SystemBlockDiagram.png` → `images/07-block-diagram.webp`
 
@@ -88,7 +88,7 @@ Slots `02-listing-1`, `03-listing-2` and `04-listing-3` for modules that use `mp
 - `Images/mplisting1.png` → `images/02-listing-1.webp`
 - `Images/mplisting2.png` → `images/03-listing-2.webp`
 - `Images/mplisting3.png` → `images/04-listing-3.webp`
-- `Images/package1.png` → `images/05-package.webp`
+- `Images/package1.png` → `images/05-angled.webp`
 - `Images/DIODimensions.png` → `images/06-dimensions.webp`
 - `Images/DIO_SystemBlockDiagram.png` → `images/07-block-diagram.webp`
 
@@ -111,7 +111,7 @@ Slots `02-listing-1`, `03-listing-2` and `04-listing-3` for modules that use `mp
 - `Images/mplisting1.png` → `images/02-listing-1.webp`
 - `Images/mplisting2.png` → `images/03-listing-2.webp`
 - `Images/mplisting3.png` → `images/04-listing-3.webp`
-- `Images/package1.png` → `images/05-package.webp`
+- `Images/package1.png` → `images/05-angled.webp`
 - `Images/ENMDimensions.png` → `images/06-dimensions.webp`
 - `Images/ENM_Diagram.png` → `images/07-block-diagram.webp`
 
@@ -120,32 +120,15 @@ Slots `02-listing-1`, `03-listing-2` and `04-listing-3` for modules that use `mp
 - `Images/mplisting1.png` → `images/02-listing-1.webp`
 - `Images/mplisting2.png` → `images/03-listing-2.webp`
 - `Images/mplisting3.png` → `images/04-listing-3.webp`
-- `Images/package1.png` → `images/05-package.webp`
+- `Images/package1.png` → `images/05-angled.webp`
 - `Images/WLDDimensions.png` → `images/06-dimensions.webp`
 - `Images/WLD_SystemBLockDiagram.png` → `images/07-block-diagram.webp`
 
 ## Missing
 
-### MiniPLC
-- images/05-package
-
-### MicroPLC
-- images/05-package
-
-### OpenthermGateway
-- images/05-package
-
-### ALM-173-R1
-- images/05-package
-
-### STR-3221-R1
-- images/05-package
-
 ### RGB-621-R1
 - images/04-listing-3
-- images/05-package
 
 ### DIM-420-R1
 - images/04-listing-3
-- images/05-package
 
