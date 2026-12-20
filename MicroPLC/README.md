@@ -1,216 +1,30 @@
-# HomeMaster MicroPLC
+<a href="https://devices.esphome.io/devices/homemaster-microplc/"><img src="https://media.esphome.io/made-for-esphome/made-for-esphome-black-on-white.svg" alt="Made for ESPHome" height="28"></a>
 
-![HomeMaster MicroPLC](https://config.home-master.eu/MicroPLC/Images/MicroPLC.png)
+# MicroPLC — ESP32 DIN-rail Modbus controller
 
-> **Firmware:** Firmware is updated per module; see each module’s `Firmware/` folder (and [config.home-master.eu](https://config.home-master.eu/)) for the current version.
+The MicroPLC is a HomeMaster controller with one relay, one digital input and one 1-Wire bus. It is also an RS-485 Modbus RTU master for HomeMaster expansion modules. ESPHome is pre-installed. The controller runs the logic. Home Assistant shows the state and keeps the history.
 
-## Description
+![Device](https://www.home-master.eu/files/MicroPLC/Images/MicroPLC.png)
 
-HomeMaster MicroPLC is a compact ESP32 Modbus RTU master with ESPHome pre-installed — the entry point that drives a bus of HomeMaster I/O modules over RS-485 while running local control offline for Home Assistant.
+**Part No.:** MicroPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-| Resource | Link |
-|---|---|
-| 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-microplc-56) |
-| 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MicroPLC) |
-| ⚙️ Default Firmware (YAML) | [microplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MicroPLC/Firmware/microplc.yaml) |
-| 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
-| 🔧 Schematics | [Schematics/](https://github.com/isystemsautomation/homemaster-dev/tree/site/MicroPLC/Schematics) |
-| 🏠 Maker | [home-master.eu](https://www.home-master.eu/) |
+**Document:** UM-MicroPLC Rev. A · 2026-12-20
 
-## Key advantages
+Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
-- Compact ESP32 **Modbus RTU master** with **ESPHome pre-installed** — the entry point that drives a bus of HomeMaster I/O modules.
-- Native Home Assistant API — no MQTT broker, no Modbus register mapping for onboard entities.
-- Onboard I/O for room-level use: **1 relay**, **1 DI**, **1-Wire**, RTC; expand via RS-485 modules.
-- *The controller does the thinking; the server only visualizes* — critical logic stays on the MicroPLC when HA is offline.
-- **Improv** Wi-Fi onboarding (BLE/USB); runs local and offline.
-- Open hardware (**CERN-OHL-W v2**) and firmware (**MIT**) — no vendor lock-in.
+## 1. What it is
 
-## Table of Contents
+The MicroPLC drives a bus of HomeMaster I/O modules over RS-485. It also has onboard I/O for a small local job: one relay, one digital input, one 1-Wire bus and a real-time clock. The native Home Assistant API needs no MQTT broker. The onboard entities need no Modbus register mapping.
 
-- [Description](#description)
-- [Key advantages](#key-advantages)
-- [Features](#features)
-- [Quick Start](#quick-start)
-- [LED Behaviour](#led-behaviour)
-- [Programming](#programming)
-- [USB Serial Driver & Port Access](#usb-serial-driver--port-access)
-- [Firmware Updates](#firmware-updates)
-- [Bus System Configuration](#bus-system-configuration)
-- [Specifications](#specifications)
-- [Entity Reference](#entity-reference)
-- [Pinout](#pinout)
-- [MicroPLC Functional Block Diagram](#microplc-functional-block-diagram)
-- [License](#license)
+The controller keeps running its own logic when Home Assistant is offline. Improv can put the module on Wi-Fi over BLE or over USB. The supply is 24 V DC nominal. There is no AC mains input. There is no Ethernet port and no microSD slot.
 
-## Features
+The RS-485 port is not galvanically isolated. This matters when the bus leaves the cabinet. [4.5 RS-485](#45-rs-485) says what to do.
 
-- `ESP32-WROOM-32U-N16` microcontroller with Wi-Fi and Bluetooth (16 MB flash)
-- ESPHome-compatible firmware for Home Assistant integration
-- RS-485 Modbus RTU interface for extension module communication
-- USB Type-C for programming, debugging, and power
-- 1-Wire interface with ESD and overvoltage protection
-- PCF8563 RTC for time-based automation
-- One industrial-grade relay with varistor and opto-isolation
-- One 24 V digital input on **GPIO36** with surge protection (ISO1212)
-- One front-panel push button on **GPIO39** and status LEDs
-- DIN-rail mounting for standard control cabinets
-- **24 V DC only** field supply (plus USB-C for programming) — no AC mains input
-- **No onboard Ethernet or microSD** (unlike MiniPLC); expand I/O over RS-485 modules
+The compiled firmware images are GPL-3.0. The ESPHome YAML is MIT. The hardware design is CERN-OHL-W v2. See [A8. Open source and licensing](#a8-open-source-and-licensing).
 
-## Quick Start
+### 1.1 Specifications
 
-1. Mount the device on a 35 mm DIN rail inside a closed cabinet.
-2. Power on the device.
-3. Open [improv-wifi.com](https://www.improv-wifi.com) in Chrome/Edge.
-4. Connect over USB (serial) or Bluetooth LE and enter Wi-Fi credentials.
-
-   > **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
-
-5. Within **15 minutes** of power-on, open ESPHome Device Builder and click **Take control** after discovery. Home Assistant will then prompt for the API encryption key and install it automatically.
-
-
-## LED Behaviour
-
-<!-- LED behaviour during the provisioning window is not documented by upstream
-     ESPHome and is not confirmed here — awaiting clarification. Do not document
-     observed quirks (e.g. LED staying dark while waiting for setup) until upstream does. -->
-
-The firmware-configurable status LED is driven by ESPHome `status_led` on **GPIO25**
-(`inverted: true`).
-
-| Behaviour | Meaning |
-|---|---|
-| Off | Normal operation — no warning or error |
-| Slow blink (~1 Hz) | Warning active. Warnings include Wi-Fi disruption and the native API being present with **no client connected** |
-| Fast blink | Error found during setup |
-
-Other front-panel LEDs (power, relay, DI, RS-485 RX/TX) are hardware-driven and
-are not controlled by this component.
-
-<!-- TODO: status-LED photo of the MicroPLC front panel, if available -->
-
-## Programming
-
-The MicroPLC ships with ESPHome and can be configured in three standard ways. Firmware **1.3.2** requires **ESPHome ≥ 2026.7.0**.
-
-### Improv Wi-Fi Setup
-
-1. Power on your HomeMaster MicroPLC.
-2. Go to [improv-wifi.com](https://www.improv-wifi.com).
-3. Connect via USB (serial) or Bluetooth LE.
-
-   > **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
-
-4. Enter your Wi-Fi SSID and password, then connect.
-5. The device joins your Wi-Fi and becomes available in Home Assistant / ESPHome Device Builder.
-
-From firmware **1.1.0** the device accepts initial configuration only for
-**15 minutes after power-on**. When the window closes, new native API clients are
-refused and BLE Improv stops accepting Wi-Fi credentials. **Power-cycle** the
-device to reopen the window for another 15 minutes. Serial provisioning over USB
-continues to work regardless, because it requires physical access.
-
-### One-Click Import (ESPHome Dashboard)
-
-Once connected to Wi-Fi, the MicroPLC is auto-discovered in ESPHome Device Builder
-as `homemaster-microplc-<mac>` running `homemaster.microplc 1.3.2`.
-Click **Take control** to import the official configuration from GitHub. That step
-generates the **API encryption key** and **OTA password** for this device.
-
-From **1.1.0** the native API is encrypted. Each device gets its own key at
-adoption — no key is baked into the published factory YAML, because that file is
-identical for every unit and public on GitHub. **Save the key**; you need it when
-moving the device between Home Assistant instances. Retrieve it later from
-**Device info → Show encryption key**.
-
-<!-- TODO: screenshots — Take control discovery banner; ESPHome Encryption Key dialog; Device info → Show encryption key -->
-
-
-### USB Type-C Flashing (ESPHome Dashboard)
-
-1. Connect the MicroPLC to your computer using USB Type-C.
-2. Open the YAML config:
-   [microplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/MicroPLC/Firmware/microplc.yaml)
-3. Import it into ESPHome Dashboard and set your Wi-Fi credentials.
-4. Flash the device directly from ESPHome Dashboard.
-5. The board supports automatic reset/boot control (no manual BOOT/RESET sequence needed).
-
-### USB Serial Driver & Port Access
-
-The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
-
-- **Windows** — The CP210x driver installs automatically via **Windows Update** on first connect. The port appears as `COMx` in Device Manager.
-- **macOS** — Install the **Silicon Labs CP210x VCP driver**, then **enable its system extension**: on **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**; on older macOS, use **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if prompted.
-- **Linux** — Support is **in-kernel** (`cp210x`). Add your user to the **`dialout`** group (`sudo usermod -aG dialout $USER`), then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
-
-**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
-
-
-## Firmware Updates
-
-The device supports two firmware update methods:
-
-### ESPHome Updates (User-controlled)
-
-After taking control in ESPHome Device Builder, firmware can be updated manually:
-
-- Build new firmware from ESPHome
-- Upload via OTA or USB
-- Full control over configuration
-
-### Managed Updates (HTTP)
-
-The device also supports vendor-provided firmware updates.
-
-A firmware update entity is exposed in Home Assistant, allowing the device to check for new firmware versions and install updates directly.
-
-This mechanism uses the `update.http_request` component with a hosted firmware manifest,
-downloading updates over HTTPS directly to the device.
-
-If a newer firmware version is available, it can be installed directly from Home Assistant.
-
-The device polls the firmware manifest every 6 hours (`update_interval: 6h`) at
-`https://isystemsautomation.github.io/homemaster-dev/MicroPLC/Firmware/manifest.json`.
-To disable vendor-managed OTA, remove the `update:`, `http_request:`, and
-`ota: platform: http_request` blocks from your YAML. Updates will then only be
-possible via ESPHome OTA or USB.
-
-> ℹ️ **OTA security:** OTA updates are downloaded over HTTPS from GitHub Pages. Trust depends on the security of the HomeMaster GitHub account; firmware files are not separately signed. If you need a stricter trust model, take control in ESPHome Device Builder and manage updates yourself.
-
-> ⚠️ **OTA safety:** Do not interrupt a firmware update once started.
-> If an OTA update is interrupted mid-flash, the device may fail to boot.
-> If this occurs, reflash via USB-C using ESPHome or the ESP flashing tool.
-> ESPHome safe mode is active for the first 10 boot attempts after a
-> failed OTA — connect via USB and reflash to recover.
-
-## Bus System Configuration
-
-### I2C
-
-| Signal | Pin |
-|---|---|
-| SDA | GPIO32 |
-| SCL | GPIO33 |
-
-### I2C Addresses
-
-| Device | Address |
-|---|---|
-| PCF8563 | `0x51` |
-
-### RS-485 UART
-
-ESPHome id **`uart_modbus`**. Attach your own `modbus:` / `modbus_controller:` blocks to this UART (same pattern as every HomeMaster module README).
-
-| Item | Value |
-|---|---|
-| TX | GPIO17 |
-| RX | GPIO16 |
-| Baud rate | **19200** |
-
-## Specifications
-
+The table is the specification. The prose in this manual points here and does not keep a second copy of a figure.
 
 <!-- hm:specs:start -->
 | Specification | Details |
@@ -246,80 +60,127 @@ ESPHome id **`uart_modbus`**. Attach your own `modbus:` / `modbus_controller:` b
 | Pack size | 140 × 96 × 95 mm (L × W × H) |
 <!-- hm:specs:end -->
 
-![MicroPLC mechanical drawing](https://config.home-master.eu/MicroPLC/Images/dimensions.png)
+![Mechanical drawing](https://www.home-master.eu/files/MicroPLC/Images/dimensions.png)
 
 *Mechanical drawing: front and side view, dimensions in mm*
 
+## 2. Before you wire
 
-## Entity Reference
+> ⚠️ **Safety — read before installation:**
+> - Only qualified personnel may install this module.
+> - The supply is **24 V DC nominal**. There is no mains input. Do not connect mains to any terminal.
+> - **Disconnect the supply before you change the wiring.**
+> - The relay output is **not internally fused**. Protect the load with an external fuse or breaker. The protection must not exceed the module limit in [1.1 Specifications](#11-specifications): **3 A @ 250 VAC**.
+> - Switch a load above that limit through an external contactor. Do the same for an inductive load and for a load with a high inrush current.
+> - The RS-485 port is **not galvanically isolated**. Run COM to every node. Where the bus leaves this cabinet's earth reference, fit an external RS-485 isolator at that boundary.
+> - Install the module inside a closed control cabinet only. Protect every terminal from accidental contact.
+> - The **24 V DC** input is SELV.
+> - Follow the local electrical code.
 
-<details>
-<summary>Click to expand full entity reference table</summary>
+The relay board carries varistor RV1 (07D431K), optocoupler U8 (SFH6156), transistor Q2 and relay K1 (HF115F). Where the varistor sits in the circuit is not stated here.
 
-| Entity | Type | Default | Description |
-|---|---|---|---|
-| ESP Status | Binary Sensor | Enabled (diagnostic) | Wi-Fi / API connection status |
-| DI #1 | Binary Sensor | Enabled | 24 V DC digital input (GPIO36, ISO1212) |
-| 1-Wire Bus 1 Temperature | Sensor | Enabled | DS18B20 on GPIO4 |
-| Relay | Switch | Enabled | Onboard relay C/NC only (GPIO26); closed when de-energised |
-| Button | Binary Sensor | Enabled | Front-panel push button on GPIO39, active low |
-| WiFi Signal | Sensor | Enabled (diagnostic) | RSSI in dBm |
-| ESP32 Temperature | Sensor | Enabled (diagnostic) | Internal chip temperature |
-| ESP Uptime Human | Text Sensor | Enabled (diagnostic) | Human-readable uptime |
-| ESPHome Version | Text Sensor | Enabled (diagnostic) | Running ESPHome version |
-| ESP IP Address | Text Sensor | Enabled (diagnostic) | Device IP address |
-| Firmware Update | Update | Enabled | Vendor OTA update entity (HTTP) |
+## 3. Mount it and bring it online
 
-</details>
+### 3.1 What you need
 
-### RS-485 / Modbus RTU
+**In the box:** the module, and the external Wi-Fi antenna. The antenna uses the SMA connector on the front. Nothing else is in the box. There is no power supply and no DIN rail. The RTC holder has no cell. See [7.3 Real-time clock battery](#73-real-time-clock-battery).
 
+You supply:
 
-<!-- hm:rs485-order:begin -->
-> **Terminal order differs across the HomeMaster range.**
-> Always read the silkscreen - do not wire by habit from another module.
-> On this module the order is **COM-B-A**.
-> Swapping A and B damages nothing but the node will not communicate.
-> COM is required on every node.
-<!-- hm:rs485-order:end -->
-All HomeMaster controllers and modules share the same RS-485 front end.
+- A 35 mm DIN rail inside a closed, ventilated control cabinet.
+- A 24 V DC nominal SELV supply.
+- A computer with Chrome or Edge, for Wi-Fi provisioning.
+- A USB-C cable, if you provision over serial.
+- Home Assistant on the same subnet, with ESPHome installed.
 
-| Item | Value |
-|---|---|
-| Transceiver | MAX485CSA+T, half-duplex |
-| Galvanic isolation | **None** — the transceiver shares the device's logic ground |
-| Common-mode range | −7 V … +12 V referred to the device's own ground (MAX485 limit) |
-| Terminals | A / B / COM |
-| Surge protection | 3 × SMAJ6.8CA TVS (A–COM, B–COM, A–B) |
-| Overcurrent | 2 × resettable PTC, 1.5 A hold, in series with A and B |
-| EMI filtering | Common-mode choke on the A/B pair; COM referenced through 1 MΩ ∥ 4.7 nF |
-| Idle state | Fail-safe biasing on board — do not add external bias resistors |
-| Termination | 120 Ω at the two physical ends of the bus only |
+The device and Home Assistant must be on the **same subnet**. Auto-discovery needs **mDNS**. On a VLAN, add an mDNS repeater, or give the device a static IP in its ESPHome YAML. The ESPHome API uses **TCP port 6053**. Managed updates need the device to reach GitHub Pages over **HTTPS (port 443)**.
 
-**Bus wiring rules — apply to every device on the bus:**
+### 3.2 DIN rail mounting
 
-- One twisted pair for A/B, 120 Ω characteristic impedance.
-- Run **COM** to every node. Required, not optional: the ports are not isolated, and COM is what bounds the common-mode voltage the transceivers see.
-- Prefer one power supply for the whole bus, distributed in star topology. With separate supplies, additionally tie the 0 V references together at a single point.
-- Bond the cable shield to cabinet PE at one end only. Never land a shield on A, B or COM.
-- Where the bus crosses into a different electrical installation with its own earthing reference — a utility or billing meter, another building, another cabinet's PE system — fit an external galvanic RS-485 isolator at that boundary. The on-board components are transient protection, not isolation, and will not survive a sustained ground-potential difference.
+- Mount the module on a 35 mm DIN rail. The width is in [1.1 Specifications](#11-specifications).
+- Install it only inside a ventilated control cabinet.
+- The cabinet must have a protective front plate over every terminal, and a door that closes.
+- Do not install it outdoors or anywhere it is exposed.
 
-<!-- hm:relay-nc:begin -->
-> ⚠️ **NC relay (reserve):** The onboard relay exposes **C and NC only** (no NO
-> terminal). When the device is unpowered or the relay is switched OFF, the NC
-> contact is **closed** and the load is **powered**. This channel is a
-> **reserve** for the installer — use it where equipment must switch **on** if
-> the panel loses power. Do not treat it as a normal failsafe-off output; use a
-> module with NO/SPDT contacts (e.g. DIO-430-R1) for pumps, valves and heaters
-> that must stay off when unpowered.
-<!-- hm:relay-nc:end -->
+### 3.3 Opening the enclosure
 
-## Pinout
+The mechanical drawing shows the enclosure from the front and from the side. The side view shows two slots in the side wall. Open the enclosure only far enough to reach the MCU board. Do not force the cover. The RTC holder is on the MCU board. See [7.3 Real-time clock battery](#73-real-time-clock-battery).
 
-![MicroPLC Pinout](https://config.home-master.eu/MicroPLC/Images/pinout.png)
+### 3.4 Power
 
+Connect the 24 V DC nominal supply to **+V** and **0V**. The terminal map is in [4.1 Terminal map](#41-terminal-map). The supply figure is in [1.1 Specifications](#11-specifications).
 
-### 4.2 Connectors & terminal map
+![Power input](https://www.home-master.eu/files/MicroPLC/Images/wiring_ps_dc.png)
+
+*24 V DC to +V and 0V.*
+
+USB-C is for programming and for serial provisioning. The supply current is in the specification.
+
+The 24 V DC input is SELV. See [2. Before you wire](#2-before-you-wire).
+
+### 3.5 Wi-Fi provisioning and adoption
+
+From firmware **1.1.0** the factory image has an encrypted native API and a timed provisioning window. First you put the device on the network. Then you adopt it. Adoption gives that unit its own API encryption key.
+
+The published factory YAML carries no key. The file is the same for every unit, and anyone can download it.
+
+Firmware **1.3.2** requires **ESPHome ≥ 2026.7.0**.
+
+#### 1. Wi-Fi provisioning
+
+Provision over **Bluetooth (BLE)** or over **USB-C (Serial)**.
+
+1. Power on the device.
+2. Open <https://improv-wifi.com> in Chrome or Edge.
+3. Connect over Bluetooth LE or USB Serial.
+4. Enter the Wi-Fi SSID and password, then connect.
+5. Wait until the device joins the Wi-Fi.
+
+> **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial. This is a bug in the site's Improv SDK, not in the device. If it happens, use https://web.esphome.io in Chrome or Edge. Connect the device with a USB-C cable, choose **Connect**, select "CP2102N USB to UART Bridge Controller", then **Configure Wi-Fi**. Do not click Install.
+
+The factory YAML sets `improv_ble` with `authorizer: none`. Provision the device where you trust the BLE range.
+
+#### 2. Provisioning window (15 minutes)
+
+The factory YAML sets the provisioning timeout to **15 minutes**. After power-on, the device accepts initial configuration for that window. When the window closes:
+
+- new native API clients are refused
+- BLE Improv stops accepting Wi-Fi credentials
+
+**Power-cycle the device** to reopen the window. Serial provisioning over USB keeps working, because it needs physical access.
+
+#### 3. Take control / adoption
+
+The device appears in ESPHome Device Builder as `homemaster-microplc-<mac>`, running `homemaster.microplc 1.3.2`. That name and version match `MicroPLC/Firmware/manifest.json` and the factory YAML. Press **Take control**. The dashboard imports the configuration from GitHub. That step creates the **API encryption key** and the **OTA password** for this device.
+
+#### 4. Encryption key — save it
+
+Each device gets its own key at adoption. Save the key. You need it when you move the device to another Home Assistant instance. You can read it later under **Device info → Show encryption key**.
+
+### 3.6 Verify
+
+Once the device is powered and adopted, check all of the following:
+
+- **PWR** is on.
+- The status LED is off. A slow blink means a warning is active. See [7.2 What it does when](#72-what-it-does-when).
+- The device is listed in Home Assistant under Settings → Devices & Services → ESPHome.
+- The **DI** LED follows the input when you close the contact.
+- The relay LED, marked **O.1** on the front, follows the relay when you toggle the switch in Home Assistant.
+- **RX** and **TX** blink when the controller polls the RS-485 bus.
+
+The factory YAML exposes the entities listed in [A5. Entities exposed](#a5-entities-exposed). The 1-Wire temperature entity is one of them.
+
+The firmware-update check runs 10 seconds after Wi-Fi connects. That delay is in the factory YAML.
+
+If any of these checks fails, go to [7.1 Common issues](#71-common-issues).
+
+## 4. Wiring
+
+Wire one terminal group at a time. Terminal numbers are the positions on the case.
+
+### 4.1 Terminal map
+
+![MicroPLC pinout](https://www.home-master.eu/files/MicroPLC/Images/pinout.png)
 
 <!-- hm:terminal-map:begin -->
 
@@ -354,21 +215,339 @@ All HomeMaster controllers and modules share the same RS-485 front end.
 **Housing notes**
 
 - Relay exposes C and NC only. There is no NO terminal and the contact is CLOSED when the relay is de-energised - the same inverted behaviour as the OpenTherm Gateway.
-- ONE 1-Wire bus. The '1WIRE 1/2' legend labels the two data terminals of a single bus, not two buses.
+- ONE 1-Wire bus. The front legend reads '1WIRE 1/2'. The terminals are +5V, D and Gnd: one data line, not two data terminals.
 - DI pair reads signal-then-GND, like DIM and opposite to DIO.
 - Power reads +V then 0V.
 
 <!-- hm:terminal-map:end -->
 
-## MicroPLC Functional Block Diagram
+The front photograph shows one data terminal, marked **D**. The legend still reads **1WIRE 1/2**.
 
-![MicroPLC Block Diagram](https://config.home-master.eu/MicroPLC/Images/diagram.png)
+### 4.2 Digital inputs
 
-## License
+The module has one digital input. Wire a dry contact between **I.1** and **GND**. The loop is wetted from the module's own rail. There is no galvanic barrier between the field and the module. The specification row states the receiver, the rail and the protection. Do not apply an external voltage to this input.
 
-HomeMaster is published under more than one licence, because the parts have
-different origins. The table says which licence covers what, and where the terms
-are.
+![Digital input](https://www.home-master.eu/files/MicroPLC/Images/wiring_DI_2.png)
+
+*Dry contact between I.1 and GND.*
+
+### 4.3 Relay outputs
+
+The relay exposes **C** and **NC** only. There is no NO terminal. When the relay is de-energised, the contact is closed and the load is powered. Use this output where the load must switch on if the panel loses power. Do not use it as a fail-off output for a pump, a valve or a heater.
+
+<!-- hm:relay-nc:begin -->
+> ⚠️ **NC relay (reserve):** The onboard relay exposes **C and NC only** (no NO
+> terminal). When the device is unpowered or the relay is switched OFF, the NC
+> contact is **closed** and the load is **powered**. This channel is a
+> **reserve** for the installer — use it where equipment must switch **on** if
+> the panel loses power. Do not treat it as a normal failsafe-off output; use a
+> module with NO/SPDT contacts (e.g. DIO-430-R1) for pumps, valves and heaters
+> that must stay off when unpowered.
+<!-- hm:relay-nc:end -->
+
+The relay is not internally fused. The module limit is in [1.1 Specifications](#11-specifications).
+
+![Relay wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_relays1.png)
+
+*Load switched through C and NC.*
+
+### 4.4 1-Wire sensors
+
+The module has one 1-Wire bus. Connect the sensor to **+5V**, **D** and **Gnd**. The factory YAML reads a Dallas temperature sensor on that bus.
+
+![1-Wire wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_1wire2.png)
+
+*1-Wire sensor on +5V, D and Gnd.*
+
+Wire sensors as a daisy chain. Do not use star wiring. Keep each sensor stub at 0.5 m or shorter. A DATA pull-up of 4.7 kΩ is the typical value. Use 2.2–3.3 kΩ for a long run or a heavy load. Those cable figures are the ones the datasheet states.
+
+The factory configuration exposes one temperature entity. A second sensor needs its own entry in your YAML.
+
+### 4.5 RS-485
+
+<!-- hm:rs485-order:begin -->
+> **Terminal order differs across the HomeMaster range.**
+> Always read the silkscreen - do not wire by habit from another module.
+> On this module the order is **COM-B-A**.
+> Swapping A and B damages nothing but the node will not communicate.
+> COM is required on every node.
+<!-- hm:rs485-order:end -->
+
+The transceiver is MAX485CSA+T. It is half-duplex. The port is not galvanically isolated: the transceiver shares the logic ground. The factory UART is `uart_modbus`. TX is GPIO17. RX is GPIO16. The baud rate is 19200.
+
+![RS-485 wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_rs485_1.png)
+
+*A, B and COM to the next node.*
+
+- Use one twisted pair for A and B.
+- Run **COM** to every node. This is required, because the port is not isolated.
+- The datasheet recommends a characteristic impedance of 120 Ω for that pair.
+- Fit termination only where the installation requires it. This manual does not state a fitted terminator.
+- Bond the cable shield to cabinet PE at one end only. Do not land a shield on A, B or COM.
+- Where the bus enters another earthing system, fit an external galvanic RS-485 isolator at that boundary.
+
+### 4.6 Cable routing and shields
+
+Run 1-Wire and RS-485 cables away from mains wiring, relay outputs, contactors, motor cables and other power wiring. Where a signal cable must cross a power cable, cross it at 90°. Keep the run short. Do not run a signal cable parallel to a high-current conductor.
+
+Use shielded, twisted cable. Bond each shield to the cabinet PE/EMC ground at the controller end only. Where both ends sit in cabinets with equipotential bonding, you may bond the shield at both ends. Use a 360° clamp.
+
+## 5. Put modules on the bus
+
+This is the MicroPLC's main job. It is the Modbus RTU master. The factory YAML already opens the bus as `uart_modbus`. You add a `modbus:` block and one entry for each module.
+
+### Bus parameters
+
+| Parameter | Value |
+|---|---|
+| Baud rate | 19200 |
+| Terminals | A / B / COM — order on this module is **COM-B-A** |
+
+The factory YAML sets the baud rate. It does not set data bits, parity or stop bits. Those stay at the ESPHome defaults unless you set them. Every module on the bus must use the same parameters. Wiring rules are in [4.5 RS-485](#45-rs-485).
+
+### Procedure
+
+1. **Set the module address.** A HomeMaster expansion module has a WebConfig page. Set a unique Modbus address there before you put the module on the bus. Two modules at the same address will not both answer.
+2. **Wire A, B and COM.** Read the silkscreen on each board. The terminal order is not the same on every module.
+3. **Power up** and read the ESPHome log. A module that answers appears there. A module that does not answer shows a timeout.
+
+### Worked example — one DIO-430-R1
+
+The DIO-430-R1 manual says the factory Modbus address is **3**, and that the address range is **1–247**. Its ESPHome example uses `dio_address: 4`. That value must match the address set in WebConfig.
+
+1. Set the DIO-430-R1 address in WebConfig. The published example uses 4. The factory default is 3, so change it if you follow the example.
+2. Set the DIO-430-R1 baud rate to 19200, the rate in the MicroPLC factory YAML.
+3. Wire COM, B and A. On the MicroPLC the order is COM-B-A. Read the DIO silkscreen before you land the wires on that module.
+4. In your MicroPLC YAML, add the package or the `modbus_controller` block that the DIO manual shows, with the address that matches WebConfig.
+5. Power the bus and confirm that the DIO entities appear.
+
+### How many modules, and how far
+
+This manual does not state a maximum number of modules, or a maximum bus length. Keep one trunk, run COM to every node, and read the silkscreen on each module.
+
+## 6. Change what it does
+
+Edit your own copy of the configuration, after **Take control**. Until then the module runs the factory YAML.
+
+### 6.1 How it leaves the factory
+
+The factory YAML configures the digital input, the relay, the button, the status LED, the 1-Wire temperature entity and the RS-485 UART. It does not configure an Ethernet port, an analog input, an RTD input or a microSD card. Those are not fitted.
+
+### 6.2 Where the configuration lives
+
+The configuration that ships on the device is published beside the firmware: [microplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/site/MicroPLC/Firmware/microplc.yaml). Do not edit that file. Take a copy into your ESPHome dashboard and edit the copy.
+
+### 6.3 What is already configured
+
+| Entity | What it is |
+|---|---|
+| DI #1 | Digital input on GPIO36 |
+| Relay | Relay on GPIO26 |
+| Button | Front-panel button on GPIO39 |
+| 1-Wire Bus 1 Temperature | Dallas sensor on the GPIO4 bus |
+| ESP Status | Connection status |
+
+The diagnostic entities are listed in [A5. Entities exposed](#a5-entities-exposed).
+
+### 6.4 Configuring the inputs and outputs
+
+#### Digital inputs
+
+The factory entity is `DI #1` on GPIO36. You can rename it, invert it, or use it in an automation. Do not move it to another pin. The firmware comment and the YAML name GPIO36.
+
+#### Relay outputs
+
+The factory entity is `Relay` on GPIO26. The contact behaviour does not change when you rename the entity. See [4.3 Relay outputs](#43-relay-outputs).
+
+#### User LEDs
+
+The status LED is `status_led` on GPIO25, with `inverted: true`. The other front-panel LEDs are hardware-driven. The factory YAML does not drive them.
+
+### 6.5 Several sensors on one 1-Wire bus
+
+The factory YAML defines one bus, `ow_bus_1`, on GPIO4, and one temperature entity on that bus. To add a sensor, add another `dallas_temp` entry on the same bus and give each sensor its address. The factory file does not list those addresses.
+
+### 6.6 Modbus addresses
+
+The MicroPLC is the master. It does not take a slave address. Each expansion module keeps its own address. Set that address on the module, then use the same number in the MicroPLC YAML. The worked example is in [5. Put modules on the bus](#5-put-modules-on-the-bus).
+
+### 6.7 Backup, and getting back to a known state
+
+Keep a copy of the YAML you adopted, and of the API encryption key. There is no factory-reset button in the factory YAML. To return to the published configuration, adopt the device again from the published YAML, or flash it over USB. See [7.4 Recovery — USB flashing](#74-recovery--usb-flashing).
+
+### 6.8 Installing your own firmware
+
+After Take control, build and upload from ESPHome Device Builder, over the network or over USB-C. The board resets itself for the upload. You do not need a BOOT or RESET sequence.
+
+### 6.9 Firmware updates
+
+#### ESPHome updates (user-controlled)
+
+After Take control, you can build new firmware in ESPHome and upload it over the network or over USB. You then control the configuration.
+
+#### Managed updates (HTTP)
+
+The factory YAML also exposes a firmware-update entity. The device reads this manifest every 6 hours:
+
+`https://isystemsautomation.github.io/homemaster-dev/MicroPLC/Firmware/manifest.json`
+
+To stop vendor updates, remove the `update:`, `http_request:` and `ota: platform: http_request` blocks from your YAML. Updates then use ESPHome OTA or USB only.
+
+> ℹ️ **OTA security:** The device downloads updates over HTTPS from GitHub Pages. The firmware files are not separately signed. If you need a stricter trust model, take control and manage updates yourself.
+
+> ⚠️ **OTA safety:** Do not interrupt a firmware update. If an update stops mid-flash, reflash over USB-C.
+
+## 7. If it does not work
+
+### 7.1 Common issues
+
+| Symptom | Checks | Action |
+|---|---|---|
+| Device not in Home Assistant or ESPHome Device Builder | Is PWR on? Is the status LED blinking? Same subnet? Inside the 15-minute window? | Finish [3.5 Wi-Fi provisioning and adoption](#35-wi-fi-provisioning-and-adoption). Power-cycle to reopen the window. Use USB Serial if the BLE window has closed. |
+| Digital input not responding | Does the DI LED follow the contact? Is the contact wired between I.1 and GND? | Wire a dry contact. Do not apply an external voltage. |
+| Relay does not switch | Is the Relay entity present? | Toggle it from Home Assistant. Check the external fuse on the load. |
+| 1-Wire sensor shows no value | Is the sensor on +5V, D and Gnd? Is the stub 0.5 m or shorter? | Check the wiring. Give each sensor its own address if you add a second one. |
+| Modbus module not responding | Address, baud rate, A/B order, COM | Read the log for a timeout. Confirm A to A and B to B. Confirm COM at every node. |
+| Firmware update fails | Can the device reach the manifest URL? | If you removed the update blocks, use ESPHome OTA or USB. |
+| Wi-Fi credentials changed | — | Provision again over USB-C. The serial path does not depend on Wi-Fi. |
+| Device unreachable | Did an update stop? | Reflash over USB. See [7.5 USB serial driver and port access](#75-usb-serial-driver-and-port-access). |
+
+### 7.2 What it does when
+
+<!-- LED behaviour during the provisioning window is not documented by upstream
+     ESPHome and is not confirmed here — awaiting clarification. Do not document
+     observed quirks (e.g. LED staying dark while waiting for setup) until upstream does. -->
+
+The status LED is driven by ESPHome `status_led` on GPIO25, with `inverted: true`.
+
+| Behaviour | Meaning |
+|---|---|
+| Off | Normal operation — no warning or error |
+| Slow blink (~1 Hz) | Warning active. Warnings include Wi-Fi disruption and the native API being present with **no client connected** |
+| Fast blink | Error found during setup |
+
+The other front-panel LEDs are hardware-driven. This component does not control them.
+
+What the relay does when Wi-Fi drops, or when the device restarts, is not stated here.
+
+### 7.3 Real-time clock battery
+
+The module has a PCF8563 real-time clock on the I²C bus, address `0x51`. The holder is B1, a CR2032 holder. The specification says the battery is not fitted.
+
+While the device is powered, the factory YAML can take the time from Home Assistant. The battery matters only if the clock must keep running through a power cut.
+
+To fit a cell:
+
+1. Power the module off and disconnect the supply.
+2. The holder is on the MCU board. Open the enclosure only far enough to reach it. Do not force the cover.
+3. Fit a CR2032 cell. Follow the polarity marked on the board.
+4. Close the enclosure if you opened it, then power the module on.
+
+### 7.4 Recovery — USB flashing
+
+The published firmware folder contains the OTA image `homemaster-microplc-firmware.ota.bin`. It does not contain a factory image. This manual does not give a factory-image address.
+
+To recover over USB:
+
+1. Connect the MicroPLC with a USB-C cable.
+2. Open ESPHome Device Builder, or <https://web.esphome.io> in Chrome or Edge.
+3. Select **CP2102N USB to UART Bridge Controller**.
+4. Install the firmware, or use the published OTA image only with a tool that accepts that image.
+5. Provision Wi-Fi again within the 15-minute window.
+
+### 7.5 USB serial driver and port access
+
+The USB-C port uses a Silicon Labs CP2102N USB-to-UART bridge. The manifest names CP2102N-A02-GQFN28R.
+
+- **Windows** — The CP210x driver installs through Windows Update on first connect. The port appears as `COMx`.
+- **macOS** — Install the Silicon Labs CP210x VCP driver, then enable its system extension. On macOS 15 / 26, open System Settings → General → Login Items & Extensions → Extensions. On older macOS, use System Settings → Privacy & Security. Log out and back in if asked.
+- **Linux** — The `cp210x` driver is in the kernel. Add your user to the `dialout` group, then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
+
+**Bluetooth (BLE Improv):** no driver is needed. Web Bluetooth works in Chrome and Edge on most platforms. On desktop Linux it is off by default. Firefox and iOS do not support Web Bluetooth. Use USB Serial there, or Chrome or Edge on Android.
+
+## Appendix
+
+Reference material. The job is in the sections above.
+
+### A1. Pinout and block diagram
+
+![MicroPLC pinout](https://www.home-master.eu/files/MicroPLC/Images/pinout.png)
+
+![MicroPLC block diagram](https://www.home-master.eu/files/MicroPLC/Images/diagram.png)
+
+### A2. GPIO map
+
+Pins named in the factory YAML:
+
+| Function | Pin |
+|---|---|
+| RS-485 TX | GPIO17 |
+| RS-485 RX | GPIO16 |
+| 1-Wire | GPIO4 |
+| Digital input | GPIO36 |
+| Button | GPIO39 |
+| Relay | GPIO26 |
+| Status LED | GPIO25 |
+| I²C SDA | GPIO32 |
+| I²C SCL | GPIO33 |
+
+The button comment says SW1 pulls GPIO39 to GND, and R23 (10 kΩ) pulls it up to 3V3. GPIO39 has no internal pull resistor.
+
+### A3. I²C addresses
+
+| Device | Address |
+|---|---|
+| PCF8563 | `0x51` |
+
+The factory YAML sets SDA to GPIO32 and SCL to GPIO33.
+
+### A4. Front panel
+
+The specification lists one front-panel button and six LEDs: one user LED, one status LED, RX, TX, relay and DI. The front photograph labels PWR, TX, RX, O.1 and the USB-C port, and it marks the digital input and the relay. The user button is the square button under the relay LED.
+
+### A5. Entities exposed
+
+| Entity | Type | Description |
+|---|---|---|
+| ESP Status | Binary sensor | Wi-Fi / API connection status |
+| DI #1 | Binary sensor | Digital input on GPIO36 |
+| 1-Wire Bus 1 Temperature | Sensor | Dallas temperature on the GPIO4 bus |
+| Relay | Switch | Relay on GPIO26; the contact is closed when the relay is de-energised |
+| Button | Binary sensor | Front-panel button on GPIO39, active low |
+| WiFi Signal | Sensor | RSSI in dBm |
+| ESP32 Temperature | Sensor | Internal chip temperature |
+| ESP Uptime Human | Text sensor | Uptime |
+| ESPHome Version | Text sensor | Running ESPHome version |
+| ESP IP Address | Text sensor | Device IP address |
+| Firmware Update | Update | Vendor update entity |
+
+### A6. ESPHome compatibility
+
+The factory YAML sets `min_version` to **2026.7.0**. Firmware **1.3.2** is the version in the manifest.
+
+### A7. Files
+
+| Resource | Link |
+|---|---|
+| Product page | [home-master.eu](https://www.home-master.eu/shop/esp32-microplc-56) |
+| Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/MicroPLC) |
+| Firmware YAML | [microplc.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/site/MicroPLC/Firmware/microplc.yaml) |
+| Firmware changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
+| Schematics | [Schematics/](Schematics/) |
+
+<!-- hm:documents:start -->
+| Document | |
+|---|---|
+| User manual — online | <a href="https://www.home-master.eu/docs/microplc/user-manual" hreflang="en">EN</a> |
+| User manual — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual.pdf" hreflang="en">EN</a> |
+| Datasheet — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet.pdf" hreflang="en">EN</a> |
+| EU Declaration of Conformity — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/DoC_MicroPLC.pdf" hreflang="en">EN</a> |
+| UK PSTI statement — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/PSTI_MicroPLC.pdf" hreflang="en">EN</a> |
+<!-- hm:documents:end -->
+
+### A8. Open source and licensing
+
+HomeMaster is published under more than one licence. The table says which licence covers what.
 
 | What | Licence | Terms |
 |---|---|---|
@@ -376,77 +555,87 @@ are.
 | Our ESPHome configuration — `microplc.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
 | The compiled firmware images — `homemaster-microplc-firmware.ota.bin` | GPL-3.0 | [`Firmware/LICENSE.esphome-gpl-3.0`](Firmware/LICENSE.esphome-gpl-3.0) · [full text](https://www.gnu.org/licenses/gpl-3.0.en.html) |
 
-### Why the firmware images are GPL-3.0 and the YAML is not
+#### Why the firmware images are GPL-3.0 and the YAML is not
 
-The images are built with [ESPHome](https://github.com/esphome/esphome).
-[ESPHome's licence](https://github.com/esphome/esphome/blob/dev/LICENSE) splits
-the project by language: the C++ runtime — the code that is compiled into the
-binary — is GPL-3.0, while the Python tooling is MIT.
+The images are built with [ESPHome](https://github.com/esphome/esphome). ESPHome's licence splits the project by language. The C++ runtime is GPL-3.0. The Python tooling is MIT.
 
-A compiled image therefore contains GPL-3.0 code, and we distribute it under
-GPL-3.0. Our own configuration is a separate work: the YAML files in
-`Firmware/` stay MIT, and you may take them, change them and build your own
-image on those terms.
+A compiled image contains GPL-3.0 code, so we distribute it under GPL-3.0. Our own YAML is a separate work. The YAML files in `Firmware/` stay MIT.
 
-**Corresponding source.** The images published here were built with ESPHome
-`2026.10.2` from the YAML in this folder. ESPHome's own source is at
-<https://github.com/esphome/esphome>. We hold no private patches to ESPHome —
-the image is stock ESPHome plus the configuration published beside it.
+**Corresponding source.** The images published here were built with ESPHome `2026.10.2` from the YAML in this folder. ESPHome's own source is at <https://github.com/esphome/esphome>. We hold no private patches to ESPHome. The image is stock ESPHome plus the configuration published beside it.
 
-### Home Assistant
+#### Home Assistant
 
-Home Assistant is licensed under the
-[Apache License 2.0](https://home-assistant.io/developers/license/). We do not
-redistribute any Home Assistant code. The module talks to Home Assistant over
-the ESPHome native API, which is an interface, not a copy.
+Home Assistant is licensed under the [Apache License 2.0](https://home-assistant.io/developers/license/). We do not redistribute Home Assistant code. The module talks to Home Assistant over the ESPHome native API.
 
-### Trademarks
+#### Trademarks
 
-HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION
-S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their
-respective projects; naming them here describes compatibility and claims no
-endorsement.
+HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their respective projects. Naming them describes compatibility. It claims no endorsement.
 
 Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
 
----
+### A9. Compliance and certifications
 
-> 🔧 **HOMEMASTER - Modular control. Custom logic.**
+The MicroPLC is CE marked. ISYSTEMS AUTOMATION S.R.L. keeps the technical documentation, a signed EU Declaration of Conformity, and a signed UK PSTI statement.
 
-## Compliance & Certifications
+If this list and the datasheet disagree, the signed declaration governs.
 
-The MicroPLC module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)
-maintains the technical documentation, a signed EU Declaration of Conformity (DoC),
-and a signed UK PSTI statement of compliance for Great Britain.
+#### Applicable EU directives
 
-### Applicable EU directives
+- **EMC Directive 2014/30/EU** — EN 55032:2015 + AC:2016-07 + A11:2020 + A1:2020 (Class B emissions), EN 55035:2017 + A11:2020 (immunity). Tested by Idvorsky Laboratories Ltd., Belgrade, Serbia (Job #1648, 20 April 2026).
+- **Low Voltage Directive 2014/35/EU** — EN 62368-1:2020 + A11:2020. In-house dielectric and isolation test by ISYSTEMS AUTOMATION S.R.L.
+- **RoHS Directive 2011/65/EU** — EN IEC 63000 technical documentation.
 
-- **EMC Directive 2014/30/EU** — EN 55032:2015 + AC:2016-07 + A11:2020 + A1:2020 (Class B emissions),
-  EN 55035:2017 + A11:2020 (immunity); tested by Idvorsky Laboratories Ltd., Belgrade, Serbia
-  (Job #1648, 20 April 2026)
-- **Low Voltage Directive 2014/35/EU** — EN 62368-1:2020 + A11:2020; in-house dielectric and isolation
-  test by ISYSTEMS AUTOMATION S.R.L. internal compliance laboratory
-- **RoHS Directive 2011/65/EU** — EN IEC 63000 technical documentation
+The datasheet names RED 2014/53/EU, and it names EN 61000-6-1 and EN 61000-6-3 for EMC. The EMC standards above are the ones this manual already named.
 
-### Compliance documents
+#### Trademark
 
-| Document | File |
+**HomeMaster®** is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L., EUTM No. 019082911, registered with EUIPO on 15 January 2025.
+
+### A10. Support
+
+| Channel | Link |
 |---|---|
-| EU Declaration of Conformity (DoC) | [DoC_MicroPLC.pdf](https://config.home-master.eu/MicroPLC/Manuals/DoC_MicroPLC.pdf) |
-| UK PSTI Statement of Compliance | [PSTI_MicroPLC.pdf](https://config.home-master.eu/MicroPLC/Manuals/PSTI_MicroPLC.pdf) |
-| Datasheet | [MicroPLC_Datasheet.pdf](https://config.home-master.eu/MicroPLC/Manuals/MicroPLC_Datasheet.pdf) |
+| Official Support | [home-master.eu/support](https://www.home-master.eu/support) |
+| YouTube | [youtube.com/@HomeMaster](https://youtube.com/@HomeMaster) |
+| Reddit | [reddit.com/r/HomeMaster](https://reddit.com/r/HomeMaster) |
+| Instagram | [instagram.com/home_master.eu](https://instagram.com/home_master.eu) |
+| Hackster | [hackster.io/homemaster](https://hackster.io/homemaster) |
+| GitHub | [isystemsautomation/homemaster-dev](https://github.com/isystemsautomation/homemaster-dev) |
 
-### Trademark
+### A11. Terminal position tables
 
-**HomeMaster®** is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L.,
-EUTM No. 019082911, registered with EUIPO on 15 January 2025.
+Every terminal, with its position, group and function. The picture is in [4.1 Terminal map](#41-terminal-map).
 
----
+**Top row** (24Vdc | DI 24Vdc | RELAY)
 
-**Manufacturer:** ISYSTEMS AUTOMATION S.R.L. (HomeMaster® brand)
-**Registered office (registered office):** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania
-**Office / Contact address:** Diligentei 18, Ploiesti, Romania
-**CUI / VAT:** RO 21537032
-**EUID:** ROONRC.J2007000919293
-**Telephone:** +40 747 757 798
+| Pos | Label | Group | Function |
+|-----|-------|-------|----------|
+| 1 | +V | POWER | 24 V DC input |
+| 2 | 0V | POWER | 24 V DC return |
+| 3 | I.1 | DI1 | DI1 input |
+| 4 | GND | DI1 | DI1 return |
+| 5 | C | RELAY | Relay common |
+| 6 | NC | RELAY | Relay normally closed |
+
+**Bottom row** (RS-485 | BUS)
+
+| Pos | Label | Group | Function |
+|-----|-------|-------|----------|
+| 1 | COM | RS485 | RS-485 signal reference |
+| 2 | B | RS485 | RS-485 data - |
+| 3 | A | RS485 | RS-485 data + |
+| 4 | +5V | BUS | 1-Wire sensor supply |
+| 5 | D | BUS | 1-Wire data |
+| 6 | Gnd | BUS | 1-Wire ground |
+
+## Manufacturer
+
+<!-- hm:manufacturer:start -->
+**ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)  
+**Registered office:** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania  
+**Office / contact address:** Str. Diligentei 18, 100575 Ploiesti, Jud. Prahova, Romania  
+**CUI / VAT:** RO 21537032  
+**EUID:** ROONRC.J2007000919293  
+**Tel:** +40 747 757 798  
 **Website:** [https://www.home-master.eu](https://www.home-master.eu)
+<!-- hm:manufacturer:end -->
