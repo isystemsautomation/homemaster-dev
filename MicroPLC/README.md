@@ -217,14 +217,15 @@ ESPHome id **`uart_modbus`**. Attach your own `modbus:` / `modbus_controller:` b
 |---|---|
 | Microcontroller | ESP32-WROOM-32U-N16 (dual-core) |
 | Power Input | 24 V DC nominal |
+| Power consumption | 50 mA typical, 100 mA maximum @ 24 V DC (≈ 1.2 W typical, ≈ 2.4 W maximum) |
 | RTC | RTC (PCF8563); backup battery holder, battery not fitted |
-| Document revision | DS-MicroPLC Rev. B · 2026-09 · Hardware V1.0 |
+| Document revision | DS-MicroPLC Rev. C · 2026-12-20 · Hardware V1.0 |
 | Digital Inputs | 1 × 24 V DC discrete input (DIx + GNDx), dry-contact closure (ISO1212 input receiver; the channel is isolated from the controller, while the loop is wetted from the module's own 24VDC_FUSED rail, so there is no galvanic barrier between field and module); per-channel PTC fuse, TVS surge suppression, and EMI filtering |
 | Relay outputs | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC (module limit) |
 | Temperature Inputs | 1 × 1-Wire (DS18B20 compatible) |
 | User Interface | 1 front-panel button, 6 LEDs (1 user, 1 status, RX, TX, relay, DI) |
 | RS-485 | half-duplex Modbus RTU, not galvanically isolated |
-| Wi-Fi | Wi-Fi (ESP32) |
+| Wi-Fi | Wi-Fi (ESP32), external antenna on SMA; antenna supplied |
 | USB | USB-C (ESD protected, CC detection, data to ESP32) |
 | Operating temperature | 0 °C to +40 °C |
 | Storage temperature | −10 °C to +55 °C |
