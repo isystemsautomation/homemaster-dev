@@ -8,7 +8,7 @@ The MicroPLC is a HomeMaster controller with one relay, one digital input and on
 
 **Part No.:** MicroPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MicroPLC Rev. B · 2026-12-20
+**Document:** UM-MicroPLC Rev. C · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
@@ -552,9 +552,9 @@ The factory YAML sets `min_version` to **2026.7.0**. Firmware **1.3.2** is the v
 <!-- hm:documents:start -->
 | Document | |
 |---|---|
-| User manual — online | <a href="https://www.home-master.eu/docs/microplc/user-manual" hreflang="en">EN</a> |
-| User manual — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual.pdf" hreflang="en">EN</a> |
-| Datasheet — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet.pdf" hreflang="en">EN</a> |
+| User manual — online | <a href="https://www.home-master.eu/docs/microplc/user-manual" hreflang="en">EN</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-de" hreflang="de">DE</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-fr" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-ro" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-it" hreflang="it">IT</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-es" hreflang="es">ES</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-pl" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/docs/microplc/user-manual-nl" hreflang="nl">NL</a> |
+| User manual — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual.pdf" hreflang="en">EN</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_de.pdf" hreflang="de">DE</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_fr.pdf" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_ro.pdf" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_it.pdf" hreflang="it">IT</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_es.pdf" hreflang="es">ES</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_pl.pdf" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_UserManual_nl.pdf" hreflang="nl">NL</a> |
+| Datasheet — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet.pdf" hreflang="en">EN</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_de.pdf" hreflang="de">DE</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_fr.pdf" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_ro.pdf" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_it.pdf" hreflang="it">IT</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_es.pdf" hreflang="es">ES</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_pl.pdf" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/files/MicroPLC/Manuals/MicroPLC_Datasheet_nl.pdf" hreflang="nl">NL</a> |
 | EU Declaration of Conformity — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/DoC_MicroPLC.pdf" hreflang="en">EN</a> |
 | UK PSTI statement — PDF | <a href="https://www.home-master.eu/files/MicroPLC/Manuals/PSTI_MicroPLC.pdf" hreflang="en">EN</a> |
 <!-- hm:documents:end -->

@@ -21,7 +21,7 @@ Languages tracked: French, German, Italian, Spanish, Romanian, Polish, Dutch. A 
 | `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `576e2babc1d6153a…` |
 | `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. K | UM-MiniPLC Rev. K · 2026-12-19 | `f8f0416b7931e735…` |
 | `MicroPLC/datasheet` | MicroPLC | Datasheet | DS-MicroPLC Rev. D | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 | `623eec362a0bb208…` |
-| `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC Rev. B | UM-MicroPLC Rev. B · 2026-12-20 | `3f800a64e056656f…` |
+| `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC Rev. C | UM-MicroPLC Rev. C · 2026-12-21 | `38f155af4c13703d…` |
 | `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
 | `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
 | `STR-3221-R1/manual` | STR-3221-R1 | User Manual | UM-STR-3221-R1 |  | `7bb57c670c6fa12f…` |
@@ -57,20 +57,20 @@ Languages tracked: French, German, Italian, Spanish, Romanian, Polish, Dutch. A 
 | `MiniPLC/manual` | Romanian | `stale` | UM-MiniPLC Rev. K · 2026-12-19 | English source changed since 2026-12-19 |
 | `MiniPLC/manual` | Polish | `stale` | UM-MiniPLC Rev. K · 2026-12-19 | English source changed since 2026-12-19 |
 | `MiniPLC/manual` | Dutch | `stale` | UM-MiniPLC Rev. K · 2026-12-19 | English source changed since 2026-12-19 |
-| `MicroPLC/datasheet` | French | `missing` |  |  |
-| `MicroPLC/datasheet` | German | `missing` |  |  |
-| `MicroPLC/datasheet` | Italian | `missing` |  |  |
-| `MicroPLC/datasheet` | Spanish | `missing` |  |  |
-| `MicroPLC/datasheet` | Romanian | `missing` |  |  |
-| `MicroPLC/datasheet` | Polish | `missing` |  |  |
-| `MicroPLC/datasheet` | Dutch | `missing` |  |  |
-| `MicroPLC/manual` | French | `missing` |  |  |
-| `MicroPLC/manual` | German | `missing` |  |  |
-| `MicroPLC/manual` | Italian | `missing` |  |  |
-| `MicroPLC/manual` | Spanish | `missing` |  |  |
-| `MicroPLC/manual` | Romanian | `missing` |  |  |
-| `MicroPLC/manual` | Polish | `missing` |  |  |
-| `MicroPLC/manual` | Dutch | `missing` |  |  |
+| `MicroPLC/datasheet` | French | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/datasheet` | German | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/datasheet` | Italian | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/datasheet` | Spanish | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/datasheet` | Romanian | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/datasheet` | Polish | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/datasheet` | Dutch | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
+| `MicroPLC/manual` | French | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
+| `MicroPLC/manual` | German | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
+| `MicroPLC/manual` | Italian | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
+| `MicroPLC/manual` | Spanish | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
+| `MicroPLC/manual` | Romanian | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
+| `MicroPLC/manual` | Polish | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
+| `MicroPLC/manual` | Dutch | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
 | `OpenthermGateway/manual` | French | `missing` |  |  |
 | `OpenthermGateway/manual` | German | `missing` |  |  |
 | `OpenthermGateway/manual` | Italian | `missing` |  |  |
