@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MicroPLC — module pinout</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">ESP32-WROOM-32U, U7 on the MCU board. All 39 pins. A pin with no wire on that sheet is marked.</text>
+  <text x="60" y="140" font-size="14" font-weight="600" fill="#5B667A">Field and local</text>
+  <path d="M60 148 H310 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="84" y="167" font-size="12" fill="#5B667A" text-anchor="end">4</text>
+  <rect x="92" y="150" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="167" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO36</text>
+  <text x="174" y="167" font-size="14" fill="#0B1220">Digital input I.1</text>
+  <text x="84" y="197" font-size="12" fill="#5B667A" text-anchor="end">5</text>
+  <rect x="92" y="180" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="197" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO39</text>
+  <text x="174" y="197" font-size="14" fill="#0B1220">Button</text>
+  <text x="84" y="227" font-size="12" fill="#5B667A" text-anchor="end">10</text>
+  <rect x="92" y="210" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="227" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO25</text>
+  <text x="174" y="227" font-size="14" fill="#0B1220">Status LED</text>
+  <text x="84" y="257" font-size="12" fill="#5B667A" text-anchor="end">11</text>
+  <rect x="92" y="240" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="257" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO26</text>
+  <text x="174" y="257" font-size="14" fill="#0B1220">Relay</text>
+  <text x="60" y="302" font-size="14" font-weight="600" fill="#5B667A">I²C</text>
+  <path d="M60 310 H310 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="84" y="329" font-size="12" fill="#5B667A" text-anchor="end">8</text>
+  <rect x="92" y="312" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="329" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO32</text>
+  <text x="174" y="329" font-size="14" fill="#0B1220">SDA</text>
+  <text x="84" y="359" font-size="12" fill="#5B667A" text-anchor="end">9</text>
+  <rect x="92" y="342" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="359" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO33</text>
+  <text x="174" y="359" font-size="14" fill="#0B1220">SCL</text>
+  <text x="60" y="404" font-size="14" font-weight="600" fill="#5B667A">1-Wire</text>
+  <path d="M60 412 H310 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="84" y="431" font-size="12" fill="#5B667A" text-anchor="end">26</text>
+  <rect x="92" y="414" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="128" y="431" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO4</text>
+  <text x="174" y="431" font-size="14" fill="#0B1220">1-Wire bus</text>
+  <text x="335" y="140" font-size="14" font-weight="600" fill="#5B667A">RS-485</text>
+  <path d="M335 148 H585 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="359" y="167" font-size="12" fill="#5B667A" text-anchor="end">28</text>
+  <rect x="367" y="150" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="403" y="167" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO17</text>
+  <text x="449" y="167" font-size="14" fill="#0B1220">UART TX</text>
+  <text x="359" y="197" font-size="12" fill="#5B667A" text-anchor="end">27</text>
+  <rect x="367" y="180" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="403" y="197" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO16</text>
+  <text x="449" y="197" font-size="14" fill="#0B1220">UART RX</text>
+  <text x="335" y="242" font-size="14" font-weight="600" fill="#5B667A">USB serial</text>
+  <path d="M335 250 H585 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="359" y="269" font-size="12" fill="#5B667A" text-anchor="end">35</text>
+  <rect x="367" y="252" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="403" y="269" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">TXD0</text>
+  <text x="449" y="269" font-size="14" fill="#0B1220">USB serial TX</text>
+  <text x="359" y="299" font-size="12" fill="#5B667A" text-anchor="end">34</text>
+  <rect x="367" y="282" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="403" y="299" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">RXD0</text>
+  <text x="449" y="299" font-size="14" fill="#0B1220">USB serial RX</text>
+  <text x="335" y="344" font-size="14" font-weight="600" fill="#5B667A">Boot</text>
+  <path d="M335 352 H585 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="359" y="371" font-size="12" fill="#5B667A" text-anchor="end">25</text>
+  <rect x="367" y="354" width="72" height="24" rx="5" fill="#0B1220" stroke="#0B1220" stroke-width="2"/>
+  <text x="403" y="371" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">IO0</text>
+  <text x="449" y="371" font-size="12" fill="#0B1220">Boot — auto-reset from</text>
+  <text x="449" y="385" font-size="12" fill="#0B1220">CP2102N (DTR / RTS via Q1)</text>
+  <text x="335" y="428" font-size="14" font-weight="600" fill="#5B667A">No wire</text>
+  <path d="M335 436 H585 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="359" y="455" font-size="12" fill="#5B667A" text-anchor="end">6</text>
+  <rect x="367" y="438" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="403" y="455" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO34</text>
+  <text x="449" y="455" font-size="14" fill="#5B667A">No wire</text>
+  <text x="359" y="485" font-size="12" fill="#5B667A" text-anchor="end">7</text>
+  <rect x="367" y="468" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="403" y="485" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO35</text>
+  <text x="449" y="485" font-size="14" fill="#5B667A">No wire</text>
+  <text x="359" y="515" font-size="12" fill="#5B667A" text-anchor="end">12</text>
+  <rect x="367" y="498" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="403" y="515" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO27</text>
+  <text x="449" y="515" font-size="14" fill="#5B667A">No wire</text>
+  <text x="610" y="140" font-size="14" font-weight="600" fill="#5B667A">No wire</text>
+  <path d="M610 148 H860 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="634" y="167" font-size="12" fill="#5B667A" text-anchor="end">13</text>
+  <rect x="642" y="150" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="167" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO14</text>
+  <text x="724" y="167" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="197" font-size="12" fill="#5B667A" text-anchor="end">14</text>
+  <rect x="642" y="180" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="197" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO12</text>
+  <text x="724" y="197" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="227" font-size="12" fill="#5B667A" text-anchor="end">16</text>
+  <rect x="642" y="210" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="227" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO13</text>
+  <text x="724" y="227" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="257" font-size="12" fill="#5B667A" text-anchor="end">23</text>
+  <rect x="642" y="240" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="257" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO15</text>
+  <text x="724" y="257" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="287" font-size="12" fill="#5B667A" text-anchor="end">24</text>
+  <rect x="642" y="270" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="287" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO2</text>
+  <text x="724" y="287" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="317" font-size="12" fill="#5B667A" text-anchor="end">29</text>
+  <rect x="642" y="300" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="317" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO5</text>
+  <text x="724" y="317" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="347" font-size="12" fill="#5B667A" text-anchor="end">30</text>
+  <rect x="642" y="330" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="347" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO18</text>
+  <text x="724" y="347" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="377" font-size="12" fill="#5B667A" text-anchor="end">31</text>
+  <rect x="642" y="360" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="377" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO19</text>
+  <text x="724" y="377" font-size="14" fill="#5B667A">No wire</text>
+  <text x="634" y="407" font-size="12" fill="#5B667A" text-anchor="end">33</text>
+  <rect x="642" y="390" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="678" y="407" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO21</text>
+  <text x="724" y="407" font-size="14" fill="#5B667A">No wire</text>
+  <text x="885" y="140" font-size="14" font-weight="600" fill="#5B667A">No wire</text>
+  <path d="M885 148 H1135 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="909" y="167" font-size="12" fill="#5B667A" text-anchor="end">36</text>
+  <rect x="917" y="150" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="953" y="167" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO22</text>
+  <text x="999" y="167" font-size="14" fill="#5B667A">No wire</text>
+  <text x="909" y="197" font-size="12" fill="#5B667A" text-anchor="end">37</text>
+  <rect x="917" y="180" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="953" y="197" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IO23</text>
+  <text x="999" y="197" font-size="14" fill="#5B667A">No wire</text>
+  <text x="885" y="242" font-size="14" font-weight="600" fill="#5B667A">Supply and control</text>
+  <path d="M885 250 H1135 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="909" y="269" font-size="12" fill="#5B667A" text-anchor="end">2</text>
+  <rect x="917" y="252" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="953" y="269" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">3V3</text>
+  <text x="999" y="269" font-size="14" fill="#0B1220">Module supply</text>
+  <text x="909" y="299" font-size="12" fill="#5B667A" text-anchor="end">3</text>
+  <rect x="917" y="282" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="953" y="299" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">EN</text>
+  <text x="999" y="299" font-size="14" fill="#0B1220">Enable / reset</text>
+  <text x="909" y="329" font-size="12" fill="#5B667A" text-anchor="end">1,15,38,39</text>
+  <rect x="917" y="312" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="953" y="329" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">GND</text>
+  <text x="999" y="329" font-size="14" fill="#0B1220">Ground</text>
+  <text x="885" y="374" font-size="14" font-weight="600" fill="#5B667A">Not available</text>
+  <path d="M885 382 H1135 " stroke="#E6E8EE" stroke-width="2"/>
+  <text x="909" y="401" font-size="12" fill="#5B667A" text-anchor="end">17–22</text>
+  <rect x="917" y="384" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="953" y="401" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">SD0–SD3</text>
+  <text x="999" y="401" font-size="14" fill="#5B667A">Internal flash</text>
+  <text x="909" y="431" font-size="12" fill="#5B667A" text-anchor="end">32</text>
+  <rect x="917" y="414" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="953" y="431" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">NC</text>
+  <text x="999" y="431" font-size="14" fill="#5B667A">Not connected</text>
+  <rect x="60" y="560" width="1080" height="86" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <rect x="84" y="578" width="72" height="24" rx="5" fill="#0B1220" stroke="#0B1220" stroke-width="2"/>
+  <text x="120" y="595" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">IO0</text>
+  <text x="168" y="595" font-size="15" fill="#0B1220">filled — IO0 is wired on the MCU sheet.</text>
+  <rect x="560" y="578" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="596" y="595" font-size="13" font-weight="600" fill="#5B667A" text-anchor="middle">IOn</text>
+  <text x="644" y="595" font-size="15" fill="#0B1220">hollow — no wire on the MCU sheet, or the pin cannot be used.</text>
+  <text x="84" y="624" font-size="14" fill="#5B667A">Pins 17–22 are the module flash. Pin 32 is not connected. IO2 and IO5 have no wire on the MCU sheet.</text>
+  <text x="1140" y="684" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster MicroPLC · wiring</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MicroPLC — digital input</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">Top row, positions 3 and 4. Potential-free contact only.</text>
+  <rect x="60" y="126" width="1080" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="126" width="1080" height="44" rx="10" fill="#0B5ED7"/>
+  <rect x="60" y="156" width="1080" height="14" fill="#0B5ED7"/>
+  <text x="84" y="156" font-size="16" font-weight="600" fill="#FFFFFF">One dry contact</text>
+  <rect x="538" y="356" width="124" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="572" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M567 380 H577" stroke="#5B667A" stroke-width="2"/>
+  <text x="572" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">I.1</text>
+  <text x="572" y="430" font-size="14" fill="#5B667A" text-anchor="middle">3</text>
+  <circle cx="628" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M623 380 H633" stroke="#5B667A" stroke-width="2"/>
+  <text x="628" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">GND</text>
+  <text x="628" y="430" font-size="14" fill="#5B667A" text-anchor="middle">4</text>
+  <text x="600" y="226" font-size="14" fill="#5B667A" text-anchor="middle">Potential-free contact</text>
+  <path d="M572 380 V260 H580" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M628 380 V260 H620" fill="none" stroke="#5B667A" stroke-width="3"/>
+  <path d="M580 260 L616 240" stroke="#0B1220" stroke-width="3"/>
+  <circle cx="580" cy="260" r="4" fill="#0B1220"/>
+  <circle cx="620" cy="260" r="4" fill="#0B1220"/>
+  <text x="538" y="474" font-size="15" fill="#0B1220">Contact between I.1 and GND.</text>
+  <text x="538" y="498" font-size="14" fill="#5B667A">The loop is wetted from the module's own rail.</text>
+  <rect x="60" y="540" width="1080" height="38" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="76" y="565" font-size="14" font-weight="600" fill="#B42318">The input is wetted by the module. Never apply an external voltage to I.1.</text>
+  <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="84" y="620" font-size="15" fill="#0B1220">ISO1212 receiver. PTC fuse, TVS and EMI on the channel.</text>
+  <text x="84" y="644" font-size="14" fill="#5B667A">Channel isolated from the MCU, no barrier to the field. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
+  <text x="1140" y="700" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster MicroPLC · wiring</text>
+</svg>

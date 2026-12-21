@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">MicroPLC — system block diagram</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">What each terminal connects to, and over which bus.</text>
+  <rect x="48" y="108" width="118" height="46" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="107" y="128" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">+V / 0V</text>
+  <text x="107" y="145" font-size="14" fill="#5B667A" text-anchor="middle">24 V DC</text>
+  <rect x="186" y="111" width="58" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="215" y="136" font-size="14" fill="#0B1220" text-anchor="middle">FB1</text>
+  <rect x="262" y="111" width="96" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="310" y="136" font-size="14" fill="#0B1220" text-anchor="middle">AP64501</text>
+  <rect x="430" y="111" width="96" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="478" y="136" font-size="14" fill="#0B1220" text-anchor="middle">AMS1117</text>
+  <path d="M166 131 H186" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M244 131 H262" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M358 131 H430" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="394" y="124" font-size="13" fill="#5B667A" text-anchor="middle">+5 V</text>
+  <path d="M526 131 H568 V236" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="548" y="124" font-size="13" fill="#5B667A" text-anchor="middle">3V3</text>
+  <rect x="48" y="164" width="118" height="46" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="107" y="184" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">USB-C</text>
+  <text x="107" y="201" font-size="14" fill="#5B667A" text-anchor="middle">VBUS</text>
+  <rect x="186" y="167" width="80" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="226" y="192" font-size="14" fill="#0B1220" text-anchor="middle">1N5819</text>
+  <path d="M166 187 H186" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M266 187 H394 V151" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="330" y="204" font-size="13" fill="#5B667A" text-anchor="start">+5 V</text>
+  <text x="48" y="228" font-size="13" fill="#5B667A" text-anchor="start">+5 V feeds MAX485, the relay coil and the 1-Wire bus</text>
+  <rect x="500" y="236" width="200" height="250" rx="8" fill="#FFFFFF" stroke="#0B1220" stroke-width="3"/>
+  <text x="600" y="348" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">ESP32-WROOM-</text>
+  <text x="600" y="370" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">32U-N16</text>
+  <text x="600" y="392" font-size="14" fill="#5B667A" text-anchor="middle">dual-core, 16 MB</text>
+  <rect x="48" y="250" width="118" height="46" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="107" y="270" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">I.1, GND</text>
+  <text x="107" y="287" font-size="14" fill="#5B667A" text-anchor="middle">1 × DI 24 V</text>
+  <rect x="186" y="253" width="88" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="230" y="278" font-size="14" fill="#0B1220" text-anchor="middle">ISO1212</text>
+  <path d="M166 273 H186" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M274 273 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="387" y="266" font-size="13" fill="#5B667A" text-anchor="middle">GPIO</text>
+  <rect x="48" y="316" width="118" height="46" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="107" y="336" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">+5V, D, Gnd</text>
+  <text x="107" y="353" font-size="14" fill="#5B667A" text-anchor="middle">1-Wire</text>
+  <rect x="186" y="319" width="80" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="226" y="344" font-size="14" fill="#0B1220" text-anchor="middle">DS9503</text>
+  <rect x="286" y="319" width="80" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="326" y="344" font-size="14" fill="#0B1220" text-anchor="middle">BSS138</text>
+  <path d="M166 339 H186" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M266 339 H286" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M366 339 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="276" y="312" font-size="13" fill="#5B667A" text-anchor="middle">5 V bus</text>
+  <text x="433" y="332" font-size="13" fill="#5B667A" text-anchor="middle">IO4</text>
+  <rect x="1048" y="242" width="112" height="46" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="1104" y="262" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">C / NC</text>
+  <text x="1104" y="279" font-size="14" fill="#5B667A" text-anchor="middle">Relay, NC only</text>
+  <rect x="756" y="245" width="84" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="798" y="270" font-size="14" fill="#0B1220" text-anchor="middle">SFH6156</text>
+  <rect x="852" y="245" width="68" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="886" y="270" font-size="14" fill="#0B1220" text-anchor="middle">S8050</text>
+  <rect x="932" y="245" width="78" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="971" y="262" font-size="13" fill="#0B1220" text-anchor="middle">K1</text>
+  <text x="971" y="277" font-size="12" fill="#5B667A" text-anchor="middle">5 V coil</text>
+  <path d="M700 265 H756" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M840 265 H852" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M920 265 H932" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M1010 265 H1048" fill="none" stroke="#B42318" stroke-width="2"/>
+  <text x="728" y="258" font-size="13" fill="#5B667A" text-anchor="middle">IO26</text>
+  <rect x="1048" y="308" width="112" height="46" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="1104" y="328" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">A / B / COM</text>
+  <text x="1104" y="345" font-size="14" fill="#5B667A" text-anchor="middle">RS-485 Modbus</text>
+  <rect x="756" y="311" width="84" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="798" y="336" font-size="14" fill="#0B1220" text-anchor="middle">BSS138</text>
+  <rect x="856" y="311" width="108" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="910" y="328" font-size="13" fill="#0B1220" text-anchor="middle">MAX485</text>
+  <text x="910" y="343" font-size="12" fill="#5B667A" text-anchor="middle">auto dir.</text>
+  <path d="M700 331 H756" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M840 331 H856" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M964 331 H1048" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="728" y="324" font-size="13" fill="#5B667A" text-anchor="middle">UART</text>
+  <text x="910" y="364" font-size="13" fill="#5B667A" text-anchor="middle">+5 V</text>
+  <rect x="1048" y="374" width="112" height="46" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="1104" y="394" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">USB-C</text>
+  <text x="1104" y="411" font-size="14" fill="#5B667A" text-anchor="middle">console, flashing</text>
+  <rect x="830" y="377" width="100" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="880" y="402" font-size="14" fill="#0B1220" text-anchor="middle">CP2102N</text>
+  <path d="M700 397 H830" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M930 397 H1048" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <text x="765" y="390" font-size="13" fill="#5B667A" text-anchor="middle">UART</text>
+  <rect x="1048" y="440" width="112" height="46" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="1104" y="460" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">SMA</text>
+  <text x="1104" y="477" font-size="14" fill="#5B667A" text-anchor="middle">Wi-Fi antenna</text>
+  <rect x="830" y="443" width="110" height="40" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="885" y="468" font-size="14" fill="#0B1220" text-anchor="middle">ESP32 radio</text>
+  <path d="M700 463 H830" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M940 463 H1048" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="765" y="456" font-size="13" fill="#5B667A" text-anchor="middle">RF</text>
+  <rect x="724" y="520" width="436" height="52" rx="6" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="942" y="541" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">On board, no terminals</text>
+  <text x="942" y="559" font-size="14" fill="#5B667A" text-anchor="middle">PCF8563 RTC · button · 6 LEDs</text>
+  <path d="M660 486 V546 H724" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="678" y="512" font-size="13" fill="#5B667A" text-anchor="start">I²C</text>
+  <rect x="48" y="520" width="632" height="100" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="68" y="548" font-size="15" fill="#0B1220">Blue is SELV. Grey is logic and the buses.</text>
+  <text x="68" y="572" font-size="14" fill="#5B667A">The digital input is wetted from the module’s own rail.</text>
+  <text x="68" y="594" font-size="13" fill="#5B667A">The digital input, the RS-485 port and the relay drive share the module ground.</text>
+  <text x="68" y="612" font-size="13" fill="#5B667A">The only galvanic separation is inside K1, between coil and contact.</text>
+  <text x="1140" y="684" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster MicroPLC · wiring</text>
+</svg>
