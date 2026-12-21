@@ -1,7 +1,7 @@
 code,name,gtin,mpn,shop_url,datasheet_rev,datasheet_released,manual_rev,manual_released,languages
 MiniPLC,"HomeMaster MiniPLC — ESP32 DIN-Rail PLC, Modbus, Ethernet, ESPHome",5940031036867,ESP32-MiniPLC,https://www.home-master.eu/shop/esp32-miniplc-55,E,2026-12-19,K,2026-12-19,"en, de, fr, it, es, ro, pl, nl"
 MicroPLC,"HomeMaster MicroPLC — ESP32 DIN-Rail Controller, Modbus, ESPHome",5940031101725,ESP32-MicroPLC,https://www.home-master.eu/shop/esp32-microplc-56,D,2026-12-20,E,2026-12-21,"en, de, fr, it, es, ro, pl, nl"
-OpenthermGateway,HomeMaster OpenTherm Gateway — ESPHome Smart Boiler Control,5940031101794,OpenTherm-Gateway,https://www.home-master.eu/shop/opentherm-gateway-59,C,2026-12-21,A,2026-12-21,en
+OpenthermGateway,HomeMaster OpenTherm Gateway — ESPHome Smart Boiler Control,5940031101794,OpenTherm-Gateway,https://www.home-master.eu/shop/opentherm-gateway-59,C,2026-12-21,B,2026-12-21,en
 ALM-173-R1,"HomeMaster ALM-173-R1 — 17-Zone Modbus Alarm Module, DIN-Rail",5940031101817,ALM-173-R1,https://www.home-master.eu/shop/alm-173-r1-alarm-systems-733,B,2026-09,,,en
 STR-3221-R1,"HomeMaster STR-3221-R1 — Smart Stair Lighting Module, 32 Steps",5940031101886,STR-3221-R1,https://www.home-master.eu/shop/str-3221-r1-stair-leds-module-66,B,2026-09,,,en
 AIO-422-R1,"HomeMaster AIO-422-R1 — Analog I/O & RTD Module, 4 Inputs, Modbus",5940031101954,AIO-422-R1,https://www.home-master.eu/shop/aio-422-r1-analog-io-rtd-735,B,2026-09,,,en

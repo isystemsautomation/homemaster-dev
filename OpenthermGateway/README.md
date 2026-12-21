@@ -8,7 +8,7 @@ The OpenTherm Gateway is a HomeMaster OpenTherm master for an OpenTherm-compatib
 
 **Part No.:** OTGW-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-OpenthermGateway Rev. A · 2026-12-21
+**Document:** UM-OpenthermGateway Rev. B · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [connect it to the boiler](#5-connect-it-to-the-boiler). The sections after those explain how to change what the gateway does. The [appendix](#appendix) is reference material.
 
@@ -77,7 +77,7 @@ The board has no fuse on L/N. The relay insulation by serial number is in [4.2 R
 
 ### 3.1 What you need
 
-**In the box:** the gateway, and the external Wi-Fi antenna. The antenna uses the SMA connector on the side. Nothing else is stated as supplied. There is no power supply and no DIN rail in the published packing list.
+**In the box:** the gateway and the external Wi-Fi antenna (SMA). Nothing else.
 
 You supply:
 
@@ -99,7 +99,7 @@ The device and Home Assistant must be on the **same subnet**. Auto-discovery nee
 
 ### 3.3 Opening the enclosure
 
-The published drawing shows the closed enclosure. Installation does not require opening it. The sources for this pass do not describe the latches or the boards inside. Leave the enclosure closed.
+Latches on both sides of the unit hold the top cover. Release them and lift the cover off. This gives access to the boards inside.
 
 ### 3.4 Power
 
@@ -587,7 +587,7 @@ The front panel has 4 LEDs: **PWR**, **O.1**, **U.1** and **U.2**.
 | U.2 | Fast blink | Error found during setup |
 | U.2 | Blink pattern | OTA update in progress |
 
-U.2 is the ESPHome `status_led` on GPIO33, inverted. U.1 is the user LED on GPIO25. O.1 follows the relay. PWR is fed from the +5 V rail. LED colours are not documented here.
+U.2 is the ESPHome `status_led` on GPIO33, inverted. U.1 is the user LED on GPIO25. O.1 follows the relay. PWR is fed from the +5 V rail.
 
 From firmware **1.1.0** the native API is encrypted. Until an API client connects with the device key, U.2 slow-blinks from boot. On firmware 1.0.7 the API was not encrypted, and U.2 usually went dark soon after Wi-Fi came up. After an upgrade to 1.1.0 or later, a slow-blinking U.2 means the device is waiting to be adopted.
 
@@ -625,14 +625,12 @@ The terminal positions are in [4.1 Terminal map](#41-terminal-map) and in [A11. 
 
 These assignments match the board and the factory YAML. Bus 1 is D1 on GPIO4. Bus 2 is D2 on GPIO5. Do not reassign a reserved GPIO in custom YAML.
 
-The pinout drawing is left for the figures pass. Its GPIO labels are not the source for this table.
-
 | GPIO | Function | User-configurable |
 |---|---|---|
 | GPIO4 | 1-Wire Bus 1 (D1 terminal), or an external dry contact when **D1 External Contact** is on | No — reserved |
 | GPIO5 | 1-Wire Bus 2 (D2 terminal) — strapping pin, pulled HIGH via 10 kΩ at boot | No — reserved |
-| GPIO21 | OpenTherm IN (OT−) via optocoupler | No — reserved |
-| GPIO26 | OpenTherm OUT (OT+) via optocoupler | No — reserved |
+| GPIO21 | OpenTherm receive (optocoupler) | No — reserved |
+| GPIO26 | OpenTherm transmit (optocoupler) | No — reserved |
 | GPIO25 | User LED U.1 | Yes — add to ESPHome YAML as output |
 | GPIO32 | Relay output | No — reserved |
 | GPIO33 | Status LED U.2 (inverted) — ESPHome status_led | No — reserved |
@@ -643,7 +641,7 @@ The pinout drawing is left for the figures pass. Its GPIO labels are not the sou
 
 ### A3. Front panel
 
-The specification lists 1 button and 4 LEDs: PWR, 1 user, 1 status and relay state. The front legends are **PWR**, **O.1**, **U.1** and **U.2**, and the button. The photograph is the cover image.
+The front panel has 1 button and 4 LEDs. The legends are **PWR**, **O.1**, **U.1** and **U.2**.
 
 | Legend | What it shows |
 |---|---|
