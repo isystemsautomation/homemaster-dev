@@ -48,7 +48,7 @@ Slots `02-listing-1`, `03-listing-2` and `04-listing-3` for modules that use `mp
 - `Images/mplisting2_1.png` → `images/03-listing-2.webp`
 - `Images/mplisting3_1.png` → `images/04-listing-3.webp`
 - `Images/dimensions.png` → `images/06-dimensions.webp`
-- `Images/diagram.png` → `images/07-block-diagram.webp`
+- `Images/block_diagram.svg` → `images/07-block-diagram.webp`
 
 ### OpenthermGateway
 - `Images/opentherm_render.png` → `images/01-main.webp`
