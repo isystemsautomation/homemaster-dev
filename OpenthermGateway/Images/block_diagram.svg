@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">OpenTherm Gateway — system block diagram</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">What each terminal connects to, and where the rails run.</text>
+  <rect x="28" y="104" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="82" y="122" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">L / N</text>
+  <text x="82" y="138" font-size="12" fill="#5B667A" text-anchor="middle">85–265 V AC</text>
+  <rect x="150" y="107" width="72" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="186" y="122" font-size="12" fill="#0B1220" text-anchor="middle">MYRRA</text>
+  <text x="186" y="136" font-size="11" fill="#5B667A" text-anchor="middle">48027</text>
+  <rect x="234" y="107" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="273" y="130" font-size="12" fill="#0B1220" text-anchor="middle">STPS340U</text>
+  <path d="M136 125 H150" fill="none" stroke="#B42318" stroke-width="2"/>
+  <path d="M222 125 H234" fill="none" stroke="#B42318" stroke-width="2"/>
+  <path d="M312 125 H500" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="330" y="118" font-size="12" fill="#5B667A" text-anchor="start">24 V</text>
+  <rect x="28" y="152" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="82" y="170" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">+V / 0V</text>
+  <text x="82" y="186" font-size="12" fill="#5B667A" text-anchor="middle">24 V DC</text>
+  <rect x="150" y="155" width="68" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="184" y="170" font-size="12" fill="#0B1220" text-anchor="middle">0451001</text>
+  <text x="184" y="184" font-size="11" fill="#5B667A" text-anchor="middle">1 A</text>
+  <rect x="228" y="155" width="74" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="265" y="178" font-size="12" fill="#0B1220" text-anchor="middle">ACM7060</text>
+  <rect x="312" y="155" width="74" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="349" y="178" font-size="12" fill="#0B1220" text-anchor="middle">STPS340U</text>
+  <rect x="396" y="155" width="70" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="431" y="178" font-size="12" fill="#0B1220" text-anchor="middle">SMBJ33A</text>
+  <path d="M136 173 H150" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M218 173 H228" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M302 173 H312" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M386 173 H396" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M466 173 H500 V125" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <circle cx="500" cy="125" r="4" fill="#0B5ED7"/>
+  <rect x="520" y="107" width="62" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="551" y="130" font-size="12" fill="#0B1220" text-anchor="middle">ferrite</text>
+  <path d="M500 125 H520" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="600" y="107" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="639" y="130" font-size="12" fill="#0B1220" text-anchor="middle">AP64501</text>
+  <path d="M582 125 H600" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="710" y="107" width="74" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="747" y="130" font-size="12" fill="#0B1220" text-anchor="middle">AMS1117</text>
+  <path d="M678 125 H710" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="694" y="100" font-size="12" fill="#5B667A" text-anchor="middle">+5 V</text>
+  <path d="M784 125 H840 V250" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="848" y="118" font-size="12" fill="#5B667A" text-anchor="start">3V3</text>
+  <rect x="28" y="200" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="82" y="218" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">USB-C</text>
+  <text x="82" y="234" font-size="12" fill="#5B667A" text-anchor="middle">VBUS</text>
+  <rect x="150" y="203" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="189" y="226" font-size="12" fill="#0B1220" text-anchor="middle">1N5819W</text>
+  <path d="M136 221 H150" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M228 221 H694 V143" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="500" y="250" width="188" height="168" rx="8" fill="#FFFFFF" stroke="#0B1220" stroke-width="3"/>
+  <text x="594" y="322" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">ESP32-WROOM-</text>
+  <text x="594" y="344" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">32U-N16</text>
+  <text x="594" y="366" font-size="14" fill="#5B667A" text-anchor="middle">dual-core</text>
+  <path d="M840 250 H688" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="28" y="258" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="82" y="276" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">D1</text>
+  <text x="82" y="292" font-size="12" fill="#5B667A" text-anchor="middle">bus 1, GPIO4</text>
+  <rect x="150" y="261" width="52" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="176" y="284" font-size="12" fill="#0B1220" text-anchor="middle">PTC</text>
+  <rect x="212" y="261" width="64" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="244" y="284" font-size="12" fill="#0B1220" text-anchor="middle">DS9503</text>
+  <rect x="286" y="261" width="64" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="318" y="284" font-size="12" fill="#0B1220" text-anchor="middle">BSS138</text>
+  <path d="M136 279 H150" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M202 279 H212" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M276 279 H286" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M350 279 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="420" y="272" font-size="12" fill="#5B667A" text-anchor="middle">GPIO4</text>
+  <rect x="28" y="304" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="82" y="322" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">D2</text>
+  <text x="82" y="338" font-size="12" fill="#5B667A" text-anchor="middle">bus 2, GPIO5</text>
+  <rect x="150" y="307" width="52" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="176" y="330" font-size="12" fill="#0B1220" text-anchor="middle">PTC</text>
+  <rect x="212" y="307" width="64" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="244" y="330" font-size="12" fill="#0B1220" text-anchor="middle">DS9503</text>
+  <rect x="286" y="307" width="64" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="318" y="330" font-size="12" fill="#0B1220" text-anchor="middle">BSS138</text>
+  <path d="M136 325 H150" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M202 325 H212" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M276 325 H286" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M350 325 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="420" y="318" font-size="12" fill="#5B667A" text-anchor="middle">GPIO5</text>
+  <rect x="28" y="350" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="82" y="368" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">+5V / Gnd</text>
+  <text x="82" y="384" font-size="12" fill="#5B667A" text-anchor="middle">shared, 50 mA</text>
+  <rect x="150" y="353" width="48" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="174" y="376" font-size="12" fill="#0B1220" text-anchor="middle">PTC</text>
+  <rect x="210" y="353" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="249" y="376" font-size="12" fill="#0B1220" text-anchor="middle">1N5819W</text>
+  <path d="M136 371 H150" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M198 371 H210" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M288 371 H470 V240 H694 V143" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="28" y="400" width="108" height="42" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="82" y="418" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">O+ / O−</text>
+  <text x="82" y="434" font-size="12" fill="#5B667A" text-anchor="middle">OpenTherm</text>
+  <rect x="150" y="403" width="70" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="185" y="426" font-size="12" fill="#0B1220" text-anchor="middle">BAV99S</text>
+  <rect x="232" y="403" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="271" y="426" font-size="12" fill="#0B1220" text-anchor="middle">transistor</text>
+  <path d="M136 421 H150" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <path d="M220 421 H232" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="330" y="403" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="369" y="426" font-size="12" fill="#0B1220" text-anchor="middle">PC817 ×2</text>
+  <path d="M310 421 H330" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M369 396 V448" fill="none" stroke="#5B667A" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="330" y="456" font-size="12" fill="#5B667A" text-anchor="start">isolation</text>
+  <path d="M408 421 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="450" y="414" font-size="12" fill="#5B667A" text-anchor="middle">GPIO21 / 26</text>
+  <rect x="1040" y="258" width="124" height="42" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="1102" y="276" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">C / NC</text>
+  <text x="1102" y="292" font-size="12" fill="#5B667A" text-anchor="middle">NC only</text>
+  <rect x="780" y="261" width="74" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="817" y="284" font-size="12" fill="#0B1220" text-anchor="middle">SFH6156</text>
+  <rect x="864" y="261" width="58" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="893" y="284" font-size="12" fill="#0B1220" text-anchor="middle">S8050</text>
+  <rect x="932" y="261" width="70" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="967" y="276" font-size="12" fill="#0B1220" text-anchor="middle">HF41F</text>
+  <text x="967" y="290" font-size="11" fill="#5B667A" text-anchor="middle">5 V coil</text>
+  <path d="M688 279 H780" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M854 279 H864" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M922 279 H932" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M1002 279 H1040" fill="none" stroke="#B42318" stroke-width="2"/>
+  <text x="734" y="272" font-size="12" fill="#5B667A" text-anchor="middle">GPIO32</text>
+  <text x="1040" y="312" font-size="12" fill="#5B667A" text-anchor="start">07D431K across C–NC</text>
+  <rect x="1040" y="328" width="124" height="42" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <text x="1102" y="346" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">USB-C</text>
+  <text x="1102" y="362" font-size="12" fill="#5B667A" text-anchor="middle">serial</text>
+  <rect x="930" y="331" width="96" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="978" y="354" font-size="12" fill="#0B1220" text-anchor="middle">PRTR5V0U2X</text>
+  <rect x="840" y="331" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="879" y="354" font-size="12" fill="#0B1220" text-anchor="middle">CP2102N</text>
+  <rect x="748" y="331" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="787" y="346" font-size="12" fill="#0B1220" text-anchor="middle">UMH3N</text>
+  <text x="787" y="360" font-size="11" fill="#5B667A" text-anchor="middle">EN / GPIO0</text>
+  <path d="M1026 349 H1040" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M918 349 H930" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M826 349 H840" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M688 349 H748" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <text x="800" y="322" font-size="12" fill="#5B667A" text-anchor="middle">GPIO1 / GPIO3</text>
+  <rect x="1040" y="392" width="124" height="42" rx="6" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="2"/>
+  <text x="1102" y="410" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">SMA</text>
+  <text x="1102" y="426" font-size="12" fill="#5B667A" text-anchor="middle">Wi-Fi antenna</text>
+  <rect x="860" y="395" width="100" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="910" y="418" font-size="12" fill="#0B1220" text-anchor="middle">ESP32 radio</text>
+  <path d="M688 413 H860" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M960 413 H1040" fill="none" stroke="#0B5ED7" stroke-width="2"/>
+  <rect x="760" y="448" width="404" height="44" rx="6" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="962" y="466" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">Front panel</text>
+  <text x="962" y="484" font-size="12" fill="#5B667A" text-anchor="middle">Button GPIO35 · U.1 GPIO25 · U.2 GPIO33 · O.1 · PWR</text>
+  <path d="M688 418 V470 H760" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <rect x="28" y="508" width="700" height="72" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="44" y="530" font-size="13" fill="#0B1220">The OpenTherm side is isolated by two optocouplers.</text>
+  <text x="44" y="548" font-size="13" fill="#0B1220">The relay drive, 1-Wire and USB share the module ground.</text>
+  <text x="44" y="566" font-size="13" fill="#0B1220">Relay contact to L/N insulation depends on the serial number — see §2.</text>
+  <text x="1140" y="684" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster OpenTherm Gateway · wiring</text>
+</svg>

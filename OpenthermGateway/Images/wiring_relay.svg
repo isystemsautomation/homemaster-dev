@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">OpenTherm Gateway — relay output</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">Bottom row, positions 5 and 6. C and NC only. The contact is closed when the relay is de-energised.</text>
+  <rect x="60" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="126" width="340" height="44" rx="10" fill="#B42318"/>
+  <rect x="60" y="156" width="340" height="14" fill="#B42318"/>
+  <text x="84" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Load up to 3 A</text>
+  <rect x="190" y="186" width="120" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="250" y="216" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Load</text>
+  <rect x="150" y="356" width="124" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="184" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M179 380 H189" stroke="#5B667A" stroke-width="2"/>
+  <text x="184" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
+  <text x="184" y="430" font-size="14" fill="#5B667A" text-anchor="middle">5</text>
+  <circle cx="240" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M235 380 H245" stroke="#5B667A" stroke-width="2"/>
+  <text x="240" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
+  <text x="240" y="430" font-size="14" fill="#5B667A" text-anchor="middle">6</text>
+  <text x="92" y="220" font-size="16" fill="#B42318" text-anchor="start" font-weight="600">L</text>
+  <path d="M104 216 H126" fill="none" stroke="#B42318" stroke-width="3"/>
+  <rect x="126" y="205" width="40" height="22" rx="3" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="146" y="196" font-size="14" fill="#B42318" text-anchor="middle">≤ 3 A</text>
+  <path d="M166 216 H178 V300 H184 V380" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M240 380 V300 H250 V246" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M310 216 H370 V452 H104" fill="none" stroke="#0B1220" stroke-width="3"/>
+  <text x="92" y="456" font-size="16" fill="#0B1220" text-anchor="start" font-weight="600">N</text>
+  <text x="84" y="490" font-size="15" fill="#0B1220">Load in series with a fuse.</text>
+  <text x="84" y="514" font-size="14" fill="#5B667A">Closed while the relay is off.</text>
+  <rect x="430" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="430" y="126" width="340" height="44" rx="10" fill="#0B5ED7"/>
+  <rect x="430" y="156" width="340" height="14" fill="#0B5ED7"/>
+  <text x="454" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Contactor, DC coil</text>
+  <rect x="560" y="186" width="150" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="635" y="206" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Contactor</text>
+  <text x="635" y="228" font-size="14" fill="#5B667A" text-anchor="middle">coil A1 / A2</text>
+  <rect x="520" y="356" width="124" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="554" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M549 380 H559" stroke="#5B667A" stroke-width="2"/>
+  <text x="554" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
+  <text x="554" y="430" font-size="14" fill="#5B667A" text-anchor="middle">5</text>
+  <circle cx="610" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M605 380 H615" stroke="#5B667A" stroke-width="2"/>
+  <text x="610" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
+  <text x="610" y="430" font-size="14" fill="#5B667A" text-anchor="middle">6</text>
+  <text x="462" y="220" font-size="16" fill="#0B5ED7" text-anchor="start" font-weight="600">+</text>
+  <path d="M474 216 H554 V380" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M610 380 V300 H620 V246" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M710 246 V452 H474" fill="none" stroke="#5B667A" stroke-width="3"/>
+  <text x="462" y="456" font-size="16" fill="#5B667A" text-anchor="start" font-weight="600">−</text>
+  <text x="454" y="490" font-size="15" fill="#0B1220">Relay switches the coil only.</text>
+  <text x="454" y="514" font-size="14" fill="#5B667A">Control circuit stays SELV.</text>
+  <rect x="800" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="800" y="126" width="340" height="44" rx="10" fill="#B42318"/>
+  <rect x="800" y="156" width="340" height="14" fill="#B42318"/>
+  <text x="824" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Contactor, AC coil</text>
+  <rect x="930" y="186" width="150" height="60" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="1005" y="206" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Contactor</text>
+  <text x="1005" y="228" font-size="14" fill="#5B667A" text-anchor="middle">coil A1 / A2</text>
+  <rect x="890" y="356" width="124" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="924" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M919 380 H929" stroke="#5B667A" stroke-width="2"/>
+  <text x="924" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">C</text>
+  <text x="924" y="430" font-size="14" fill="#5B667A" text-anchor="middle">5</text>
+  <circle cx="980" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M975 380 H985" stroke="#5B667A" stroke-width="2"/>
+  <text x="980" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">NC</text>
+  <text x="980" y="430" font-size="14" fill="#5B667A" text-anchor="middle">6</text>
+  <text x="832" y="220" font-size="16" fill="#B42318" text-anchor="start" font-weight="600">L</text>
+  <path d="M844 216 H924 V380" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M980 380 V300 H990 V246" fill="none" stroke="#B42318" stroke-width="3"/>
+  <path d="M1080 246 V452 H844" fill="none" stroke="#0B1220" stroke-width="3"/>
+  <text x="832" y="456" font-size="16" fill="#0B1220" text-anchor="start" font-weight="600">N</text>
+  <text x="824" y="490" font-size="15" fill="#0B1220">The contact switches mains.</text>
+  <text x="824" y="514" font-size="14" fill="#5B667A">Same 3 A limit, same rules.</text>
+  <rect x="60" y="540" width="1080" height="38" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="76" y="565" font-size="14" font-weight="600" fill="#B42318">The relay is not internally fused. Protect the load with a fuse or breaker of not more than 3 A at 250 VAC.</text>
+  <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="84" y="620" font-size="15" fill="#0B1220">There is no NO terminal. The contact is closed when the relay is off, so the load is powered.</text>
+  <text x="84" y="644" font-size="14" fill="#5B667A">07D431K is across C and NC. A load above 3 A, or an inductive load, goes through a contactor. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
+  <text x="1140" y="700" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster OpenTherm Gateway · wiring</text>
+</svg>

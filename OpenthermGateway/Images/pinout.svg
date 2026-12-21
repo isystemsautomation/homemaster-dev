@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">OpenTherm Gateway — module pinout</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">ESP32-WROOM-32U. GPIO4 is 1-WIRE/1 (D1). GPIO5 is 1-WIRE/2 (D2).</text>
+  <text x="60" y="150" font-size="14" font-weight="600" fill="#5B667A">1-Wire and contact</text>
+  <path d="M60 158 H310 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="160" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="96" y="177" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO4</text>
+  <text x="144" y="177" font-size="14" fill="#0B1220">1-WIRE/1 (D1)</text>
+  <rect x="60" y="190" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="96" y="207" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO5</text>
+  <text x="144" y="207" font-size="14" fill="#0B1220">1-WIRE/2 (D2)</text>
+  <text x="60" y="254" font-size="14" font-weight="600" fill="#5B667A">OpenTherm</text>
+  <path d="M60 262 H310 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="264" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="96" y="281" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO21</text>
+  <text x="144" y="281" font-size="14" fill="#0B1220">OpenTherm receive</text>
+  <rect x="60" y="294" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="96" y="311" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO26</text>
+  <text x="144" y="311" font-size="14" fill="#0B1220">OpenTherm transmit</text>
+  <text x="60" y="358" font-size="14" font-weight="600" fill="#5B667A">Relay</text>
+  <path d="M60 366 H310 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="368" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="96" y="385" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO32</text>
+  <text x="144" y="385" font-size="14" fill="#0B1220">Relay coil drive</text>
+  <text x="450" y="150" font-size="14" font-weight="600" fill="#5B667A">Front panel</text>
+  <path d="M450 158 H700 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="450" y="160" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="486" y="177" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO25</text>
+  <text x="534" y="177" font-size="14" fill="#0B1220">User LED U.1</text>
+  <rect x="450" y="190" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="486" y="207" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO33</text>
+  <text x="534" y="207" font-size="14" fill="#0B1220">Status LED U.2, inverted</text>
+  <rect x="450" y="220" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="486" y="237" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO35</text>
+  <text x="534" y="237" font-size="14" fill="#0B1220">Button, inverted</text>
+  <text x="450" y="284" font-size="14" font-weight="600" fill="#5B667A">USB serial</text>
+  <path d="M450 292 H700 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="450" y="294" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="486" y="311" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO1</text>
+  <text x="534" y="311" font-size="14" fill="#0B1220">USB serial TX</text>
+  <rect x="450" y="324" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="486" y="341" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">IO3</text>
+  <text x="534" y="341" font-size="14" fill="#0B1220">USB serial RX</text>
+  <text x="840" y="150" font-size="14" font-weight="600" fill="#5B667A">Boot</text>
+  <path d="M840 158 H1090 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="840" y="160" width="72" height="24" rx="5" fill="#0B1220" stroke="#0B1220" stroke-width="2"/>
+  <text x="876" y="177" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">IO0</text>
+  <text x="924" y="177" font-size="14" fill="#0B1220">Boot — auto-reset from</text>
+  <text x="924" y="191" font-size="14" fill="#0B1220">CP2102N (DTR / RTS via UMH3N)</text>
+  <rect x="840" y="202" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="876" y="219" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">EN</text>
+  <text x="924" y="219" font-size="14" fill="#0B1220">Enable / reset</text>
+  <text x="840" y="266" font-size="14" font-weight="600" fill="#5B667A">Supply</text>
+  <path d="M840 274 H1090 " stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="840" y="276" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="876" y="293" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">3V3</text>
+  <text x="924" y="293" font-size="14" fill="#0B1220">Module supply</text>
+  <rect x="840" y="306" width="72" height="24" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="876" y="323" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">GND</text>
+  <text x="924" y="323" font-size="14" fill="#0B1220">Ground</text>
+  <rect x="60" y="560" width="1080" height="70" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="84" y="590" font-size="15" fill="#0B1220">IO0 and EN are driven by the CP2102N auto-reset (DTR / RTS via UMH3N).</text>
+  <text x="84" y="614" font-size="14" fill="#5B667A">The OpenTherm pins are not tied to O+ or O−. The bridge accepts either polarity.</text>
+  <text x="1140" y="684" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster OpenTherm Gateway · wiring</text>
+</svg>

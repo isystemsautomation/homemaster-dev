@@ -8,7 +8,7 @@ The OpenTherm Gateway is a HomeMaster OpenTherm master for an OpenTherm-compatib
 
 **Part No.:** OTGW-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-OpenthermGateway Rev. B · 2026-12-21
+**Document:** UM-OpenthermGateway Rev. C · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [connect it to the boiler](#5-connect-it-to-the-boiler). The sections after those explain how to change what the gateway does. The [appendix](#appendix) is reference material.
 
@@ -99,7 +99,7 @@ The device and Home Assistant must be on the **same subnet**. Auto-discovery nee
 
 ### 3.3 Opening the enclosure
 
-Latches on both sides of the unit hold the top cover. Release them and lift the cover off. This gives access to the boards inside.
+Disconnect all power, including L/N, before opening the enclosure. Latches on both sides of the unit hold the top cover. Release them and lift the cover off. This gives access to the boards inside.
 
 ### 3.4 Power
 
@@ -110,10 +110,11 @@ Connect one supply only. The figures are in [1.1 Specifications](#11-specificati
 | 24 V DC | +V / 0V | 24 V DC nominal |
 | AC mains | L / N | 85–265 V AC, 47–63 Hz |
 
-| 24 V DC input | 230 V AC input |
-|:---:|:---:|
-| ![24V DC wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_24Vdc.png)<br>*Connect +V to positive (24 V DC), 0V to negative. Use only one power input at a time.* | ![230V AC wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_230Vac.png)<br>*Connect L to line (live), N to neutral. Include an external fuse on the L conductor.* |
-| Connect + to +V, − to 0V | Connect Live to L, Neutral to N |
+![Power wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_power.svg)
+
+*Connect +V to positive (24 V DC), 0V to negative. Connect L to line (live), N to neutral. Include an external fuse on the L conductor. Use only one power input at a time.*
+
+Connect + to +V, − to 0V. Connect Live to L, Neutral to N.
 
 The external fuse on L is an installation fuse. It is not a fuse on the board.
 
@@ -200,6 +201,8 @@ Wire one terminal group at a time. Terminal numbers are the positions on the cas
 
 ### 4.1 Terminal map
 
+![OpenTherm Gateway terminal map](https://www.home-master.eu/files/OpenthermGateway/Images/terminal_map.svg)
+
 <!-- hm:terminal-map:begin -->
 
 **Top row** (1 WIRE | OT)
@@ -281,7 +284,7 @@ The relay drive is not isolated from the module ground. Do not treat the coil ci
 
 | Relay output |
 |:---:|
-| ![Relay wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_RelayConnection.png)<br>*NC contact is closed when the relay is de-energised. The load is powered by default. Add an external fuse on the load circuit.* |
+| ![Relay wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_relay.svg)<br>*NC contact is closed when the relay is de-energised. The load is powered by default. Add an external fuse on the load circuit.* |
 | C and NC contacts only |
 
 ### 4.3 1-Wire sensors
@@ -292,7 +295,7 @@ Two 1-Wire buses accept DS18B20-compatible sensors. Bus 1 is D1, GPIO4. Bus 2 is
 
 | 1-Wire sensors |
 |:---:|
-| ![1-Wire wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_1WireConnection.png)<br>*Use daisy-chain topology only. Connect +5V, DATA (D1 or D2), and Gnd. Keep stubs ≤ 0.5 m.* |
+| ![1-Wire wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_1wire.svg)<br>*Use daisy-chain topology only. Connect +5V, DATA (D1 or D2), and Gnd. Keep stubs ≤ 0.5 m.* |
 | Daisy-chain only · stubs ≤ 0.5 m |
 
 - Maximum total bus length: **100 m** (DS18B20 with external power).
@@ -337,7 +340,7 @@ Keep the OpenTherm cable away from mains and from the relay conductors.
 
 | OpenTherm bus |
 |:---:|
-| ![OT wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_OTConnection.png)<br>*Connect OT+ and OT− to the boiler OpenTherm terminals.* |
+| ![OT wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_opentherm.svg)<br>*Connect OT+ and OT− to the boiler OpenTherm terminals.* |
 | Connect OT+ and OT− to the boiler |
 
 This gateway is an **OpenTherm master**. It works with a boiler that supports OpenTherm in slave mode. That is the standard setting on an OpenTherm boiler.
@@ -612,7 +615,9 @@ The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for seria
 
 ### A1. Pinout and mechanical drawing
 
-![Pinout](https://www.home-master.eu/files/OpenthermGateway/Images/pinout.png)
+![Pinout](https://www.home-master.eu/files/OpenthermGateway/Images/pinout.svg)
+
+![System block diagram](https://www.home-master.eu/files/OpenthermGateway/Images/block_diagram.svg)
 
 ![Opentherm Gateway mechanical drawing](https://www.home-master.eu/files/OpenthermGateway/Images/OTGWDimensions.png)
 

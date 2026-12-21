@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+  <text x="60" y="62" font-size="30" font-weight="600" fill="#0B1220">OpenTherm Gateway — OpenTherm bus</text>
+  <text x="60" y="90" font-size="15" fill="#5B667A">Top row, positions 5 and 6. Two wires to the boiler.</text>
+  <rect x="60" y="126" width="700" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="60" y="126" width="700" height="44" rx="10" fill="#0B5ED7"/>
+  <rect x="60" y="156" width="700" height="14" fill="#0B5ED7"/>
+  <text x="84" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Inside the gateway</text>
+  <rect x="800" y="126" width="340" height="430" rx="10" fill="#F5F6F8" stroke="#E6E8EE" stroke-width="2"/>
+  <rect x="800" y="126" width="340" height="44" rx="10" fill="#B42318"/>
+  <rect x="800" y="156" width="340" height="14" fill="#B42318"/>
+  <text x="824" y="156" font-size="16" font-weight="600" fill="#FFFFFF">Boiler</text>
+  <rect x="80" y="230" width="110" height="64" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="135" y="252" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">ESP32</text>
+  <text x="135" y="274" font-size="14" fill="#5B667A" text-anchor="middle">GPIO21 / GPIO26</text>
+  <rect x="214" y="214" width="100" height="48" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="264" y="228" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">PC817</text>
+  <text x="264" y="250" font-size="14" fill="#5B667A" text-anchor="middle">receive</text>
+  <rect x="214" y="286" width="100" height="48" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="264" y="300" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">PC817</text>
+  <text x="264" y="322" font-size="14" fill="#5B667A" text-anchor="middle">transmit</text>
+  <path d="M190 250 H214" fill="none" stroke="#5B667A" stroke-width="3"/>
+  <path d="M190 274 H214" fill="none" stroke="#5B667A" stroke-width="3"/>
+  <text x="202" y="206" font-size="14" fill="#5B667A" text-anchor="middle">GPIO21</text>
+  <text x="202" y="350" font-size="14" fill="#5B667A" text-anchor="middle">GPIO26</text>
+  <path d="M264 196 V500" fill="none" stroke="#5B667A" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="300" y="188" font-size="14" fill="#5B667A" text-anchor="middle">isolation</text>
+  <rect x="360" y="286" width="100" height="48" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="410" y="300" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">transistor</text>
+  <text x="410" y="322" font-size="14" fill="#5B667A" text-anchor="middle">bus current</text>
+  <rect x="490" y="230" width="110" height="64" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="545" y="252" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">BAV99S</text>
+  <text x="545" y="274" font-size="14" fill="#5B667A" text-anchor="middle">bridge</text>
+  <path d="M314 238 H490" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M314 310 H360" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M460 310 H520 V294" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <rect x="484" y="356" width="124" height="78" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="2"/>
+  <circle cx="518" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M513 380 H523" stroke="#5B667A" stroke-width="2"/>
+  <text x="518" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">O+</text>
+  <text x="518" y="430" font-size="14" fill="#5B667A" text-anchor="middle">5</text>
+  <circle cx="574" cy="380" r="9" fill="#F5F6F8" stroke="#5B667A" stroke-width="2"/>
+  <path d="M569 380 H579" stroke="#5B667A" stroke-width="2"/>
+  <text x="574" y="412" font-size="16" font-weight="600" fill="#0B1220" text-anchor="middle">O-</text>
+  <text x="574" y="430" font-size="14" fill="#5B667A" text-anchor="middle">6</text>
+  <path d="M520 294 H518 V356" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M570 294 H574 V356" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <rect x="860" y="200" width="220" height="64" rx="6" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="970" y="222" font-size="15" font-weight="600" fill="#0B1220" text-anchor="middle">Boiler</text>
+  <text x="970" y="244" font-size="14" fill="#5B667A" text-anchor="middle">OpenTherm</text>
+  <path d="M518 434 V460 H920 V264" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <path d="M574 434 V476 H1020 V264" fill="none" stroke="#0B5ED7" stroke-width="3"/>
+  <text x="860" y="300" font-size="14" fill="#0B5ED7" text-anchor="start" font-weight="600">terminal</text>
+  <text x="1080" y="300" font-size="14" fill="#0B5ED7" text-anchor="end" font-weight="600">terminal</text>
+  <text x="970" y="330" font-size="14" fill="#5B667A" text-anchor="middle">no polarity</text>
+  <text x="80" y="500" font-size="15" fill="#0B1220">Either wire may go to either boiler terminal.</text>
+  <text x="80" y="524" font-size="14" fill="#5B667A">The OpenTherm side has no connection to module ground.</text>
+  <rect x="60" y="540" width="1080" height="38" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="76" y="565" font-size="14" font-weight="600" fill="#B42318">Keep the OpenTherm cable away from mains and from the relay conductors.</text>
+  <rect x="60" y="590" width="1080" height="74" rx="8" fill="#FFFFFF" stroke="#C9CED8" stroke-width="2"/>
+  <text x="84" y="620" font-size="15" fill="#0B1220">The bus has no polarity. A diode bridge accepts either way round.</text>
+  <text x="84" y="644" font-size="14" fill="#5B667A">Two optocouplers isolate the OpenTherm side from the module. Terminals 5.08 mm pitch, 0.5–2.5 mm², 0.5 Nm.</text>
+  <text x="1140" y="700" font-size="14" fill="#5B667A" text-anchor="end">HomeMaster OpenTherm Gateway · wiring</text>
+</svg>

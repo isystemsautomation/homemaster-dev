@@ -56,7 +56,7 @@ Slots `02-listing-1`, `03-listing-2` and `04-listing-3` for modules that use `mp
 - `Images/mplisting2.png` → `images/03-listing-2.webp`
 - `Images/mplisting3.png` → `images/04-listing-3.webp`
 - `Images/OTGWDimensions.png` → `images/06-dimensions.webp`
-- `Images/OpenTherm_SystemBlock.png` → `images/07-block-diagram.webp`
+- `Images/block_diagram.svg` → `images/07-block-diagram.webp`
 
 ### ALM-173-R1
 - `Images/ALM_2000x2000.png` → `images/01-main.webp`
