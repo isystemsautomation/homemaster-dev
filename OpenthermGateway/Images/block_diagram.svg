@@ -103,12 +103,13 @@
   <text x="271" y="426" font-size="12" fill="#0B1220" text-anchor="middle">transistor</text>
   <path d="M136 421 H150" fill="none" stroke="#0B5ED7" stroke-width="2"/>
   <path d="M220 421 H232" fill="none" stroke="#0B5ED7" stroke-width="2"/>
-  <rect x="330" y="403" width="78" height="36" rx="5" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
-  <text x="369" y="426" font-size="12" fill="#0B1220" text-anchor="middle">PC817 ×2</text>
-  <path d="M310 421 H330" fill="none" stroke="#0B1220" stroke-width="2"/>
-  <path d="M369 396 V448" fill="none" stroke="#5B667A" stroke-width="2" stroke-dasharray="5 3"/>
+  <rect x="326" y="403" width="32" height="36" rx="4" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <rect x="370" y="403" width="32" height="36" rx="4" fill="#F5F6F8" stroke="#C9CED8" stroke-width="2"/>
+  <text x="364" y="392" font-size="12" fill="#0B1220" text-anchor="middle">PC817 ×2</text>
+  <path d="M310 421 H326" fill="none" stroke="#0B1220" stroke-width="2"/>
+  <path d="M364 403 V448" fill="none" stroke="#5B667A" stroke-width="2" stroke-dasharray="5 3"/>
   <text x="330" y="456" font-size="12" fill="#5B667A" text-anchor="start">isolation</text>
-  <path d="M408 421 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
+  <path d="M402 421 H500" fill="none" stroke="#5B667A" stroke-width="2"/>
   <text x="450" y="414" font-size="12" fill="#5B667A" text-anchor="middle">GPIO21 / 26</text>
   <rect x="1040" y="258" width="124" height="42" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
   <text x="1102" y="276" font-size="13" font-weight="600" fill="#0B1220" text-anchor="middle">C / NC</text>

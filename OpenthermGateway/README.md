@@ -8,7 +8,7 @@ The OpenTherm Gateway is a HomeMaster OpenTherm master for an OpenTherm-compatib
 
 **Part No.:** OTGW-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-OpenthermGateway Rev. C · 2026-12-21
+**Document:** UM-OpenthermGateway Rev. D · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [connect it to the boiler](#5-connect-it-to-the-boiler). The sections after those explain how to change what the gateway does. The [appendix](#appendix) is reference material.
 
