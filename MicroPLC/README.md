@@ -8,7 +8,7 @@ The MicroPLC is a HomeMaster controller with one relay, one digital input and on
 
 **Part No.:** MicroPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MicroPLC Rev. C · 2026-12-21
+**Document:** UM-MicroPLC Rev. D · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
@@ -110,7 +110,7 @@ Latches on both sides of the unit hold the top cover. Release them and lift the 
 
 Connect the 24 V DC nominal supply to **+V** and **0V**. The terminal map is in [4.1 Terminal map](#41-terminal-map). The supply figure is in [1.1 Specifications](#11-specifications).
 
-![Power input](https://www.home-master.eu/files/MicroPLC/Images/wiring_ps_dc.png)
+![Power input](https://www.home-master.eu/files/MicroPLC/Images/wiring_power.svg)
 
 *24 V DC to +V and 0V.*
 
@@ -180,7 +180,7 @@ Wire one terminal group at a time. Terminal numbers are the positions on the cas
 
 ### 4.1 Terminal map
 
-![MicroPLC pinout](https://www.home-master.eu/files/MicroPLC/Images/pinout.png)
+![MicroPLC terminal map](https://www.home-master.eu/files/MicroPLC/Images/terminal_map.svg)
 
 <!-- hm:terminal-map:begin -->
 
@@ -227,7 +227,7 @@ The front photograph shows one data terminal, marked **D**. The legend still rea
 
 The module has one digital input. Wire a dry contact between **I.1** and **GND**. The loop is wetted from the module's own rail. There is no galvanic barrier between the field and the module. The specification row states the receiver, the rail and the protection. Do not apply an external voltage to this input.
 
-![Digital input](https://www.home-master.eu/files/MicroPLC/Images/wiring_DI_2.png)
+![Digital input](https://www.home-master.eu/files/MicroPLC/Images/wiring_di.svg)
 
 *Dry contact between I.1 and GND.*
 
@@ -247,7 +247,7 @@ The relay exposes **C** and **NC** only. There is no NO terminal. When the relay
 
 The relay is not internally fused. The module limit is in [1.1 Specifications](#11-specifications).
 
-![Relay wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_relays1.png)
+![Relay wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_relay.svg)
 
 *Load switched through C and NC.*
 
@@ -255,7 +255,7 @@ The relay is not internally fused. The module limit is in [1.1 Specifications](#
 
 The module has one 1-Wire bus. Connect the sensor to **+5V**, **D** and **Gnd**. The factory YAML reads a Dallas temperature sensor on that bus.
 
-![1-Wire wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_1wire2.png)
+![1-Wire wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_1wire.svg)
 
 *1-Wire sensor on +5V, D and Gnd.*
 
@@ -275,7 +275,7 @@ The factory configuration exposes one temperature entity. A second sensor needs 
 
 The transceiver is MAX485CSA+T. It is half-duplex. The port is not galvanically isolated: the transceiver shares the logic ground. The factory UART is `uart_modbus`. TX is GPIO17. RX is GPIO16. The baud rate is 19200.
 
-![RS-485 wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_rs485_1.png)
+![RS-485 wiring](https://www.home-master.eu/files/MicroPLC/Images/wiring_rs485.svg)
 
 *A, B and COM to the next node.*
 
@@ -483,9 +483,9 @@ Reference material. The job is in the sections above.
 
 ### A1. Pinout and block diagram
 
-![MicroPLC pinout](https://www.home-master.eu/files/MicroPLC/Images/pinout.png)
+![MicroPLC pinout](https://www.home-master.eu/files/MicroPLC/Images/pinout.svg)
 
-![MicroPLC block diagram](https://www.home-master.eu/files/MicroPLC/Images/diagram.png)
+![MicroPLC block diagram](https://www.home-master.eu/files/MicroPLC/Images/block_diagram.svg)
 
 ### A2. GPIO map
 
