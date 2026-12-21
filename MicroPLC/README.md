@@ -8,7 +8,7 @@ The MicroPLC is a HomeMaster controller with one relay, one digital input and on
 
 **Part No.:** MicroPLC-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-MicroPLC Rev. D · 2026-12-21
+**Document:** UM-MicroPLC Rev. E · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [put modules on the bus](#5-put-modules-on-the-bus). The sections after those explain how to change what the controller does. The [appendix](#appendix) is reference material.
 
@@ -68,7 +68,7 @@ The table is the specification. The prose in this manual points here and does no
 
 > ⚠️ **Safety — read before installation:**
 > - Only qualified personnel may install this module.
-> - The supply is **24 V DC nominal**. There is no mains input. Do not connect mains to any terminal.
+> - The supply is **24 V DC nominal**. There is no mains supply input. Mains may reach the relay contact C / NC only, within the module limit.
 > - **Disconnect the supply before you change the wiring.**
 > - The relay output is **not internally fused**. Protect the load with an external fuse or breaker. The protection must not exceed the module limit in [1.1 Specifications](#11-specifications): **3 A @ 250 VAC**.
 > - Switch a load above that limit through an external contactor. Do the same for an inductive load and for a load with a high inrush current.
