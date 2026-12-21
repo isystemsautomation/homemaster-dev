@@ -1,141 +1,44 @@
-# HomeMaster OpenTherm Gateway
-
 <a href="https://devices.esphome.io/devices/homemaster-openthermgateway/"><img src="https://media.esphome.io/made-for-esphome/made-for-esphome-black-on-white.svg" alt="Made for ESPHome" height="28"></a>
 
-![Device](https://config.home-master.eu/OpenthermGateway/Images/opentherm.png)
+# OpenTherm Gateway — ESP32 OpenTherm boiler gateway
+
+The OpenTherm Gateway is a HomeMaster OpenTherm master for an OpenTherm-compatible boiler. ESPHome is pre-installed. The gateway runs the heating schedule and the weather-compensation curve. Home Assistant shows the boiler state and keeps the history.
+
+![Device](https://www.home-master.eu/files/OpenthermGateway/Images/opentherm.png)
 
 **Part No.:** OTGW-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-| Resource | Link |
-|---|---|
-| 🛒 Product page | [home-master.eu](https://www.home-master.eu/shop/opentherm-gateway-59) |
-| 📁 Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev) |
-| 📄 Datasheet (PDF) | [OpenTherm_Datasheet.pdf](https://config.home-master.eu/OpenthermGateway/Manuals/OpenTherm_Datasheet.pdf) |
-| 📄 UK PSTI statement (PDF) | [PSTI_OpenthermGateway.pdf](https://config.home-master.eu/OpenthermGateway/Manuals/PSTI_OpenthermGateway.pdf) |
-| ⚙️ Default Firmware (YAML) | [opentherm.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/OpenthermGateway/Firmware/opentherm.yaml) |
-| 📝 Changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
-| 🔧 Schematics | [Schematics/](https://github.com/isystemsautomation/homemaster-dev/tree/site/OpenthermGateway/Schematics) |
-| 🏠 Maker | [home-master.eu](https://www.home-master.eu/) |
+**Document:** UM-OpenthermGateway Rev. A · 2026-12-21
 
-## Contents
+Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [connect it to the boiler](#5-connect-it-to-the-boiler). The sections after those explain how to change what the gateway does. The [appendix](#appendix) is reference material.
 
-1. [Overview](#1-overview)
-2. [Quick Start](#2-quick-start)
-3. [Safety](#3-safety)
-4. [Hardware](#4-hardware)
-5. [Installation and Wiring](#5-installation-and-wiring)
-6. [Commissioning and Home Assistant](#6-commissioning-and-home-assistant)
-7. [Heating Control (firmware 1.3.0)](#7-heating-control-firmware-130)
-8. [Firmware Updates](#8-firmware-updates)
-9. [Troubleshooting](#9-troubleshooting)
-10. [Reference](#10-reference)
-11. [Support & Community](#11-support--community)
-12. [Compliance & Certifications](#12-compliance--certifications)
-13. [License](#13-license)
+## 1. What it is
 
-## 1. Overview
+The gateway is an OpenTherm master. It starts every OpenTherm exchange. The boiler must be an OpenTherm slave, which is the usual setting on an OpenTherm boiler. From firmware 1.3.0 the weekday and weekend schedule, and the weather-compensation curve, run on the device. The schedule keeps running when Home Assistant is offline. If no boiler is connected, the OpenTherm entities are unavailable. The relay and the two 1-Wire buses keep working.
 
-<a id="description"></a>
-### 1.1 Description
+The gateway also has a dry-contact relay and two 1-Wire buses. Terminal D1 can be a temperature bus, or an external contact that turns central heating and domestic hot water off while it is closed. The native Home Assistant API needs no MQTT broker and no register mapping. Improv can put the gateway on Wi-Fi over BLE or over USB. The supply is 24 V DC nominal, or 85–265 V AC at 47–63 Hz. Connect one input at a time. The compiled firmware images are GPL-3.0. The ESPHome YAML is MIT.
 
-The HomeMaster OpenTherm Gateway is an ESP32 **OpenTherm master** (not a Modbus slave) for OpenTherm®-compatible boilers. It exposes full boiler telemetry in Home Assistant via pre-installed ESPHome, and from firmware **1.3.0** it runs the heating schedule and the weather-compensation curve on the device itself. A dry-contact relay and two 1-Wire buses are included. Terminal D1 can be switched from a temperature sensor to an external contact that disables central heating and domestic hot water while it is closed.
+- OpenTherm master, not a Modbus slave. Boiler telemetry includes modulation, flame, temperatures and faults.
+- Heating schedule and weather compensation run on the device. A manual mode leaves the boiler setpoint alone.
+- One relay, C and NC only. Two 1-Wire buses. D1 can be an external dry contact.
+- ESPHome is pre-installed. The gateway runs without a cloud connection.
+- Hardware is CERN-OHL-W v2. See [A9. Open source and licensing](#a9-open-source-and-licensing).
 
-The device initiates all OpenTherm communication with the boiler (boiler must be OpenTherm slave — standard for OT-capable boilers). If no boiler is connected, OpenTherm entities are unavailable but the relay and 1-Wire functions continue to operate.
-
-This repository includes the full ESPHome configuration used on shipped devices (including vendor OTA update settings).
-
-<a id="key-advantages"></a>
-### 1.2 Key advantages
-
-- ESP32 **OpenTherm master** (not a Modbus slave) exposing full boiler telemetry — modulation, flame, temperatures, faults — in Home Assistant.
-- **Heating schedule and weather compensation run on the device.** Weekday and weekend comfort windows, a flow-temperature curve from the outside temperature, and a manual mode that leaves the boiler setpoint alone. The schedule keeps running with no Home Assistant connection.
-- Includes a dry-contact **relay** and **2× 1-Wire** buses. D1 can instead be an external dry contact.
-- **ESPHome pre-installed**; native Home Assistant API — no MQTT, no register mapping.
-- **Improv** Wi-Fi onboarding; runs local and offline.
-- Open hardware (**CERN-OHL-W v2**) and firmware (**MIT**) — no vendor lock-in.
-
-<a id="features"></a>
-### 1.3 Features
-
-- ESP32-WROOM-32U-N16 (16 MB flash)
-- OpenTherm interface (OT+ / OT-)
-- Relay output: 1 × SPDT relay (component), only **C and NC** terminals exposed externally — functionally **SPST-NC**. System limit: 3 A @ 250 VAC (resistive), 750 VA @ 250 VAC max, 90 W @ 30 VDC max. *Relay output is separated from the mains primary by reinforced insulation (serial numbers OTGW-R1-2618-xxxx: basic — see [Relay output](#56-relay-output)).*
-- Two 1-Wire buses. D1 can be switched to an external dry contact (see [External contact on D1](#74-external-contact-on-d1))
-- Power input options: 24 V DC or 85-265 V AC
-- USB Type-C
-- Wi-Fi 2.4 GHz (pre-certified radio module) and Bluetooth
-- Typical power consumption: **3 W**
-- ESPHome pre-installed
-- OTA updates (ESPHome + HTTP)
-- Improv provisioning
-- DIN-rail mounting
-- Modular architecture: MCU Board + Relay Board
-
-<a id="tested-boilers"></a>
-### 1.4 Boiler compatibility
-
-This gateway acts as an **OpenTherm master** and works with any boiler that supports OpenTherm in slave mode — which is the standard configuration on every OT-capable boiler.
-
-HomeMaster does not keep a list of individually tested boiler models; the brand notes below say what to expect.
-
-**OpenTherm support across brands — what to expect:**
-
-- **Best support:** Viessmann, Intergas, Atag — broad model coverage and complete OT command set.
-- **Works well:** Bosch, Buderus, Remeha, and most modern modulating gas boilers from major EU brands.
-- **Limited:** Worcester — very few models in their range expose OpenTherm.
-- **Not OpenTherm:** Vaillant boilers using the VR66 controller use proprietary eBus, not OT. Older Vaillant systems with VR65 do support OT.
-
-<a id="quick-start"></a>
-## 2. Quick Start
-
-1. Mount the device on 35 mm DIN rail inside a closed control cabinet.
-2. Connect ONE power input (24 V DC at +V/0V, OR 85–265 V AC at L/N).
-3. Wire OT+ and OT− to the boiler's OpenTherm terminals.
-4. Power on, open https://improv-wifi.com, and provision Wi-Fi via Bluetooth.
-5. Within **15 minutes** of power-on, open ESPHome Device Builder → click **Take control** to import the configuration and establish the API encryption key. Then add the device in Home Assistant (Settings → Devices & Services → ESPHome). See [Commissioning and Home Assistant](#6-commissioning-and-home-assistant).
-
-## 3. Safety
-
-<a id="electrical-and-safety-notes"></a>
-### 3.1 Electrical and safety notes
-
-> ⚠️ **Safety — read before installation:**
-> - **L / N terminals carry hazardous mains voltage.** Installation
->   by qualified personnel only.
-> - **Use only ONE power input at a time** (24 V DC or AC L/N).
->   Never connect multiple power inputs simultaneously.
-> - **Disconnect all power before wiring changes.**
-> - Relay output is **not internally fused** — always add an
->   external fuse or circuit breaker on the load circuit.
-> - Install inside a closed control cabinet only.
->   Protect all terminals from accidental contact.
-> - **24 V DC input** is SELV (Safety Extra-Low Voltage).
-> - The 24 V DC input is protected against reverse polarity
->   by a Schottky diode (STPS340U).
-> - Follow local electrical code and boiler manufacturer
->   OpenTherm wiring requirements.
-> - Units with serial numbers OTGW-R1-2618-xxxx only: the relay contacts (C/NC) and the L/N supply terminals are separated by basic insulation. Connect C/NC only to the same mains supply that feeds L/N, or to SELV/LPS circuits.
-
-Details in [Relay output](#56-relay-output).
-
-## 4. Hardware
-
-<a id="mechanical-and-environmental"></a>
-### 4.1 Specifications
+### 1.1 Specifications
 
 <!-- hm:specs:start -->
 | Specification | Details |
 |---|---|
 | Microcontroller | ESP32-WROOM-32U-N16 (dual-core) |
 | Power Input | 24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N) |
-| Document revision | DS-OpenthermGateway Rev. B · 2026-09 · Hardware V1.0 |
-| Relay outputs | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC per contact (module limit) |
+| Power consumption | 50 mA typical, 100 mA maximum @ 24 V DC (≈ 1.2 W typical, ≈ 2.4 W maximum) |
+| Document revision | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |
+| Relay outputs | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC per contact (module limit); 750 VA @ 250 VAC |
 | Temperature Inputs | 2 × 1-Wire (DS18B20 compatible) |
 | User Interface | 1 button, 4 LEDs (PWR, 1 user, 1 status, relay state) |
-| OpenTherm Interface | 1 × OpenTherm bus (OT+ / OT−) with optocoupler isolation |
-| Wi-Fi | Wi-Fi (ESP32) |
-| USB | USB-C (ESD protected, CC detection, data to ESP32) |
-| Typical Power Consumption | 3 W |
+| OpenTherm Interface | 1 × OpenTherm bus (OT+ / OT−) with optocoupler isolation, polarity-independent |
+| Wi-Fi | Wi-Fi (ESP32), external antenna on SMA; antenna supplied |
+| USB | USB-C (PRTR5V0U2X ESD protection; CC pins to sink resistors; CP2102N USB-to-UART; UMH3N auto-reset and boot) |
 | Operating temperature | 0 °C to +40 °C |
 | Storage temperature | −10 °C to +55 °C |
 | Relative humidity | 0–90 % RH, non-condensing |
@@ -155,29 +58,147 @@ Details in [Relay output](#56-relay-output).
 | Pack size | 140 × 96 × 95 mm (L × W × H) |
 <!-- hm:specs:end -->
 
-### 4.2 Mechanical drawing
+## 2. Before you wire
 
-![Opentherm Gateway mechanical drawing](https://config.home-master.eu/OpenthermGateway/Images/OTGWDimensions.png)
+> ⚠️ **Safety — read before installation:**
+> - **L / N terminals carry hazardous mains voltage.** Installation by qualified personnel only.
+> - **Use only ONE power input at a time** (24 V DC or AC L/N). Never connect both power inputs at once.
+> - **Disconnect all power before wiring changes.**
+> - The relay output is **not internally fused**. Always add an external fuse or circuit breaker on the load circuit.
+> - Install the gateway inside a closed control cabinet only. Protect every terminal from accidental contact.
+> - The **24 V DC input** is SELV (Safety Extra-Low Voltage).
+> - The 24 V DC input is protected against reverse polarity by a Schottky diode (STPS340U).
+> - Follow the local electrical code and the boiler maker's OpenTherm wiring requirements.
+> - Units with serial numbers OTGW-R1-2618-xxxx only: the relay contacts (C/NC) and the L/N supply terminals are separated by basic insulation. Connect C/NC only to the same mains supply that feeds L/N, or to SELV/LPS circuits.
 
-*Mechanical drawing: front and side view, dimensions in mm*
+The board has no fuse on L/N. The relay insulation by serial number is in [4.2 Relay output](#42-relay-output).
 
-<a id="pinout"></a>
-### 4.3 Pinout
+## 3. Mount it and bring it online
 
-![Pinout](https://config.home-master.eu/OpenthermGateway/Images/pinout.png)
+### 3.1 What you need
 
-<!-- hm:relay-nc:begin -->
-> ⚠️ **NC relay (reserve):** The onboard relay exposes **C and NC only** (no NO
-> terminal). When the device is unpowered or the relay is switched OFF, the NC
-> contact is **closed** and the load is **powered**. This channel is a
-> **reserve** for the installer — use it where equipment must switch **on** if
-> the panel loses power. Do not treat it as a normal failsafe-off output; use a
-> module with NO/SPDT contacts (e.g. DIO-430-R1) for pumps, valves and heaters
-> that must stay off when unpowered.
-<!-- hm:relay-nc:end -->
+**In the box:** the gateway, and the external Wi-Fi antenna. The antenna uses the SMA connector on the side. Nothing else is stated as supplied. There is no power supply and no DIN rail in the published packing list.
 
-<a id="terminal-reference"></a>
-### 4.4 Terminal reference
+You supply:
+
+- A 35 mm DIN rail inside a closed, ventilated control cabinet.
+- One supply: 24 V DC nominal on +V and 0V, or 85–265 V AC at 47–63 Hz on L and N.
+- A two-wire cable from OT+ and OT− to the boiler OpenTherm terminals.
+- A computer with Chrome or Edge, for Wi-Fi provisioning.
+- A USB-C cable, if you provision over serial.
+- Home Assistant on the same subnet, with ESPHome installed.
+
+The device and Home Assistant must be on the **same subnet**. Auto-discovery needs **mDNS**. On a VLAN, add an mDNS repeater, or give the device a static IP in its ESPHome YAML. The ESPHome API uses **TCP port 6053**. Do not block that port between the device and Home Assistant. Managed updates need outbound **HTTPS (port 443)** from the device to GitHub Pages.
+
+### 3.2 DIN rail mounting
+
+- Mount the gateway on a 35 mm DIN rail. It occupies 2 DIN modules (≈ 35.5 mm).
+- Install it only inside a ventilated control cabinet.
+- The cabinet must have a protective front plate over every terminal, and a door that closes.
+- Do not install it outdoors or anywhere it is exposed.
+
+### 3.3 Opening the enclosure
+
+The published drawing shows the closed enclosure. Installation does not require opening it. The sources for this pass do not describe the latches or the boards inside. Leave the enclosure closed.
+
+### 3.4 Power
+
+Connect one supply only. The figures are in [1.1 Specifications](#11-specifications). The terminals are in [4.1 Terminal map](#41-terminal-map).
+
+| Input | Terminals | Range |
+|---|---|---|
+| 24 V DC | +V / 0V | 24 V DC nominal |
+| AC mains | L / N | 85–265 V AC, 47–63 Hz |
+
+| 24 V DC input | 230 V AC input |
+|:---:|:---:|
+| ![24V DC wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_24Vdc.png)<br>*Connect +V to positive (24 V DC), 0V to negative. Use only one power input at a time.* | ![230V AC wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_230Vac.png)<br>*Connect L to line (live), N to neutral. Include an external fuse on the L conductor.* |
+| Connect + to +V, − to 0V | Connect Live to L, Neutral to N |
+
+The external fuse on L is an installation fuse. It is not a fuse on the board.
+
+USB-C is for programming and for serial provisioning. USB alone powers the logic, so you can program the gateway without 24 V and without mains. The 24 V DC input is SELV. See [2. Before you wire](#2-before-you-wire).
+
+<a id="6-commissioning-and-home-assistant"></a>
+### 3.5 Wi-Fi provisioning and adoption
+
+From firmware **1.1.0** the factory image has an encrypted native API and a timed provisioning window (EN 18031-1 / RED Art. 3(3)(d)). The published version is **1.3.0**. First you put the gateway on Wi-Fi. Then you adopt it. Adoption gives that unit its own API encryption key. The published factory binary carries no key. The binary is the same for every unit, and anyone can download it.
+
+Firmware **1.3.0** requires **ESPHome ≥ 2026.7.0** (`esphome.min_version`).
+
+#### 1. Wi-Fi provisioning
+
+The device supports **Improv Wi-Fi** at [improv-wifi.com](https://improv-wifi.com) in Chrome or Edge, over BLE or USB Serial.
+
+1. Power on the device.
+2. Open https://improv-wifi.com.
+3. Connect over USB or Bluetooth.
+4. Enter the Wi-Fi credentials.
+5. Wait for the connection.
+
+> **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial. This is a bug in the site's Improv SDK, not in the device. If it fails, use https://web.esphome.io in Chrome or Edge. Connect the device with a USB-C cable, choose **Connect**, select "CP2102N USB to UART Bridge Controller", then **Configure Wi-Fi**. Do not click Install.
+
+BLE Improv provisioning is open (`authorizer: none`) until the device connects to Wi-Fi the first time. Provision it in a private place. Do not leave an unprovisioned device powered on within BLE range of untrusted devices.
+
+If the Wi-Fi credentials change later, power-cycle the device to reopen the 15-minute window. Then provision again with Improv over BLE or USB.
+
+After Wi-Fi connects, the device appears in ESPHome Device Builder and in Home Assistant discovery. Adopt it as in the next two steps. Until then U.2 slow-blinks. That is expected from firmware 1.1.0.
+
+#### 2. Provisioning window (15 minutes)
+
+After power-on the device accepts initial configuration for **15 minutes**. When the window closes:
+
+- new native API clients are refused
+- BLE Improv stops accepting credentials
+
+**Power-cycle the device** to reopen the window for another 15 minutes. Serial provisioning over USB keeps working, because it needs physical access.
+
+#### 3. Take control / adoption
+
+![ESPHome Device Builder discovery with Take control](https://www.home-master.eu/files/OpenthermGateway/Images/take-control-discovery.png)
+
+The device appears in ESPHome Device Builder as `homemaster-opentherm-<mac>`, running `homemaster.opentherm_gateway`. The published firmware is 1.3.0. The adoption steps below apply from 1.1.0. Press **Take control** to import the full configuration. That step generates the **API encryption key** and the **OTA password** for this device.
+
+#### 4. Encryption key — save it
+
+![ESPHome Encryption Key dialog](https://www.home-master.eu/files/OpenthermGateway/Images/encryption-key-dialog.png)
+
+![Device info showing firmware 1.1.0 and Show encryption key](https://www.home-master.eu/files/OpenthermGateway/Images/device-info-firmware-1.1.0.png)
+
+Each device gets its own key at commissioning. Save it. You need it when you move the device to another Home Assistant instance, or when you add it again after removal. You can read it later under **Device info → Show encryption key**. The screenshot shows firmware 1.1.0. The published firmware is 1.3.0.
+
+Until Home Assistant connects with that key, U.2 keeps slow-blinking. Once Home Assistant is connected, U.2 goes out under normal conditions.
+
+### 3.6 Verify
+
+After Wi-Fi provisioning the device appears in the ESPHome Dashboard and in Home Assistant, under Settings → Devices & Services → ESPHome.
+
+Check all of the following:
+
+- **PWR** is on.
+- **U.2** is off after Home Assistant has connected with the encryption key. A slow blink means no API client yet.
+- The device is listed in Home Assistant.
+- A boiler that answers OpenTherm shows boiler entities. See [5. Connect it to the boiler](#5-connect-it-to-the-boiler).
+- The relay LED, marked **O.1**, follows the relay when you toggle **Relay** in Home Assistant.
+- A 1-Wire sensor on D2 shows a temperature. D1 does the same while **D1 External Contact** is off.
+
+Click **Take control** in ESPHome Device Builder before you rely on the imported configuration. That step creates the per-device API encryption key.
+
+#### Note on taking control
+
+After taking control, vendor-managed OTA updates stop unless you keep the `http_request`, `ota: platform: http_request` and `update` blocks from the original configuration.
+
+If you remove these blocks, update by ESPHome OTA or by USB.
+
+`import_full_config: true` in the `dashboard_import:` block overwrites local YAML edits on every dashboard import. After the first successful import, set it to `false`, or remove the `dashboard_import:` block, if you want to keep your changes.
+
+If a check fails, go to [7.1 Common issues](#71-common-issues).
+
+## 4. Wiring
+
+Wire one terminal group at a time. Terminal numbers are the positions on the case. The OpenTherm terminals are wired in [5. Connect it to the boiler](#5-connect-it-to-the-boiler).
+
+### 4.1 Terminal map
 
 <!-- hm:terminal-map:begin -->
 
@@ -219,276 +240,136 @@ Details in [Relay output](#56-relay-output).
 
 <!-- hm:terminal-map:end -->
 
-> The +5V terminal is an auxiliary output for powering 1-Wire sensors only.
-> Do not connect other loads to this terminal.
+The positions match the front label. Top row: Gnd, D1, D2, +5V, O+, O−. Bottom row: 0V, +V, L, N, C, NC.
 
-> **D1** is 1-Wire bus 1 in the factory configuration. **D1 External Contact** turns it into a dry contact to Gnd. **D2** stays a temperature input.
-
-<a id="gpio-map"></a>
-### 4.5 GPIO map
-
-All hardware-assigned GPIOs are listed below.
-Do not reassign reserved GPIOs in custom ESPHome YAML.
-
-| GPIO | Function | User-configurable |
-|---|---|---|
-| GPIO4 | 1-Wire Bus 1 (D1 terminal), or an external dry contact when **D1 External Contact** is on | No — reserved |
-| GPIO5 | 1-Wire Bus 2 (D2 terminal) — strapping pin, pulled HIGH via 10 kΩ at boot | No — reserved |
-| GPIO21 | OpenTherm IN (OT−) via optocoupler | No — reserved |
-| GPIO26 | OpenTherm OUT (OT+) via optocoupler | No — reserved |
-| GPIO25 | User LED U.1 | Yes — add to ESPHome YAML as output |
-| GPIO32 | Relay output | No — reserved |
-| GPIO33 | Status LED U.2 (inverted) — ESPHome status_led | No — reserved |
-| GPIO35 | Button input (inverted, input only) | No — reserved |
-
-<a id="led-and-button-behaviour"></a>
-### 4.6 LEDs and button
-
-#### LEDs
-
-The device has 4 LEDs on the front panel: **PWR**, **O.1**, **U.1**, **U.2**.
-O.1 reflects the relay output state. U.2 is the ESPHome status LED (GPIO33).
-U.1 is user-assignable via ESPHome YAML.
-
-| LED | Behaviour | Meaning |
-|---|---|---|
-| PWR | Solid ON | Device is powered |
-| O.1 | Solid ON | Relay is energised |
-| U.1 | Firmware-controlled | Configurable via ESPHome YAML |
-| U.2 | Off | Normal operation — no warning or error |
-| U.2 | Slow blink (~1 Hz) | Warning active. Warnings include Wi-Fi disruption and the native API being present with **no client connected** |
-| U.2 | Fast blink | Error found during setup |
-| U.2 | Blink pattern | OTA update in progress |
-
-> U.2 is the ESPHome `status_led` (GPIO33). Its patterns follow the ESPHome
-> `status_led` component (slow blink = warning, fast blink = setup error, off =
-> OK). U.1 is user-assignable via ESPHome YAML automations.
-> LED colours are not documented here — refer to the physical device or BOM.
-
-> **Firmware 1.1.0 and later:** the native API is encrypted. Until Home Assistant (or another
-> API client) connects with the device encryption key, there is no API client, so
-> **U.2 slow-blinks continuously from boot until the device is adopted**. On 1.0.7
-> the API was unencrypted and U.2 usually went dark soon after Wi-Fi came up. After
-> upgrading to 1.1.0, a slow-blinking U.2 means the device is waiting to be
-> commissioned — not that it has failed.
-
-#### Button (GPIO35)
-The physical button is exposed as a binary sensor in ESPHome (`button_1`).
-Default behaviour: read-only input — pressing it triggers the `button_1`
-binary sensor.
-You can add automations in ESPHome or Home Assistant to assign actions
-(e.g., restart device, toggle relay).
-
-## 5. Installation and Wiring
-
-<a id="installation"></a>
-### 5.1 DIN rail mounting
-- Mount on 35 mm DIN rail. The device occupies 2 DIN modules (≈ 35.5 mm width).
-- Install only inside a ventilated control cabinet.
-- The cabinet must include a protective front plate covering all terminals and a closing protective door.
-- Not suitable for outdoor or exposed installation.
-
-### 5.2 Terminal wiring
-- Terminal type: Fixed PCB screw terminals, 5.08 mm pitch.
+- Terminal type: fixed PCB screw terminals, 5.08 mm pitch.
 - Wire cross-section: 0.5–2.5 mm² (AWG 20–14), solid or stranded copper.
 - Use ferrules for stranded wire. Tightening torque: 0.5 Nm.
-- All wiring terminals must be protected against accidental contact by an insulating front plate, wiring duct, or terminal cover. **Exposed live terminals are not permitted.**
+- Protect every wiring terminal against accidental contact. Use an insulating front plate, a wiring duct or a terminal cover. **Exposed live terminals are not permitted.**
 
-<a id="cable-recommendations--shield-grounding"></a>
-### 5.3 Cable recommendations & shield grounding
+The +5V terminal supplies 1-Wire sensors only, at 50 mA maximum. Do not connect another load to it.
 
-#### General routing rules
-- Route low-level signal cables (1-Wire / OT) separately from mains, relay output, contactors, and power wiring.
-- If crossing power cables is unavoidable, cross at 90°.
-- Keep cable runs as short as practical; avoid long parallel runs next to high-current conductors.
+**D1** is 1-Wire bus 1 in the factory configuration. **D1 External Contact** turns it into a dry contact to Gnd. **D2** stays a temperature input.
 
-#### OpenTherm cable
-- Construction: twisted pair.
-- Overall shield recommended in cabinets or high-EMI environments.
-- Conductor: 0.5–2.5 mm², stranded copper — the terminal range.
+### 4.2 Relay output
 
-#### 1-Wire cable
-- Recommended: shielded 3-core (+5V / DATA / GND).
-- High-EMI or long runs: shielded pairs with an overall shield.
-- Topology: **daisy-chain (bus) only** — star wiring is not supported.
-- Keep sensor stubs ≤ 0.5 m.
-- Maximum total bus length: **100 m** (standard DS18B20 with external power).
-- Maximum recommended sensors per bus: **10** (with correct topology).
-
-#### Shield grounding
-- Bond cable shields to cabinet PE/EMC ground at the controller side only (single-end bonding).
-- Do not connect shields directly to signal terminals (1-Wire / OT).
-- If both ends are in equipotential-bonded cabinets, both-end bonding is permitted using proper 360° clamps.
-
-<a id="wiring"></a>
-### 5.4 Power input
-
-| Input | Terminals | Range |
-|---|---|---|
-| 24 V DC | +V / 0V | 24 V DC nominal |
-| AC Mains | L / N | 85–265 V AC |
-
-| 24 V DC Input | 230 V AC Input |
-|:---:|:---:|
-| ![24V DC wiring](https://config.home-master.eu/OpenthermGateway/Images/OpenTherm_24Vdc.png)<br>*Connect +V to positive (24 V DC), 0V to negative. Use only one power input at a time.* | ![230V AC wiring](https://config.home-master.eu/OpenthermGateway/Images/OpenTherm_230Vac.png)<br>*Connect L to line (live), N to neutral. Include external fuse on the L conductor.* |
-| Connect + to V+, − to 0V | Connect Live to L, Neutral to N |
-
-### 5.5 OpenTherm bus
-Connect OT+ and OT− between the gateway and the boiler OpenTherm interface.
-Keep OT wiring separated from mains and relay output conductors.
-
-### 5.6 Relay output
+<!-- hm:relay-nc:begin -->
+> ⚠️ **NC relay (reserve):** The onboard relay exposes **C and NC only** (no NO
+> terminal). When the device is unpowered or the relay is switched OFF, the NC
+> contact is **closed** and the load is **powered**. This channel is a
+> **reserve** for the installer — use it where equipment must switch **on** if
+> the panel loses power. Do not treat it as a normal failsafe-off output; use a
+> module with NO/SPDT contacts (e.g. DIO-430-R1) for pumps, valves and heaters
+> that must stay off when unpowered.
+<!-- hm:relay-nc:end -->
 
 The relay output (C, NC) is separated from the mains primary (L/N) by reinforced insulation on units with serial numbers **OTGW-R1-2627-xxxx and later**.
 
 > ⚠ **Serial numbers OTGW-R1-2618-xxxx (first production batch, 10 units) — use restriction:**
 > On these units the insulation between L/N and the relay output is basic. Connect the relay output (C, NC) only to:
-> - the **same mains supply** circuit as the L/N input of this device, OR
-> - a **SELV** (Safety Extra-Low Voltage) circuit, OR
+> - the **same mains supply** circuit as the L/N input of this device, or
+> - a **SELV** (Safety Extra-Low Voltage) circuit, or
 > - a **Limited Power Source (LPS)** circuit per EN 62368-1.
 >
 > A different mains phase, an isolated mains source or a higher voltage class is **not permitted** on these units.
 
-The relay output is a 1 × SPDT relay (component), but only **C and NC** terminals are exposed externally — functionally **SPST-NC**.
-System load limits: **3 A @ 250 VAC** (resistive) · **750 VA @ 250 VAC** max · **90 W @ 30 VDC** max.
+The relay is an SPDT part. Only **C and NC** are brought out, so the contact is **SPST-NC**. The module limit is **3 A @ 250 VAC** per contact, and **750 VA @ 250 VAC**. The 750 VA figure is 3 A × 250 VAC.
 
-> ⚠️ The relay output is **not internally fused**. Always add an external fuse or circuit breaker. Use an external contactor for loads above 3 A or for inductive / high-inrush loads.
+The relay drive is not isolated from the module ground. Do not treat the coil circuit as a barrier. Contact-to-mains insulation is the serial-number rule above.
 
-### 5.7 1-Wire sensors
-⚠️ **One sensor per bus by default.** The shipped configuration does not pin sensor addresses. With multiple sensors on the same 1-Wire bus, ESPHome reads the first sensor it discovers — assignment is non-deterministic across reboots. For multiple sensors per bus, set explicit `address:` values in YAML (visible in ESPHome logs at boot).
+> ⚠️ The relay output is **not internally fused**. Always add an external fuse or circuit breaker. Use an external contactor for a load above 3 A, and for an inductive load or a load with high inrush.
 
-Two independent 1-Wire channels support DS18B20-compatible temperature sensors.
+| Relay output |
+|:---:|
+| ![Relay wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_RelayConnection.png)<br>*NC contact is closed when the relay is de-energised. The load is powered by default. Add an external fuse on the load circuit.* |
+| C and NC contacts only |
 
-| OpenTherm Bus | Relay Output | 1-Wire Sensors |
-|:---:|:---:|:---:|
-| ![OT wiring](https://config.home-master.eu/OpenthermGateway/Images/OpenTherm_OTConnection.png)<br>*Connect OT+ and OT− to the boiler OpenTherm terminals.* | ![Relay wiring](https://config.home-master.eu/OpenthermGateway/Images/OpenTherm_RelayConnection.png)<br>*NC contact is closed when relay is de-energised — load is powered by default. Add external fuse on the load circuit.* | ![1-Wire wiring](https://config.home-master.eu/OpenthermGateway/Images/OpenTherm_1WireConnection.png)<br>*Use daisy-chain topology only. Connect +5V, DATA (D1 or D2), and Gnd. Keep stubs ≤ 0.5 m.* |
-| Connect OT+ and OT− to boiler | C and NC contacts only | Daisy-chain only · stubs ≤ 0.5 m |
+### 4.3 1-Wire sensors
 
-#### 1-Wire bus notes
+**One sensor per bus by default.** The shipped configuration does not pin sensor addresses. With more than one sensor on the same bus, ESPHome reads the first sensor it finds. The choice can change across reboots. For more than one sensor on a bus, set an explicit `address:` in YAML. The address is in the ESPHome log at boot.
+
+Two 1-Wire buses accept DS18B20-compatible sensors. Bus 1 is D1, GPIO4. Bus 2 is D2, GPIO5.
+
+| 1-Wire sensors |
+|:---:|
+| ![1-Wire wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_1WireConnection.png)<br>*Use daisy-chain topology only. Connect +5V, DATA (D1 or D2), and Gnd. Keep stubs ≤ 0.5 m.* |
+| Daisy-chain only · stubs ≤ 0.5 m |
 
 - Maximum total bus length: **100 m** (DS18B20 with external power).
-- Maximum recommended sensors per bus: **10**
-  (with correct topology).
-- For multiple sensors on one bus: assign explicit `address` values
-  via ESPHome YAML. Addresses are visible in ESPHome logs at boot.
-  See [ESPHome Dallas Temperature docs](https://esphome.io/components/sensor/dallas_temp.html).
-- **D1 as a contact.** With **D1 External Contact** on, D1 is no longer a temperature bus. Wire a dry contact between D1 and Gnd. The board already pulls D1 up with 2.2 kΩ to +5 V; do not add another pull-up. D2 stays a temperature input. GPIO5 (D2) is a strapping pin and must not be used as a contact. Behaviour: [External contact on D1](#74-external-contact-on-d1).
+- Maximum recommended sensors per bus: **10**, with the correct topology.
+- For several sensors on one bus, assign an explicit `address` in ESPHome YAML. See [ESPHome Dallas Temperature docs](https://esphome.io/components/sensor/dallas_temp.html).
+- **D1 as a contact.** With **D1 External Contact** on, D1 is no longer a temperature bus. Wire a dry contact between D1 and Gnd. The board already pulls D1 up with 2.2 kΩ to +5 V. Do not add another pull-up. D2 stays a temperature input. GPIO5 (D2) is a strapping pin and must not be used as a contact. Behaviour: [External contact on D1](#67-external-contact-on-d1).
 
-## 6. Commissioning and Home Assistant
+### 4.4 Cable routing and shields
 
-<a id="network-requirements"></a>
-### 6.1 Network requirements
+#### General routing rules
 
-- Device and Home Assistant must be on the **same subnet**.
-- **mDNS** must be functional on the network for auto-discovery.
-  In VLAN setups, configure an mDNS repeater or use a static IP
-  assigned via ESPHome YAML.
-- ESPHome API uses **TCP port 6053**. Ensure this port is not blocked
-  by firewall rules between the device and Home Assistant.
-- Vendor-managed OTA updates require outbound **HTTPS (port 443)**
-  access to GitHub Pages from the device.
+- Route 1-Wire and OpenTherm cables away from mains, the relay output, contactors and power wiring.
+- If a signal cable must cross a power cable, cross at 90°.
+- Keep cable runs as short as practical. Do not run a signal cable parallel to a high-current conductor.
 
-<a id="commissioning-firmware-110"></a>
-### 6.2 How commissioning works (firmware 1.1.0 and later)
+#### OpenTherm cable
 
-From firmware **1.1.0** the factory image ships with an encrypted native API and a
-timed provisioning window (EN 18031-1 / RED Art. 3(3)(d)). Commissioning has two
-stages: put the device on Wi-Fi, then adopt it so each unit gets its own API
-encryption key. No key is baked into the published factory binary — that binary is
-identical for every unit and downloadable by anyone, so a baked-in key would be
-public.
+- Use twisted-pair cable.
+- An overall shield is recommended in a cabinet, and where interference is high.
+- Conductor size follows the terminal range: 0.5–2.5 mm², stranded copper.
 
-<a id="first-boot--wi-fi-setup"></a>
-### 6.3 Wi-Fi provisioning with Improv
+#### 1-Wire cable
 
-The device supports **Improv Wi-Fi** via [improv-wifi.com](https://improv-wifi.com) in Chrome or Edge, over BLE or USB Serial. This is the primary setup method.
+- Use shielded 3-core cable (+5V / DATA / GND).
+- For a long run, or where interference is high, use shielded pairs with an overall shield.
+- Wire the sensors as a **daisy chain**. Star wiring is not supported.
+- Keep every sensor stub at 0.5 m or shorter.
+- Maximum total bus length: **100 m**.
+- Maximum recommended sensors per bus: **10**.
 
-1. Power on the device
-2. Open https://improv-wifi.com
-3. Connect via USB or Bluetooth
-4. Enter Wi-Fi credentials
-5. Wait for connection
+#### Shield grounding
 
-> **Known issue (Nov 2026):** improv-wifi.com may not open the Wi-Fi setup dialog over USB Serial — a bug in the site's Improv SDK, not in the device. If it doesn't work, use https://web.esphome.io in Chrome or Edge: connect the device with a USB-C cable → **Connect** → select "CP2102N USB to UART Bridge Controller" → **Configure Wi-Fi**. Do not click Install.
+- Bond each cable shield to the cabinet PE/EMC ground at the gateway end only.
+- Do not connect a shield to a signal terminal (1-Wire or OpenTherm).
+- If both ends are in cabinets with equipotential bonding, you may bond the shield at both ends. Use a 360° clamp.
 
-ℹ️ BLE Improv provisioning is open (`authorizer: none`) until the device successfully connects to Wi-Fi the first time. Provision in a private location and avoid leaving an un-provisioned device powered on within BLE range of untrusted devices.
+## 5. Connect it to the boiler
 
-If Wi-Fi credentials change later, power-cycle the device to reopen the 15-minute provisioning window, then provision again with Improv over BLE or USB.
+Connect **OT+** and **OT−** to the boiler OpenTherm terminals. The two wires have no polarity. A diode bridge on the gateway accepts either way round. Two optocouplers isolate the OpenTherm side from the module ground. The OpenTherm side has no connection to module GND.
 
-After Wi-Fi connects, the device appears in ESPHome Device Builder / Home Assistant discovery. Complete adoption as described in [Take control / adoption](#66-take-control--adoption) and [Encryption key](#67-encryption-key--save-it). Until that is done, U.2 slow-blinks — expected from 1.1.0.
+Keep the OpenTherm cable away from mains and from the relay conductors.
 
-<a id="usb-serial-driver--port-access"></a>
-### 6.4 USB serial driver & port access
+| OpenTherm bus |
+|:---:|
+| ![OT wiring](https://www.home-master.eu/files/OpenthermGateway/Images/OpenTherm_OTConnection.png)<br>*Connect OT+ and OT− to the boiler OpenTherm terminals.* |
+| Connect OT+ and OT− to the boiler |
 
-The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
+This gateway is an **OpenTherm master**. It works with a boiler that supports OpenTherm in slave mode. That is the standard setting on an OpenTherm boiler.
 
-- **Windows** — The CP210x driver installs automatically via **Windows Update** on first connect. The port appears as `COMx` in Device Manager.
-- **macOS** — Install the **Silicon Labs CP210x VCP driver**, then **enable its system extension**: on **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**; on older macOS, use **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if prompted.
-- **Linux** — Support is **in-kernel** (`cp210x`). Add your user to the **`dialout`** group (`sudo usermod -aG dialout $USER`), then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
+HomeMaster does not keep a list of tested boiler models. The notes below say what to expect.
 
-**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
+- **Best support:** Viessmann, Intergas, Atag. Broad model coverage and a complete OpenTherm command set.
+- **Works well:** Bosch, Buderus, Remeha, and most modern modulating gas boilers from major EU brands.
+- **Limited:** Worcester. Very few models in that range expose OpenTherm.
+- **Not OpenTherm:** Vaillant boilers that use the VR66 controller use eBus, not OpenTherm. Older Vaillant systems with VR65 do support OpenTherm.
 
-### 6.5 Provisioning window (15 minutes)
+To check the link, look at the boiler entities in Home Assistant. With a working OpenTherm link they show values. With no boiler, the OpenTherm entities are unavailable. The relay and the 1-Wire sensors are unaffected. In the ESPHome log, `[opentherm] Received response` means the boiler answered. `[opentherm] Timeout` means no answer. Check the wiring and that OpenTherm is enabled in the boiler menu.
 
-After power-on the device accepts initial configuration for **15 minutes**. When the
-window closes:
+## 6. Change what it does
 
-- new native API clients are refused
-- BLE Improv stops accepting credentials
+Edit your own copy of the configuration, after **Take control**. Until then the gateway runs the factory YAML. The heating schedule and the weather curve are part of that factory configuration from firmware 1.3.0.
 
-**Power-cycle the device** to reopen the window for another 15 minutes. Serial
-provisioning over USB continues to work regardless, because it requires physical
-access.
+### 6.1 How it leaves the factory
 
-### 6.6 Take control / adoption
+The factory YAML configures the OpenTherm master, the relay, the button, the status LED, two 1-Wire buses, the heating schedule and the weather curve. **D1 External Contact** is off, so D1 is 1-Wire bus 1. **Heating Automatic** and **Weather Compensation** are on. The comfort window and the curve defaults are in the sections below.
 
-![ESPHome Device Builder discovery with Take control](https://config.home-master.eu/OpenthermGateway/Images/take-control-discovery.png)
+### 6.2 Where the configuration lives
 
-The device appears in ESPHome Device Builder as `homemaster-opentherm-<mac>`
-running `homemaster.opentherm_gateway` (1.1.0 or later). Press **Take control** to import the
-full configuration into your dashboard. That step generates the **API encryption
-key** and **OTA password** for this device.
+The configuration that ships on the device is published beside the firmware: [opentherm.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/site/OpenthermGateway/Firmware/opentherm.yaml). Do not edit that file. Take a copy into your ESPHome dashboard and edit the copy. The full text is in [A5. Default firmware configuration](#a5-default-firmware-configuration).
 
-### 6.7 Encryption key — save it
+### 6.3 Clock, schedule, weather compensation and the contact on D1
 
-![ESPHome Encryption Key dialog](https://config.home-master.eu/OpenthermGateway/Images/encryption-key-dialog.png)
-
-![Device info showing firmware 1.1.0 and Show encryption key](https://config.home-master.eu/OpenthermGateway/Images/device-info-firmware-1.1.0.png)
-
-Each device gets its own key at commissioning. Save it — you need it when moving
-the device to another Home Assistant instance or re-adding it after removal. You
-can retrieve it later from **Device info → Show encryption key**.
-
-Until Home Assistant connects with that key, U.2 keeps slow-blinking (no API
-client). Once HA is connected, U.2 goes out under normal conditions.
-
-<a id="home-assistant-integration"></a>
-### 6.8 Home Assistant integration
-
-After Wi-Fi provisioning, the device appears automatically in:
-- **ESPHome Dashboard** — for configuration and logs
-- **Home Assistant** — under Settings → Devices & Services → ESPHome
-
-Click **Take control** in ESPHome Device Builder to import the full configuration, establish the per-device API encryption key, and manage firmware yourself (see [6.6](#66-take-control--adoption)).
-
-#### ⚠️ Note on taking control
-After taking control, vendor-managed OTA updates stop working
-unless you keep the `http_request`, `ota: platform: http_request`,
-and `update` blocks from the original configuration in your YAML.
-
-If you remove these blocks, update via ESPHome OTA or USB instead.
-
-⚠️ `import_full_config: true` in the `dashboard_import:` block will overwrite any local edits to your YAML on every dashboard import. After your first successful import, set it to `false` (or remove the `dashboard_import:` block entirely) if you want to keep custom changes.
-
-#### ESPHome compatibility
-- Minimum ESPHome version for firmware **1.1.0** and **1.3.0**: **2026.7.0** (`esphome.min_version`)
-
-<a id="heating-control"></a>
-## 7. Heating Control (firmware 1.3.0)
 
 From firmware **1.3.0** the gateway writes the central-heating flow setpoint itself. The loop starts 20 seconds after boot and then runs every 30 seconds. Domestic hot water is not part of the schedule. A closed external contact is the only thing that turns DHW off.
 
-### 7.1 Clock
+<a id="clock"></a>
+### 6.4 Clock
 
 Home Assistant supplies the **UTC clock** while an API client is connected. The device asks every 15 minutes and sets its clock from the instant Home Assistant returns. **SNTP** is the clock when Home Assistant is absent; that needs outbound NTP (UDP port 123).
 
@@ -503,11 +384,11 @@ Home Assistant does **not** set the time zone. ESPHome applies a zone from Home 
 
 If neither clock is valid yet, the gateway stays inside the comfort window. An unknown time does not turn the heating off.
 
-![UTC Offset and Summer Time in Home Assistant](https://config.home-master.eu/OpenthermGateway/Images/ha-time-zone.png)
+![UTC Offset and Summer Time in Home Assistant](https://www.home-master.eu/files/OpenthermGateway/Images/ha-time-zone.png)
 
 *UTC Offset 2.0 h and Summer Time set to Europe. Home Assistant does not replace these.*
 
-### 7.2 Schedule
+### 6.5 Schedule
 
 Monday to Friday use the weekday window. Saturday and Sunday use the weekend window. A window that starts later than it ends runs through midnight. **Comfort Window** is on inside the window.
 
@@ -522,21 +403,21 @@ Inside the window, with **Weather Compensation** on and an outside temperature a
 
 Outside the window the flow is **Eco Flow Setpoint** (default 35 °C) and central heating stays enabled. The schedule changes the setpoint. It does not switch the boiler off.
 
-![Outside the comfort window: CH on, setpoint 35 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-gateway-overview.png)
+![Outside the comfort window: CH on, setpoint 35 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-gateway-overview.png)
 
 *Outside the comfort window the flow setpoint is the eco value, 35 °C, and central heating stays on.*
 
-![Comfort window on, fixed flow setpoint 55 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-comfort-window.png)
+![Comfort window on, fixed flow setpoint 55 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-comfort-window.png)
 
 *Inside the comfort window, with no outside temperature, the flow setpoint is the fixed value, 55 °C.*
 
 **Heating Automatic** off: the gateway stops writing **Boiler CH Setpoint** and stops turning **Boiler CH Enable** on. Set both by hand. A closed external contact still forces them off.
 
-![Heating Automatic off, setpoint held at 40 °C, CH off](https://config.home-master.eu/OpenthermGateway/Images/ha-manual-setpoint.png)
+![Heating Automatic off, setpoint held at 40 °C, CH off](https://www.home-master.eu/files/OpenthermGateway/Images/ha-manual-setpoint.png)
 
 *Heating Automatic off: the setpoint stays at 40 °C and central heating stays off.*
 
-### 7.3 Weather compensation
+### 6.6 Weather compensation
 
 **Weather Compensation** is on by default. The curve is a straight line between two points, then clamped to 20–80 °C and to **Boiler Max CH Setpoint** when that value is known (default 80 °C).
 
@@ -557,30 +438,30 @@ The other options are **Boiler**, **1-Wire Bus 1**, **1-Wire Bus 2** and **Home 
 
 **Outside Temperature In Use** is the value the curve is using. **Flow Setpoint By Curve** is the curve result, before the schedule substitutes the eco setpoint.
 
-![Outside temperature 0 °C from Home Assistant, curve flow 50 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-outside-ha.png)
+![Outside temperature 0 °C from Home Assistant, curve flow 50 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-outside-ha.png)
 
 *Outside temperature 0 °C written from Home Assistant. The curve sets the flow to 50 °C.*
 
-![Outside temperature from 1-Wire bus 2, curve flow 35 °C](https://config.home-master.eu/OpenthermGateway/Images/ha-outside-1wire.png)
+![Outside temperature from 1-Wire bus 2, curve flow 35 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-outside-1wire.png)
 
 *Outside temperature from 1-Wire bus 2. At the warm end of the curve the flow is 35 °C.*
 
 <a id="external-contact-on-d1"></a>
-### 7.4 External contact on D1
+### 6.7 External contact on D1
 
 **D1 External Contact** is off by default, so D1 is 1-Wire bus 1. Turning it on stores the mode and reboots the device. D1 is then a dry contact to ground.
 
-Wire the contact between D1 and Gnd (see [1-Wire bus notes](#57-1-wire-sensors)). Closed is ground. The board already has a 2.2 kΩ pull-up to +5 V. D2 is unchanged.
+Wire the contact between D1 and Gnd (see [1-Wire bus notes](#43-1-wire-sensors)). Closed is ground. The board already has a 2.2 kΩ pull-up to +5 V. D2 is unchanged.
 
 **External Contact** reports the filtered state. It is unknown while D1 is a 1-Wire input. The filter is 5 seconds in each direction; a bounce restarts the timer.
 
-![D1 external contact enabled and open, CH and DHW on](https://config.home-master.eu/OpenthermGateway/Images/ha-contact-open.png)
+![D1 external contact enabled and open, CH and DHW on](https://www.home-master.eu/files/OpenthermGateway/Images/ha-contact-open.png)
 
 *D1 External Contact on and the contact open. Central heating and domestic hot water stay on.*
 
 Closed: **Boiler CH Enable** and **Boiler DHW Enable** are turned off. If the contact is already closed at boot, that happens immediately, before the 5 second filter. Turning either enable back on while the contact is closed turns it off again. This runs on the device, with or without Wi-Fi and Home Assistant.
 
-![External contact closed, CH and DHW off](https://config.home-master.eu/OpenthermGateway/Images/ha-contact-closed.png)
+![External contact closed, CH and DHW off](https://www.home-master.eu/files/OpenthermGateway/Images/ha-contact-closed.png)
 
 *External contact closed. Central heating and domestic hot water are off.*
 
@@ -588,34 +469,30 @@ Open again: domestic hot water is turned back on if it was off. Central heating 
 
 1-Wire bus 1 is not read while contact mode is on.
 
-<a id="device-behaviour-reference"></a>
-### 7.5 Device behaviour reference
 
-| Condition | CH Enable | DHW Enable | CH setpoint | Relay | OT Bus |
-|---|---|---|---|---|---|
-| Heating Automatic on, contact open, inside the window | Turned on | Unchanged | Curve, or Fixed Flow Setpoint | Controlled by HA | Active polling |
-| Heating Automatic on, contact open, outside the window | Turned on | Unchanged | Eco Flow Setpoint | Controlled by HA | Active polling |
-| Heating Automatic off, contact open | Left as set | Unchanged | Left as set | Controlled by HA | Active polling |
-| External contact closed | Forced off | Forced off | Not written | Controlled by HA | Active polling |
-| Wi-Fi lost | Schedule continues | Schedule continues | Schedule continues | Holds last state | Continues polling |
-| HA disconnected | Schedule continues; clock falls back to SNTP | Schedule continues | Schedule continues | Holds last state | Continues polling |
-| ESP reboot | Restores ON, then the contact or the schedule may change it | Restores ON; a closed contact turns it off | Restored, then the schedule may write it | Restores OFF (NC closes) | Restarts polling |
-| OT communication failure | As above | As above | As above | Unchanged | Retries |
-| No boiler connected to OT | CH/DHW entities unavailable | CH/DHW entities unavailable | Unavailable | Unaffected | No response |
+### 6.8 Front-panel button and user LED
 
-> ⚠️ After reboot CH Enable and DHW Enable restore to ON
-> (`restore_mode: RESTORE_DEFAULT_ON`). The relay restores to OFF —
-> NC contact closes and the load is powered.
-> A closed external contact turns CH and DHW back off before the first
-> OpenTherm frame. Verify the relay behaviour is safe for your installation
-> before deploying.
+The button is GPIO35, inverted, and input only. It is the binary sensor `button_1`. A press sets that sensor. You can add an automation in ESPHome or in Home Assistant.
+
+U.1 is GPIO25. The factory YAML does not drive it. Add it as an output if you want the LED.
+
+The status LED and the relay LED are not user outputs. See [7.2 What it does when](#72-what-it-does-when).
+
+### 6.9 Backup, and getting back to a known state
+
+Keep a copy of the YAML you adopted, and of the API encryption key. There is no factory-reset button in the factory YAML. To return to the published configuration, adopt the device again, or flash it over USB. See [7.3 Recovery — USB flashing](#73-recovery--usb-flashing).
+
+### 6.10 Installing your own firmware
+
+After Take control, build and upload from ESPHome, over the network or over USB-C. The board resets itself for the upload. You do not need a BOOT or RESET sequence. The USB bridge is a CP2102N. The auto-reset circuit drives EN and GPIO0.
 
 <a id="firmware-updates"></a>
-## 8. Firmware Updates
+### 6.11 Firmware updates
+
 
 The device supports two firmware update methods:
 
-### 8.1 ESPHome updates (user-controlled)
+#### ESPHome updates (user-controlled)
 
 After taking control in ESPHome Dashboard, firmware can be updated manually:
 
@@ -626,9 +503,9 @@ After taking control in ESPHome Dashboard, firmware can be updated manually:
 > **Upgrading 1.0.7 → 1.1.0:** commissioning changes. After the update, U.2
 > slow-blinks until the API encryption key is established and Home Assistant
 > reconnects. Complete **Take control** / re-add the device with the new key as
-> in [Commissioning and Home Assistant](#6-commissioning-and-home-assistant).
+> in [Wi-Fi provisioning and adoption](#35-wi-fi-provisioning-and-adoption).
 
-### 8.2 Managed updates (HTTP)
+#### Managed updates (HTTP)
 
 The device also supports vendor-provided firmware updates.
 
@@ -650,11 +527,14 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 > failed OTA — connect via USB and reflash to recover.
 
 <a id="troubleshooting"></a>
-## 9. Troubleshooting
+
+## 7. If it does not work
+
+### 7.1 Common issues
 
 | Symptom | Checks | Action |
 |---|---|---|
-| Device not in HA or ESPHome Dashboard | PWR LED solid ON? U.2 slow-blinking? Same subnet as HA? Within 15 min of power-on? | Wait for Wi-Fi. Slow-blink U.2 usually means no API client yet — finish [commissioning](#6-commissioning-and-home-assistant). If Wi-Fi itself failed, power-cycle to reopen the 15-minute provisioning window and re-run Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com). If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
+| Device not in HA or ESPHome Dashboard | PWR LED solid ON? U.2 slow-blinking? Same subnet as HA? Within 15 min of power-on? | Wait for Wi-Fi. Slow-blink U.2 usually means no API client yet — finish [commissioning](#35-wi-fi-provisioning-and-adoption). If Wi-Fi itself failed, power-cycle to reopen the 15-minute provisioning window and re-run Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com). If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
 | U.2 slow-blinks after flashing 1.1.0 or later, device otherwise works | Has the device been adopted in Home Assistant or ESPHome Device Builder? | Slow blink means no API client is connected. Complete **Take control** and add the device to Home Assistant. The LED goes out once Home Assistant connects. |
 | No OpenTherm communication — all OT entities unavailable | OT+ / OT− connected? Boiler OpenTherm enabled in boiler settings? Short circuit on OT terminals? | - Check OT+ / OT− are firmly connected at both ends (no loose ferrules in the screw terminals).<br>- Verify OpenTherm is enabled in the boiler installer menu (often disabled by default).<br>- Confirm the boiler is OT-compliant. Some Vaillant models use eBus (e.g. VR66) and are not OpenTherm; most Worcester models do not support OT. Check the boiler manual.<br>- Look at ESPHome logs:<br>&nbsp;&nbsp;- `[opentherm] Timeout` → no response from boiler. Recheck wiring and that boiler-side OT is enabled.<br>&nbsp;&nbsp;- `[opentherm] Invalid response` → electrical noise. Re-route OT cable away from mains and use shielded twisted pair. |
 | 1-Wire sensor shows unknown or no value | Sensor wired correctly (+5V, DATA, Gnd)? Stubs ≤ 0.5 m? Daisy-chain topology? **D1 External Contact** on? | Contact mode stops reading bus 1. Bus 2 is unaffected. If multiple sensors on one bus, assign explicit addresses in YAML. |
@@ -663,18 +543,118 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 | Boiler CH Setpoint will not stay where it was set | **Heating Automatic** | While that switch is on, the gateway rewrites the setpoint every 30 seconds. Turn it off to control the setpoint and CH Enable by hand. |
 | CH and DHW turn off and will not stay on | **D1 External Contact**, **External Contact** | A closed contact forces both off, including at boot and with no Wi-Fi. Open the contact, or turn **D1 External Contact** off (the device reboots). |
 | Relay does not switch | `Relay` switch entity enabled in HA? Wiring on C / NC correct? | Check external fuse or breaker. Note: NC contact is closed by default — load is powered when relay is OFF. |
-| Relay switches but load does not work | External power connected to load circuit? Relay is dry-contact — it does not supply power. | Add external power supply to the load circuit. Use external contactor for inductive loads above 3 A. |
+| Relay switches but load does not work | External power connected to load circuit? Relay is dry-contact — it does not supply power. | Add external power supply to the load circuit. Use an external contactor for a load above 3 A. |
 | Firmware update fails | Device has internet access? | Check manifest URL reachable: `https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/manifest.json`. If `http_request`/`update` blocks removed from YAML, use ESPHome OTA instead. |
 | Wi-Fi credentials changed, device unreachable | — | Power-cycle the device to reopen the 15-minute provisioning window, then set new credentials with Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com) in Chrome or Edge. If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
-| Device completely unreachable | Boot loop? OTA interrupted? | Reflash via USB. CP2102N bridge — Linux auto (add user to dialout), Windows auto via Windows Update, macOS needs the CP210x VCP driver with its extension enabled (see [6.4](#64-usb-serial-driver--port-access)). Use `https://web.esphome.io` (Chrome/Edge) or ESPHome Dashboard → Install → Plug into computer. USB can be connected with or without external power — no backfeed risk. |
+| Device completely unreachable | Boot loop? OTA interrupted? | Reflash via USB. CP2102N bridge — Linux auto (add user to dialout), Windows auto via Windows Update, macOS needs the CP210x VCP driver with its extension enabled (see [7.3](#73-recovery--usb-flashing)). Use `https://web.esphome.io` (Chrome/Edge) or ESPHome Dashboard → Install → Plug into computer. USB can be connected with or without external power — no backfeed risk. |
 | OT communication verification without HA | — | ESPHome Dashboard → Logs → look for `[opentherm]` lines: `Received response` = OK · `Timeout` = check wiring · `Invalid response` = check for electrical noise on OT line. Add `web_server: port: 80` to YAML for browser interface at `http://<device_ip>`. |
 
-Expected device behaviour in each state is listed in [Device behaviour reference](#75-device-behaviour-reference).
 
-## 10. Reference
+<a id="device-behaviour-reference"></a>
+### 7.2 What it does when
 
-<a id="entity-reference"></a>
-### 10.1 Entity reference
+| Condition | CH Enable | DHW Enable | CH setpoint | Relay | OT Bus |
+|---|---|---|---|---|---|
+| Heating Automatic on, contact open, inside the window | Turned on | Unchanged | Curve, or Fixed Flow Setpoint | Controlled by HA | Active polling |
+| Heating Automatic on, contact open, outside the window | Turned on | Unchanged | Eco Flow Setpoint | Controlled by HA | Active polling |
+| Heating Automatic off, contact open | Left as set | Unchanged | Left as set | Controlled by HA | Active polling |
+| External contact closed | Forced off | Forced off | Not written | Controlled by HA | Active polling |
+| Wi-Fi lost | Schedule continues | Schedule continues | Schedule continues | Holds last state | Continues polling |
+| HA disconnected | Schedule continues; clock falls back to SNTP | Schedule continues | Schedule continues | Holds last state | Continues polling |
+| ESP reboot | Restores ON, then the contact or the schedule may change it | Restores ON; a closed contact turns it off | Restored, then the schedule may write it | Restores OFF (NC closes) | Restarts polling |
+| OT communication failure | As above | As above | As above | Unchanged | Retries |
+| No boiler connected to OT | CH/DHW entities unavailable | CH/DHW entities unavailable | Unavailable | Unaffected | No response |
+
+> ⚠️ After reboot CH Enable and DHW Enable restore to ON
+> (`restore_mode: RESTORE_DEFAULT_ON`). The relay restores to OFF —
+> NC contact closes and the load is powered.
+> A closed external contact turns CH and DHW back off before the first
+> OpenTherm frame. Verify the relay behaviour is safe for your installation
+> before deploying.
+
+
+#### LEDs
+
+The front panel has 4 LEDs: **PWR**, **O.1**, **U.1** and **U.2**.
+
+| LED | Behaviour | Meaning |
+|---|---|---|
+| PWR | Solid ON | Device is powered |
+| O.1 | Solid ON | Relay is energised |
+| U.1 | Firmware-controlled | Configurable in ESPHome YAML |
+| U.2 | Off | Normal operation |
+| U.2 | Slow blink (~1 Hz) | Warning. Includes Wi-Fi disruption, and the native API with no client connected |
+| U.2 | Fast blink | Error found during setup |
+| U.2 | Blink pattern | OTA update in progress |
+
+U.2 is the ESPHome `status_led` on GPIO33, inverted. U.1 is the user LED on GPIO25. O.1 follows the relay. PWR is fed from the +5 V rail. LED colours are not documented here.
+
+From firmware **1.1.0** the native API is encrypted. Until an API client connects with the device key, U.2 slow-blinks from boot. On firmware 1.0.7 the API was not encrypted, and U.2 usually went dark soon after Wi-Fi came up. After an upgrade to 1.1.0 or later, a slow-blinking U.2 means the device is waiting to be adopted.
+
+
+<a id="usb-serial-driver--port-access"></a>
+### 7.3 Recovery — USB flashing
+
+Reflash over USB-C with ESPHome or the ESP flash tool. USB can be connected with or without the external supply. USB alone powers the logic.
+
+
+The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
+
+- **Windows** — The CP210x driver installs automatically via **Windows Update** on first connect. The port appears as `COMx` in Device Manager.
+- **macOS** — Install the **Silicon Labs CP210x VCP driver**, then **enable its system extension**: on **macOS 15 / 26**, open **System Settings → General → Login Items & Extensions → Extensions**; on older macOS, use **System Settings → Privacy & Security** and allow the Silicon Labs extension. Log out and back in, or reboot, if prompted.
+- **Linux** — Support is **in-kernel** (`cp210x`). Add your user to the **`dialout`** group (`sudo usermod -aG dialout $USER`), then log out and back in. The port appears as `/dev/ttyUSB0` or similar.
+
+**Bluetooth (BLE Improv):** no driver is needed. **Web Bluetooth** works in Chrome/Edge on most platforms; on **desktop Linux** it is **off by default** (use USB Serial or enable the browser flag); **Firefox** and **iOS** do not support Web Bluetooth — use USB Serial or Chrome/Edge on Android for BLE provisioning.
+
+
+
+## Appendix
+
+### A1. Pinout and mechanical drawing
+
+![Pinout](https://www.home-master.eu/files/OpenthermGateway/Images/pinout.png)
+
+![Opentherm Gateway mechanical drawing](https://www.home-master.eu/files/OpenthermGateway/Images/OTGWDimensions.png)
+
+*Mechanical drawing: front and side view, dimensions in mm*
+
+The terminal positions are in [4.1 Terminal map](#41-terminal-map) and in [A11. Terminal position tables](#a11-terminal-position-tables).
+
+### A2. GPIO map
+
+
+These assignments match the board and the factory YAML. Bus 1 is D1 on GPIO4. Bus 2 is D2 on GPIO5. Do not reassign a reserved GPIO in custom YAML.
+
+The pinout drawing is left for the figures pass. Its GPIO labels are not the source for this table.
+
+| GPIO | Function | User-configurable |
+|---|---|---|
+| GPIO4 | 1-Wire Bus 1 (D1 terminal), or an external dry contact when **D1 External Contact** is on | No — reserved |
+| GPIO5 | 1-Wire Bus 2 (D2 terminal) — strapping pin, pulled HIGH via 10 kΩ at boot | No — reserved |
+| GPIO21 | OpenTherm IN (OT−) via optocoupler | No — reserved |
+| GPIO26 | OpenTherm OUT (OT+) via optocoupler | No — reserved |
+| GPIO25 | User LED U.1 | Yes — add to ESPHome YAML as output |
+| GPIO32 | Relay output | No — reserved |
+| GPIO33 | Status LED U.2 (inverted) — ESPHome status_led | No — reserved |
+| GPIO35 | Button input (inverted, input only) | No — reserved |
+
+<a id="led-and-button-behaviour"></a>
+
+
+### A3. Front panel
+
+The specification lists 1 button and 4 LEDs: PWR, 1 user, 1 status and relay state. The front legends are **PWR**, **O.1**, **U.1** and **U.2**, and the button. The photograph is the cover image.
+
+| Legend | What it shows |
+|---|---|
+| PWR | Power. Fed from +5 V |
+| O.1 | Relay state. Driven with the relay coil |
+| U.1 | User LED, GPIO25 |
+| U.2 | Status LED, GPIO33, inverted |
+| Button | GPIO35, inverted |
+
+
+### A4. Entities exposed
 
 <details>
 <summary>Click to expand full entity reference table</summary>
@@ -756,10 +736,11 @@ Expected device behaviour in each state is listed in [Device behaviour reference
 </details>
 
 <a id="default-firmware-configuration"></a>
-### 10.2 Default firmware configuration
+
+### A5. Default firmware configuration
 
 The full shipped configuration is available in the repository:
-[opentherm.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/main/OpenthermGateway/Firmware/opentherm.yaml)
+[opentherm.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/site/OpenthermGateway/Firmware/opentherm.yaml)
 
 <details>
 <summary>Click to expand full ESPHome configuration</summary>
@@ -1666,8 +1647,14 @@ status_led:
 
 </details>
 
-<a id="support--community"></a>
-## 11. Support & Community
+
+### A6. ESPHome compatibility
+
+- Minimum ESPHome version for firmware **1.1.0** and **1.3.0**: **2026.7.0**.
+- The published firmware is **1.3.0**, from `OpenthermGateway/Firmware/manifest.json`.
+
+### A7. Support
+
 
 | Channel | Link |
 |---|---|
@@ -1678,49 +1665,30 @@ status_led:
 | 🔬 Hackster | [hackster.io/homemaster](https://hackster.io/homemaster) |
 | 🐙 GitHub | [isystemsautomation](https://github.com/isystemsautomation/homemaster-dev) |
 
-<a id="compliance--certifications"></a>
-## 12. Compliance & Certifications
 
-The OpenTherm Gateway module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)
-maintains the technical documentation, a signed EU Declaration of Conformity (DoC),
-and a signed UK PSTI statement of compliance for Great Britain.
+### A8. Files
 
-### 12.1 Applicable EU directives
-
-- **EMC Directive 2014/30/EU** — EN 55032:2015 + AC:2016-07 + A11:2020 + A1:2020 (Class B emissions),
-  EN 55035:2017 + A11:2020 (immunity); tested by Idvorsky Laboratories Ltd., Belgrade, Serbia
-  (Job #1648, 20 April 2026)
-- **Low Voltage Directive 2014/35/EU** — EN 62368-1:2020 + A11:2020; in-house dielectric and isolation
-  test by ISYSTEMS AUTOMATION S.R.L. internal compliance laboratory
-- **RoHS Directive 2011/65/EU** — EN IEC 63000 technical documentation
-
-### 12.2 Compliance documents
-
-| Document | File |
+| Resource | Link |
 |---|---|
-| EU Declaration of Conformity (DoC) | [DoC_OTGW-R1.pdf](https://config.home-master.eu/OpenthermGateway/Manuals/DoC_OTGW-R1.pdf) |
-| UK PSTI Statement of Compliance | [PSTI_OpenthermGateway.pdf](https://config.home-master.eu/OpenthermGateway/Manuals/PSTI_OpenthermGateway.pdf) |
-| Datasheet | [OpenTherm_Datasheet.pdf](https://config.home-master.eu/OpenthermGateway/Manuals/OpenTherm_Datasheet.pdf) |
+| Product page | [home-master.eu](https://www.home-master.eu/shop/opentherm-gateway-59) |
+| Repository | [GitHub](https://github.com/isystemsautomation/homemaster-dev/tree/site/OpenthermGateway) |
+| Firmware YAML | [opentherm.yaml](https://github.com/isystemsautomation/homemaster-dev/blob/site/OpenthermGateway/Firmware/opentherm.yaml) |
+| OTA image | [homemaster-opentherm-firmware.ota.bin](https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/homemaster-opentherm-firmware.ota.bin) |
+| Firmware changelog | [CHANGELOG.md](Firmware/CHANGELOG.md) |
+| Schematics | [Schematics/](Schematics/) |
 
-### 12.3 Trademarks
+<!-- hm:documents:start -->
+| Document | |
+|---|---|
+| User manual — online | <a href="https://www.home-master.eu/docs/opentherm/user-manual" hreflang="en">EN</a> |
+| User manual — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_UserManual.pdf" hreflang="en">EN</a> |
+| Datasheet — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_Datasheet.pdf" hreflang="en">EN</a> |
+| EU Declaration of Conformity — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/DoC_OTGW-R1.pdf" hreflang="en">EN</a> |
+| UK PSTI statement — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/PSTI_OpenthermGateway.pdf" hreflang="en">EN</a> |
+<!-- hm:documents:end -->
 
-**HomeMaster®** is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L.,
-EUTM No. 019082911, registered with EUIPO on 15 January 2025.
+### A9. Open source and licensing
 
-**OpenTherm®**, OpenTherm/Plus® and OpenTherm/Lite® are registered trademarks of
-The OpenTherm Association. ISYSTEMS AUTOMATION S.R.L. is not affiliated with, endorsed
-by, sponsored by, or certified by The OpenTherm Association. All references to
-OpenTherm® in this document are used for descriptive purposes only, to indicate
-interoperability of this product with third-party equipment that implements the
-OpenTherm® protocol.
-
-All other product and company names (e.g. Viessmann, Intergas, Atag, Bosch, Buderus,
-Remeha, Worcester, Vaillant, Home Assistant, ESPHome) are trademarks or registered
-trademarks of their respective owners and are used here for identification and
-compatibility reference only.
-
-<a id="license"></a>
-## 13. License
 
 HomeMaster is published under more than one licence, because the parts have
 different origins. The table says which licence covers what, and where the terms
@@ -1732,7 +1700,7 @@ are.
 | Our ESPHome configuration — `opentherm.yaml` | MIT | [`Firmware/LICENSE`](Firmware/LICENSE) |
 | The compiled firmware images — `homemaster-opentherm-firmware.ota.bin` | GPL-3.0 | [`Firmware/LICENSE.esphome-gpl-3.0`](Firmware/LICENSE.esphome-gpl-3.0) · [full text](https://www.gnu.org/licenses/gpl-3.0.en.html) |
 
-### Why the firmware images are GPL-3.0 and the YAML is not
+#### Why the firmware images are GPL-3.0 and the YAML is not
 
 The images are built with [ESPHome](https://github.com/esphome/esphome).
 [ESPHome's licence](https://github.com/esphome/esphome/blob/dev/LICENSE) splits
@@ -1749,14 +1717,14 @@ image on those terms.
 <https://github.com/esphome/esphome>. We hold no private patches to ESPHome —
 the image is stock ESPHome plus the configuration published beside it.
 
-### Home Assistant
+#### Home Assistant
 
 Home Assistant is licensed under the
 [Apache License 2.0](https://home-assistant.io/developers/license/). We do not
 redistribute any Home Assistant code. The module talks to Home Assistant over
 the ESPHome native API, which is an interface, not a copy.
 
-### Trademarks
+#### Trademarks
 
 HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION
 S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their
@@ -1765,12 +1733,83 @@ endorsement.
 
 Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
 
----
 
-**Manufacturer:** ISYSTEMS AUTOMATION S.R.L. (HomeMaster® brand)
-**Registered office:** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania
-**Office / Contact address:** Diligentei 18, Ploiesti, Romania
-**CUI / VAT:** RO 21537032
-**EUID:** ROONRC.J2007000919293
-**Telephone:** +40 747 757 798
+### A10. Compliance and certifications
+
+
+The OpenTherm Gateway module is CE marked. **ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)
+maintains the technical documentation, a signed EU Declaration of Conformity (DoC),
+and a signed UK PSTI statement of compliance for Great Britain.
+
+#### Applicable EU directives
+
+- **EMC Directive 2014/30/EU** — EN 55032:2015 + AC:2016-07 + A11:2020 + A1:2020 (Class B emissions),
+  EN 55035:2017 + A11:2020 (immunity); tested by Idvorsky Laboratories Ltd., Belgrade, Serbia
+  (Job #1648, 20 April 2026)
+- **Low Voltage Directive 2014/35/EU** — EN 62368-1:2020 + A11:2020; in-house dielectric and isolation
+  test by ISYSTEMS AUTOMATION S.R.L. internal compliance laboratory
+- **RoHS Directive 2011/65/EU** — EN IEC 63000 technical documentation
+
+#### Compliance documents
+
+| Document | File |
+|---|---|
+| EU Declaration of Conformity (DoC) | [DoC_OTGW-R1.pdf](https://www.home-master.eu/files/OpenthermGateway/Manuals/DoC_OTGW-R1.pdf) |
+| UK PSTI Statement of Compliance | [PSTI_OpenthermGateway.pdf](https://www.home-master.eu/files/OpenthermGateway/Manuals/PSTI_OpenthermGateway.pdf) |
+| Datasheet | [OpenTherm_Datasheet.pdf](https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_Datasheet.pdf) |
+
+#### Trademarks
+
+**HomeMaster®** is a registered European Union trademark of ISYSTEMS AUTOMATION S.R.L.,
+EUTM No. 019082911, registered with EUIPO on 15 January 2025.
+
+**OpenTherm®**, OpenTherm/Plus® and OpenTherm/Lite® are registered trademarks of
+The OpenTherm Association. ISYSTEMS AUTOMATION S.R.L. is not affiliated with, endorsed
+by, sponsored by, or certified by The OpenTherm Association. All references to
+OpenTherm® in this document are used for descriptive purposes only, to indicate
+interoperability of this product with third-party equipment that implements the
+OpenTherm® protocol.
+
+All other product and company names (e.g. Viessmann, Intergas, Atag, Bosch, Buderus,
+Remeha, Worcester, Vaillant, Home Assistant, ESPHome) are trademarks or registered
+trademarks of their respective owners and are used here for identification and
+compatibility reference only.
+
+
+### A11. Terminal position tables
+
+Every terminal, with its position, group and function. The positions are the front label. The generated map is in [4.1 Terminal map](#41-terminal-map).
+
+**Top row** (1 WIRE | OT)
+
+| Pos | Label | Group | Function |
+|-----|-------|-------|----------|
+| 1 | Gnd | ONEWIRE | 1-Wire ground |
+| 2 | D1 | ONEWIRE | 1-Wire bus 1 data |
+| 3 | D2 | ONEWIRE | 1-Wire bus 2 data |
+| 4 | +5V | ONEWIRE | 1-Wire sensor supply, max 50 mA |
+| 5 | O+ | OT | OpenTherm bus positive |
+| 6 | O- | OT | OpenTherm bus negative |
+
+**Bottom row** (24Vdc | 220Vac | RELAY)
+
+| Pos | Label | Group | Function |
+|-----|-------|-------|----------|
+| 1 | 0V | POWER_DC | 24 V DC return |
+| 2 | +V | POWER_DC | 24 V DC input |
+| 3 | L | POWER_AC | AC line 85-265 V (MAINS) |
+| 4 | N | POWER_AC | AC neutral (MAINS) |
+| 5 | C | RELAY | Relay common |
+| 6 | NC | RELAY | Relay normally closed |
+
+## Manufacturer
+
+<!-- hm:manufacturer:start -->
+**ISYSTEMS AUTOMATION S.R.L.** (HomeMaster® brand)  
+**Registered office:** Str. Domnisori, Nr. 81, Bl. 62, Scara A, Etaj 3, Ap. 12, 100284 Ploiesti, Jud. Prahova, Romania  
+**Office / contact address:** Str. Diligentei 18, 100575 Ploiesti, Jud. Prahova, Romania  
+**CUI / VAT:** RO 21537032  
+**EUID:** ROONRC.J2007000919293  
+**Tel:** +40 747 757 798  
 **Website:** [https://www.home-master.eu](https://www.home-master.eu)
+<!-- hm:manufacturer:end -->

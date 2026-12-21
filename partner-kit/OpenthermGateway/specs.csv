@@ -1,14 +1,14 @@
 characteristic,value
 Microcontroller,ESP32-WROOM-32U-N16 (dual-core)
 Power Input,"24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N)"
-Document revision,DS-OpenthermGateway Rev. B · 2026-09 · Hardware V1.0
-Relay outputs,"1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC per contact (module limit)"
+Power consumption,"50 mA typical, 100 mA maximum @ 24 V DC (≈ 1.2 W typical, ≈ 2.4 W maximum)"
+Document revision,DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0
+Relay outputs,"1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC per contact (module limit); 750 VA @ 250 VAC"
 Temperature Inputs,2 × 1-Wire (DS18B20 compatible)
 User Interface,"1 button, 4 LEDs (PWR, 1 user, 1 status, relay state)"
-OpenTherm Interface,1 × OpenTherm bus (OT+ / OT−) with optocoupler isolation
-Wi-Fi,Wi-Fi (ESP32)
-USB,"USB-C (ESD protected, CC detection, data to ESP32)"
-Typical Power Consumption,3 W
+OpenTherm Interface,"1 × OpenTherm bus (OT+ / OT−) with optocoupler isolation, polarity-independent"
+Wi-Fi,"Wi-Fi (ESP32), external antenna on SMA; antenna supplied"
+USB,USB-C (PRTR5V0U2X ESD protection; CC pins to sink resistors; CP2102N USB-to-UART; UMH3N auto-reset and boot)
 Operating temperature,0 °C to +40 °C
 Storage temperature,−10 °C to +55 °C
 Relative humidity,"0–90 % RH, non-condensing"
