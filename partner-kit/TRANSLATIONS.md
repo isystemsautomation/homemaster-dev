@@ -21,8 +21,9 @@ Languages tracked: French, German, Italian, Spanish, Romanian, Polish, Dutch. A 
 | `MiniPLC/declaration` | MiniPLC | Declaration of Conformity | DoC-MiniPLC-V1.2 | DoC-MiniPLC-V1.2 · 25.07.2026 | `576e2babc1d6153a…` |
 | `MiniPLC/manual` | MiniPLC | User Manual | UM-MiniPLC Rev. K | UM-MiniPLC Rev. K · 2026-12-19 | `f8f0416b7931e735…` |
 | `MicroPLC/datasheet` | MicroPLC | Datasheet | DS-MicroPLC Rev. D | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 | `623eec362a0bb208…` |
-| `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC Rev. C | UM-MicroPLC Rev. C · 2026-12-21 | `38f155af4c13703d…` |
-| `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway |  | `d61dedfcf7e79d0f…` |
+| `MicroPLC/manual` | MicroPLC | User Manual | UM-MicroPLC Rev. E | UM-MicroPLC Rev. E · 2026-12-21 | `380eb27e91be04c7…` |
+| `OpenthermGateway/datasheet` | OpenthermGateway | Datasheet | DS-OpenthermGateway Rev. C | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 | `56ab2f0b60539c23…` |
+| `OpenthermGateway/manual` | OpenthermGateway | User Manual | UM-OpenthermGateway Rev. F | UM-OpenthermGateway Rev. F · 2026-12-21 | `017f26f8f8b603ba…` |
 | `ALM-173-R1/manual` | ALM-173-R1 | User Manual | UM-ALM-173-R1 |  | `a9cd4532d7fdf021…` |
 | `STR-3221-R1/manual` | STR-3221-R1 | User Manual | UM-STR-3221-R1 |  | `7bb57c670c6fa12f…` |
 | `AIO-422-R1/manual` | AIO-422-R1 | User Manual | UM-AIO-422-R1 |  | `4a6e75b61ae3ba94…` |
@@ -64,20 +65,27 @@ Languages tracked: French, German, Italian, Spanish, Romanian, Polish, Dutch. A 
 | `MicroPLC/datasheet` | Romanian | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
 | `MicroPLC/datasheet` | Polish | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
 | `MicroPLC/datasheet` | Dutch | `current` | DS-MicroPLC Rev. D · 2026-12-20 · Hardware V1.0 |  |
-| `MicroPLC/manual` | French | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `MicroPLC/manual` | German | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `MicroPLC/manual` | Italian | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `MicroPLC/manual` | Spanish | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `MicroPLC/manual` | Romanian | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `MicroPLC/manual` | Polish | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `MicroPLC/manual` | Dutch | `current` | UM-MicroPLC Rev. C · 2026-12-21 |  |
-| `OpenthermGateway/manual` | French | `missing` |  |  |
-| `OpenthermGateway/manual` | German | `missing` |  |  |
-| `OpenthermGateway/manual` | Italian | `missing` |  |  |
-| `OpenthermGateway/manual` | Spanish | `missing` |  |  |
-| `OpenthermGateway/manual` | Romanian | `missing` |  |  |
-| `OpenthermGateway/manual` | Polish | `missing` |  |  |
-| `OpenthermGateway/manual` | Dutch | `missing` |  |  |
+| `MicroPLC/manual` | French | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `MicroPLC/manual` | German | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `MicroPLC/manual` | Italian | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `MicroPLC/manual` | Spanish | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `MicroPLC/manual` | Romanian | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `MicroPLC/manual` | Polish | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `MicroPLC/manual` | Dutch | `current` | UM-MicroPLC Rev. E · 2026-12-21 |  |
+| `OpenthermGateway/datasheet` | French | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/datasheet` | German | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/datasheet` | Italian | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/datasheet` | Spanish | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/datasheet` | Romanian | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/datasheet` | Polish | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/datasheet` | Dutch | `current` | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |  |
+| `OpenthermGateway/manual` | French | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
+| `OpenthermGateway/manual` | German | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
+| `OpenthermGateway/manual` | Italian | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
+| `OpenthermGateway/manual` | Spanish | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
+| `OpenthermGateway/manual` | Romanian | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
+| `OpenthermGateway/manual` | Polish | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
+| `OpenthermGateway/manual` | Dutch | `current` | UM-OpenthermGateway Rev. F · 2026-12-21 |  |
 | `ALM-173-R1/manual` | French | `missing` |  |  |
 | `ALM-173-R1/manual` | German | `missing` |  |  |
 | `ALM-173-R1/manual` | Italian | `missing` |  |  |

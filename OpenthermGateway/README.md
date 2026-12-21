@@ -8,7 +8,7 @@ The OpenTherm Gateway is a HomeMaster OpenTherm master for an OpenTherm-compatib
 
 **Part No.:** OTGW-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-OpenthermGateway Rev. E · 2026-12-21
+**Document:** UM-OpenthermGateway Rev. F · 2026-12-21
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [connect it to the boiler](#5-connect-it-to-the-boiler). The sections after those explain how to change what the gateway does. The [appendix](#appendix) is reference material.
 
@@ -1683,9 +1683,9 @@ status_led:
 <!-- hm:documents:start -->
 | Document | |
 |---|---|
-| User manual — online | <a href="https://www.home-master.eu/docs/opentherm/user-manual" hreflang="en">EN</a> |
-| User manual — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_UserManual.pdf" hreflang="en">EN</a> |
-| Datasheet — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_Datasheet.pdf" hreflang="en">EN</a> |
+| User manual — online | <a href="https://www.home-master.eu/docs/opentherm/user-manual" hreflang="en">EN</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-de" hreflang="de">DE</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-fr" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-ro" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-it" hreflang="it">IT</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-es" hreflang="es">ES</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-pl" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/docs/opentherm/user-manual-nl" hreflang="nl">NL</a> |
+| User manual — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_UserManual.pdf" hreflang="en">EN</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_de.pdf" hreflang="de">DE</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_fr.pdf" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_ro.pdf" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_it.pdf" hreflang="it">IT</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_es.pdf" hreflang="es">ES</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_pl.pdf" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_UserManual_nl.pdf" hreflang="nl">NL</a> |
+| Datasheet — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenTherm_Datasheet.pdf" hreflang="en">EN</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_de.pdf" hreflang="de">DE</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_fr.pdf" hreflang="fr">FR</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_ro.pdf" hreflang="ro">RO</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_it.pdf" hreflang="it">IT</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_es.pdf" hreflang="es">ES</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_pl.pdf" hreflang="pl">PL</a> · <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/OpenthermGateway_Datasheet_nl.pdf" hreflang="nl">NL</a> |
 | EU Declaration of Conformity — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/DoC_OTGW-R1.pdf" hreflang="en">EN</a> |
 | UK PSTI statement — PDF | <a href="https://www.home-master.eu/files/OpenthermGateway/Manuals/PSTI_OpenthermGateway.pdf" hreflang="en">EN</a> |
 <!-- hm:documents:end -->
