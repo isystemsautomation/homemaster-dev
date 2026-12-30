@@ -8,13 +8,13 @@ The OpenTherm Gateway is a HomeMaster OpenTherm master for an OpenTherm-compatib
 
 **Part No.:** OTGW-R1 · **Hardware Version:** V1.0 · **Manufacturer:** ISYSTEMS AUTOMATION S.R.L.
 
-**Document:** UM-OpenthermGateway Rev. F · 2026-12-21
+**Document:** UM-OpenthermGateway Rev. G · 2026-12-22
 
 Read the sections in this order: [what it is](#1-what-it-is) · [before you wire](#2-before-you-wire) · [mount and bring online](#3-mount-it-and-bring-it-online) · [wiring](#4-wiring) · [connect it to the boiler](#5-connect-it-to-the-boiler). The sections after those explain how to change what the gateway does. The [appendix](#appendix) is reference material.
 
 ## 1. What it is
 
-The gateway is an OpenTherm master. It starts every OpenTherm exchange. The boiler must be an OpenTherm slave, which is the usual setting on an OpenTherm boiler. From firmware 1.3.0 the weekday and weekend schedule, and the weather-compensation curve, run on the device. The schedule keeps running when Home Assistant is offline. If no boiler is connected, the OpenTherm entities are unavailable. The relay and the two 1-Wire buses keep working.
+The gateway is an OpenTherm master. It starts every OpenTherm exchange. The boiler must be an OpenTherm slave, which is the usual setting on an OpenTherm boiler. From firmware 1.3.0 the Monday-to-Friday and Saturday-and-Sunday schedule, and the weather-compensation curve, run on the device. The schedule keeps running when Home Assistant is offline. If no boiler is connected, the OpenTherm entities are unavailable. The relay and the two 1-Wire buses keep working.
 
 The gateway also has a dry-contact relay and two 1-Wire buses. Terminal D1 can be a temperature bus, or an external contact that turns central heating and domestic hot water off while it is closed. The native Home Assistant API needs no MQTT broker and no register mapping. Improv can put the gateway on Wi-Fi over BLE or over USB. The supply is 24 V DC nominal, or 85–265 V AC at 47–63 Hz. Connect one input at a time. The compiled firmware images are GPL-3.0. The ESPHome YAML is MIT.
 
@@ -32,11 +32,11 @@ The gateway also has a dry-contact relay and two 1-Wire buses. Terminal D1 can b
 | Microcontroller | ESP32-WROOM-32U-N16 (dual-core) |
 | Power Input | 24 V DC nominal or 85–265 V AC, 47–63 Hz (L / N) |
 | Power consumption | 50 mA typical, 100 mA maximum @ 24 V DC (≈ 1.2 W typical, ≈ 2.4 W maximum) |
-| Document revision | DS-OpenthermGateway Rev. C · 2026-12-21 · Hardware V1.0 |
-| Relay outputs | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC per contact (module limit); 750 VA @ 250 VAC |
+| Document revision | DS-OpenthermGateway Rev. D · 2026-12-22 · Hardware V1.0 |
+| Relay output | 1 × relay, C and NC only (SPST-NC); 3 A @ 250 VAC (module limit); 750 VA @ 250 VAC |
 | Temperature Inputs | 2 × 1-Wire (DS18B20 compatible) |
 | User Interface | 1 button, 4 LEDs (PWR, 1 user, 1 status, relay state) |
-| OpenTherm Interface | 1 × OpenTherm bus (OT+ / OT−) with optocoupler isolation, polarity-independent |
+| OpenTherm Interface | 1 × OpenTherm bus (O+ / O−) with optocoupler isolation, polarity-independent |
 | Wi-Fi | Wi-Fi (ESP32), external antenna on SMA; antenna supplied |
 | USB | USB-C (PRTR5V0U2X ESD protection; CC pins to sink resistors; CP2102N USB-to-UART; UMH3N auto-reset and boot) |
 | Operating temperature | 0 °C to +40 °C |
@@ -66,7 +66,7 @@ The gateway also has a dry-contact relay and two 1-Wire buses. Terminal D1 can b
 > - **Disconnect all power before wiring changes.**
 > - The relay output is **not internally fused**. Always add an external fuse or circuit breaker on the load circuit.
 > - Install the gateway inside a closed control cabinet only. Protect every terminal from accidental contact.
-> - The **24 V DC input** is SELV (Safety Extra-Low Voltage).
+> - Supply the **24 V DC input** from a SELV (Safety Extra-Low Voltage) source only.
 > - The 24 V DC input is protected against reverse polarity by a Schottky diode (STPS340U).
 > - Follow the local electrical code and the boiler maker's OpenTherm wiring requirements.
 > - Units with serial numbers OTGW-R1-2618-xxxx only: the relay contacts (C/NC) and the L/N supply terminals are separated by basic insulation. Connect C/NC only to the same mains supply that feeds L/N, or to SELV/LPS circuits.
@@ -83,7 +83,7 @@ You supply:
 
 - A 35 mm DIN rail inside a closed, ventilated control cabinet.
 - One supply: 24 V DC nominal on +V and 0V, or 85–265 V AC at 47–63 Hz on L and N.
-- A two-wire cable from OT+ and OT− to the boiler OpenTherm terminals.
+- A two-wire cable from O+ and O− to the boiler OpenTherm terminals.
 - A computer with Chrome or Edge, for Wi-Fi provisioning.
 - A USB-C cable, if you provision over serial.
 - Home Assistant on the same subnet, with ESPHome installed.
@@ -112,13 +112,11 @@ Connect one supply only. The figures are in [1.1 Specifications](#11-specificati
 
 ![Power wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_power.svg)
 
-*Connect +V to positive (24 V DC), 0V to negative. Connect L to line (live), N to neutral. Include an external fuse on the L conductor. Use only one power input at a time.*
-
-Connect + to +V, − to 0V. Connect Live to L, Neutral to N.
+*Connect +V to positive (24 V DC), 0V to negative. Connect L to line, N to neutral. Include an external fuse on the L conductor. Use only one power input at a time.*
 
 The external fuse on L is an installation fuse. It is not a fuse on the board.
 
-USB-C is for programming and for serial provisioning. USB alone powers the logic, so you can program the gateway without 24 V and without mains. The 24 V DC input is SELV. See [2. Before you wire](#2-before-you-wire).
+USB-C is for programming and for serial provisioning. USB on its own is enough to power the logic, so you can program the gateway without 24 V and without mains. Supply the 24 V DC input from a SELV source only. See [2. Before you wire](#2-before-you-wire).
 
 <a id="6-commissioning-and-home-assistant"></a>
 ### 3.5 Wi-Fi provisioning and adoption
@@ -172,7 +170,7 @@ Until Home Assistant connects with that key, U.2 keeps slow-blinking. Once Home 
 
 ### 3.6 Verify
 
-After Wi-Fi provisioning the device appears in the ESPHome Dashboard and in Home Assistant, under Settings → Devices & Services → ESPHome.
+After Wi-Fi provisioning the device appears in the ESPHome Device Builder and in Home Assistant, under Settings → Devices & Services → ESPHome.
 
 Check all of the following:
 
@@ -222,7 +220,7 @@ Wire one terminal group at a time. Terminal numbers are the positions on the cas
 |-----|-------|-------|----------|
 | 1 | 0V | POWER_DC | 24 V DC return |
 | 2 | +V | POWER_DC | 24 V DC input |
-| 3 | L | POWER_AC | AC line 85-265 V (MAINS) |
+| 3 | L | POWER_AC | AC line 85–265 V (MAINS) |
 | 4 | N | POWER_AC | AC neutral (MAINS) |
 | 5 | C | RELAY | Relay common |
 | 6 | NC | RELAY | Relay normally closed |
@@ -231,15 +229,15 @@ Wire one terminal group at a time. Terminal numbers are the positions on the cas
 
 | Id | Type | Note |
 |----|------|------|
-| USB-C |  |  |
+| USB-C | USB-C | Programming and serial; powers the logic on its own |
 
 **Housing notes**
 
 - No RS-485 bus. The gateway talks OpenTherm to the boiler and reaches the controller over the network.
 - Relay exposes C and NC only. There is no NO terminal and the contact is CLOSED when the relay is de-energised, so the load is powered by default.
 - Two 1-Wire buses (D1, D2) share one Gnd and one +5V.
-- The +5V rail is 50 mA - one third of the WLD and STR rails.
-- Dual supply, 24 V DC or 230 V AC. Use one at a time.
+- The +5V terminal supplies 50 mA maximum.
+- Dual supply, 24 V DC or 85–265 V AC. Use one at a time.
 
 <!-- hm:terminal-map:end -->
 
@@ -276,7 +274,7 @@ The relay output (C, NC) is separated from the mains primary (L/N) by reinforced
 >
 > A different mains phase, an isolated mains source or a higher voltage class is **not permitted** on these units.
 
-The relay is an SPDT part. Only **C and NC** are brought out, so the contact is **SPST-NC**. The module limit is **3 A @ 250 VAC** per contact, and **750 VA @ 250 VAC**. The 750 VA figure is 3 A × 250 VAC.
+The relay is an SPDT part. Only **C and NC** are brought out, so the contact is **SPST-NC**. The module limit is **3 A @ 250 VAC**, and **750 VA @ 250 VAC**. The 750 VA figure is 3 A × 250 VAC.
 
 The relay drive is not isolated from the module ground. Do not treat the coil circuit as a barrier. Contact-to-mains insulation is the serial-number rule above.
 
@@ -301,7 +299,7 @@ Two 1-Wire buses accept DS18B20-compatible sensors. Bus 1 is D1, GPIO4. Bus 2 is
 - Maximum total bus length: **100 m** (DS18B20 with external power).
 - Maximum recommended sensors per bus: **10**, with the correct topology.
 - For several sensors on one bus, assign an explicit `address` in ESPHome YAML. See [ESPHome Dallas Temperature docs](https://esphome.io/components/sensor/dallas_temp.html).
-- **D1 as a contact.** With **D1 External Contact** on, D1 is no longer a temperature bus. Wire a dry contact between D1 and Gnd. The board already pulls D1 up with 2.2 kΩ to +5 V. Do not add another pull-up. D2 stays a temperature input. GPIO5 (D2) is a strapping pin and must not be used as a contact. Behaviour: [External contact on D1](#67-external-contact-on-d1).
+- **D1 as a contact.** With **D1 External Contact** on, D1 is no longer a temperature bus. Wire a dry contact between D1 and Gnd. The board already pulls D1 up with 2.2 kΩ to +5 V. D2 has the same pull-up. Do not add another pull-up. D2 stays a temperature input. GPIO5 (D2) is a strapping pin and must not be used as a contact. Behaviour: [External contact on D1](#67-external-contact-on-d1).
 
 ### 4.4 Cable routing and shields
 
@@ -334,14 +332,14 @@ Two 1-Wire buses accept DS18B20-compatible sensors. Bus 1 is D1, GPIO4. Bus 2 is
 
 ## 5. Connect it to the boiler
 
-Connect **OT+** and **OT−** to the boiler OpenTherm terminals. The two wires have no polarity. A diode bridge on the gateway accepts either way round. Two optocouplers isolate the OpenTherm side from the module ground. The OpenTherm side has no connection to module GND.
+Connect **O+** and **O−** to the boiler OpenTherm terminals. The two wires have no polarity. A diode bridge on the gateway accepts either way round. Two optocouplers isolate the OpenTherm side from the module ground. The OpenTherm side has no connection to module GND.
 
 Keep the OpenTherm cable away from mains and from the relay conductors.
 
 | OpenTherm bus |
 |:---:|
-| ![OT wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_opentherm.svg)<br>*Connect OT+ and OT− to the boiler OpenTherm terminals.* |
-| Connect OT+ and OT− to the boiler |
+| ![OT wiring](https://www.home-master.eu/files/OpenthermGateway/Images/wiring_opentherm.svg)<br>*Connect O+ and O− to the boiler OpenTherm terminals.* |
+| Connect O+ and O− to the boiler |
 
 This gateway is an **OpenTherm master**. It works with a boiler that supports OpenTherm in slave mode. That is the standard setting on an OpenTherm boiler.
 
@@ -369,7 +367,7 @@ The configuration that ships on the device is published beside the firmware: [op
 ### 6.3 Clock, schedule, weather compensation and the contact on D1
 
 
-From firmware **1.3.0** the gateway writes the central-heating flow setpoint itself. The loop starts 20 seconds after boot and then runs every 30 seconds. Domestic hot water is not part of the schedule. A closed external contact is the only thing that turns DHW off.
+From firmware **1.3.0** the gateway writes the central-heating flow temperature setpoint itself. The loop starts 20 seconds after boot and then runs every 30 seconds. Domestic hot water is not part of the schedule. A closed external contact is the only thing that turns DHW off.
 
 <a id="clock"></a>
 ### 6.4 Clock
@@ -389,11 +387,11 @@ If neither clock is valid yet, the gateway stays inside the comfort window. An u
 
 ![UTC Offset and Summer Time in Home Assistant](https://www.home-master.eu/files/OpenthermGateway/Images/ha-time-zone.png)
 
-*UTC Offset 2.0 h and Summer Time set to Europe. Home Assistant does not replace these.*
+*Example: UTC Offset 2.0 h and Summer Time set to Europe. Home Assistant does not replace these.*
 
 ### 6.5 Schedule
 
-Monday to Friday use the weekday window. Saturday and Sunday use the weekend window. A window that starts later than it ends runs through midnight. **Comfort Window** is on inside the window.
+Monday to Friday use the Monday-to-Friday window. Saturday and Sunday use the Saturday-and-Sunday window. A window that starts later than it ends runs through midnight. **Comfort Window** is on inside the window.
 
 | Setting | Default |
 |---|---|
@@ -402,29 +400,29 @@ Monday to Friday use the weekday window. Saturday and Sunday use the weekend win
 | Weekend Comfort Start | 09:00 |
 | Weekend Comfort End | 23:00 |
 
-Inside the window, with **Weather Compensation** on and an outside temperature available, the flow follows the curve. With compensation off, or with no outside reading, the flow is **Fixed Flow Setpoint** (default 55 °C).
+Inside the window, with **Weather Compensation** on and an outside temperature available, the flow temperature follows the curve. With compensation off, or with no outside reading, the flow temperature is **Fixed Flow Setpoint** (default 55 °C).
 
-Outside the window the flow is **Eco Flow Setpoint** (default 35 °C) and central heating stays enabled. The schedule changes the setpoint. It does not switch the boiler off.
+Outside the window the flow temperature is **Eco Flow Setpoint** (default 35 °C) and central heating stays enabled. The schedule changes the setpoint. It does not switch the boiler off.
 
 ![Outside the comfort window: CH on, setpoint 35 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-gateway-overview.png)
 
-*Outside the comfort window the flow setpoint is the eco value, 35 °C, and central heating stays on.*
+*Example: outside the comfort window the flow temperature setpoint is the eco value, 35 °C, and central heating stays on.*
 
-![Comfort window on, fixed flow setpoint 55 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-comfort-window.png)
+![Comfort window on, fixed flow temperature setpoint 55 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-comfort-window.png)
 
-*Inside the comfort window, with no outside temperature, the flow setpoint is the fixed value, 55 °C.*
+*Example: inside the comfort window, with no outside temperature, the flow temperature setpoint is the fixed value, 55 °C.*
 
 **Heating Automatic** off: the gateway stops writing **Boiler CH Setpoint** and stops turning **Boiler CH Enable** on. Set both by hand. A closed external contact still forces them off.
 
 ![Heating Automatic off, setpoint held at 40 °C, CH off](https://www.home-master.eu/files/OpenthermGateway/Images/ha-manual-setpoint.png)
 
-*Heating Automatic off: the setpoint stays at 40 °C and central heating stays off.*
+*Example: Heating Automatic off: the setpoint stays at 40 °C and central heating stays off.*
 
 ### 6.6 Weather compensation
 
 **Weather Compensation** is on by default. The curve is a straight line between two points, then clamped to 20–80 °C and to **Boiler Max CH Setpoint** when that value is known (default 80 °C).
 
-| Point | Outside | Flow |
+| Point | Outside | Flow temperature |
 |---|---|---|
 | Cold | −15 °C | 65 °C |
 | Warm | +15 °C | 35 °C |
@@ -441,20 +439,20 @@ The other options are **Boiler**, **1-Wire Bus 1**, **1-Wire Bus 2** and **Home 
 
 **Outside Temperature In Use** is the value the curve is using. **Flow Setpoint By Curve** is the curve result, before the schedule substitutes the eco setpoint.
 
-![Outside temperature 0 °C from Home Assistant, curve flow 50 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-outside-ha.png)
+![Outside temperature 0 °C from Home Assistant, curve flow temperature 50 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-outside-ha.png)
 
-*Outside temperature 0 °C written from Home Assistant. The curve sets the flow to 50 °C.*
+*Example: outside temperature 0 °C written from Home Assistant. The curve sets the flow temperature to 50 °C.*
 
-![Outside temperature from 1-Wire bus 2, curve flow 35 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-outside-1wire.png)
+![Outside temperature from 1-Wire bus 2, curve flow temperature 35 °C](https://www.home-master.eu/files/OpenthermGateway/Images/ha-outside-1wire.png)
 
-*Outside temperature from 1-Wire bus 2. At the warm end of the curve the flow is 35 °C.*
+*Example: outside temperature from 1-Wire bus 2. At the warm end of the curve the flow temperature is 35 °C.*
 
 <a id="external-contact-on-d1"></a>
 ### 6.7 External contact on D1
 
 **D1 External Contact** is off by default, so D1 is 1-Wire bus 1. Turning it on stores the mode and reboots the device. D1 is then a dry contact to ground.
 
-Wire the contact between D1 and Gnd (see [1-Wire bus notes](#43-1-wire-sensors)). Closed is ground. The board already has a 2.2 kΩ pull-up to +5 V. D2 is unchanged.
+Wire the contact between D1 and Gnd (see [1-Wire bus notes](#43-1-wire-sensors)). Closed is ground. The board already has a 2.2 kΩ pull-up to +5 V on D1. D2 has the same pull-up. D2 is unchanged as a temperature input.
 
 **External Contact** reports the filtered state. It is unknown while D1 is a 1-Wire input. The filter is 5 seconds in each direction; a bounce restarts the timer.
 
@@ -497,7 +495,7 @@ The device supports two firmware update methods:
 
 #### ESPHome updates (user-controlled)
 
-After taking control in ESPHome Dashboard, firmware can be updated manually:
+After taking control in ESPHome Device Builder, firmware can be updated manually:
 
 - Build new firmware from ESPHome
 - Upload via OTA or USB
@@ -521,7 +519,7 @@ If a newer firmware version is available, it can be installed directly from Home
 
 The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To disable vendor-managed OTA, remove the `update:`, `http_request:`, and `ota: platform: http_request` blocks from your YAML. Updates will then only be possible via ESPHome OTA or USB.
 
-> ℹ️ **OTA security:** OTA updates are downloaded over HTTPS from GitHub Pages. Trust depends on the security of the HomeMaster GitHub account; firmware files are not separately signed. If you need a stricter trust model, take control in ESPHome Dashboard and manage updates yourself.
+> ℹ️ **OTA security:** OTA updates are downloaded over HTTPS from GitHub Pages. Trust depends on the security of the HomeMaster GitHub account; firmware files are not separately signed. If you need a stricter trust model, take control in ESPHome Device Builder and manage updates yourself.
 
 > ⚠️ **OTA safety:** Do not interrupt a firmware update once started.
 > If an OTA update is interrupted mid-flash, the device may fail to boot.
@@ -537,11 +535,11 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 
 | Symptom | Checks | Action |
 |---|---|---|
-| Device not in HA or ESPHome Dashboard | PWR LED solid ON? U.2 slow-blinking? Same subnet as HA? Within 15 min of power-on? | Wait for Wi-Fi. Slow-blink U.2 usually means no API client yet — finish [commissioning](#35-wi-fi-provisioning-and-adoption). If Wi-Fi itself failed, power-cycle to reopen the 15-minute provisioning window and re-run Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com). If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
+| Device not in HA or ESPHome Device Builder | PWR LED solid ON? U.2 slow-blinking? Same subnet as HA? Within 15 min of power-on? | Wait for Wi-Fi. Slow-blink U.2 usually means no API client yet — finish [commissioning](#35-wi-fi-provisioning-and-adoption). If Wi-Fi itself failed, power-cycle to reopen the 15-minute provisioning window and re-run Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com). If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
 | U.2 slow-blinks after flashing 1.1.0 or later, device otherwise works | Has the device been adopted in Home Assistant or ESPHome Device Builder? | Slow blink means no API client is connected. Complete **Take control** and add the device to Home Assistant. The LED goes out once Home Assistant connects. |
-| No OpenTherm communication — all OT entities unavailable | OT+ / OT− connected? Boiler OpenTherm enabled in boiler settings? Short circuit on OT terminals? | - Check OT+ / OT− are firmly connected at both ends (no loose ferrules in the screw terminals).<br>- Verify OpenTherm is enabled in the boiler installer menu (often disabled by default).<br>- Confirm the boiler is OT-compliant. Some Vaillant models use eBus (e.g. VR66) and are not OpenTherm; most Worcester models do not support OT. Check the boiler manual.<br>- Look at ESPHome logs:<br>&nbsp;&nbsp;- `[opentherm] Timeout` → no response from boiler. Recheck wiring and that boiler-side OT is enabled.<br>&nbsp;&nbsp;- `[opentherm] Invalid response` → electrical noise. Re-route OT cable away from mains and use shielded twisted pair. |
+| No OpenTherm communication — all OT entities unavailable | O+ / O− connected? Boiler OpenTherm enabled in boiler settings? Short circuit on OT terminals? | - Check O+ / O− are firmly connected at both ends (no loose ferrules in the screw terminals).<br>- Verify OpenTherm is enabled in the boiler installer menu (often disabled by default).<br>- Confirm the boiler is OT-compliant. Some Vaillant models use eBus (e.g. VR66) and are not OpenTherm; most Worcester models do not support OT. Check the boiler manual.<br>- Look at ESPHome logs:<br>&nbsp;&nbsp;- `[opentherm] Timeout` → no response from boiler. Recheck wiring and that boiler-side OT is enabled.<br>&nbsp;&nbsp;- `[opentherm] Invalid response` → electrical noise. Re-route OT cable away from mains and use shielded twisted pair. |
 | 1-Wire sensor shows unknown or no value | Sensor wired correctly (+5V, DATA, Gnd)? Stubs ≤ 0.5 m? Daisy-chain topology? **D1 External Contact** on? | Contact mode stops reading bus 1. Bus 2 is unaffected. If multiple sensors on one bus, assign explicit addresses in YAML. |
-| Schedule is an hour or two off | **UTC Offset** and **Summer Time** | Home Assistant does not set the zone. Set both to the house. Factory default is UTC+1 with the Europe rule. |
+| Schedule is an hour or two off | **UTC Offset** and **Summer Time** | Home Assistant does not set the zone. Set both for the place where the gateway is installed. Factory default is UTC+1 with the Europe rule. |
 | Comfort window stays on all day | Is either clock valid? | With no Home Assistant and no NTP the gateway stays in the comfort window. It does not turn the heating off for lack of a clock. |
 | Boiler CH Setpoint will not stay where it was set | **Heating Automatic** | While that switch is on, the gateway rewrites the setpoint every 30 seconds. Turn it off to control the setpoint and CH Enable by hand. |
 | CH and DHW turn off and will not stay on | **D1 External Contact**, **External Contact** | A closed contact forces both off, including at boot and with no Wi-Fi. Open the contact, or turn **D1 External Contact** off (the device reboots). |
@@ -549,8 +547,8 @@ The device polls the firmware manifest every 6 hours (`update_interval: 6h`). To
 | Relay switches but load does not work | External power connected to load circuit? Relay is dry-contact — it does not supply power. | Add external power supply to the load circuit. Use an external contactor for a load above 3 A. |
 | Firmware update fails | Device has internet access? | Check manifest URL reachable: `https://isystemsautomation.github.io/homemaster-dev/OpenthermGateway/Firmware/manifest.json`. If `http_request`/`update` blocks removed from YAML, use ESPHome OTA instead. |
 | Wi-Fi credentials changed, device unreachable | — | Power-cycle the device to reopen the 15-minute provisioning window, then set new credentials with Improv (BLE or USB) at [improv-wifi.com](https://improv-wifi.com) in Chrome or Edge. If USB on improv-wifi.com fails, use web.esphome.io → Connect → Configure Wi-Fi. |
-| Device completely unreachable | Boot loop? OTA interrupted? | Reflash via USB. CP2102N bridge — Linux auto (add user to dialout), Windows auto via Windows Update, macOS needs the CP210x VCP driver with its extension enabled (see [7.3](#73-recovery--usb-flashing)). Use `https://web.esphome.io` (Chrome/Edge) or ESPHome Dashboard → Install → Plug into computer. USB can be connected with or without external power — no backfeed risk. |
-| OT communication verification without HA | — | ESPHome Dashboard → Logs → look for `[opentherm]` lines: `Received response` = OK · `Timeout` = check wiring · `Invalid response` = check for electrical noise on OT line. Add `web_server: port: 80` to YAML for browser interface at `http://<device_ip>`. |
+| Device completely unreachable | Boot loop? OTA interrupted? | Reflash via USB. CP2102N bridge — Linux auto (add user to dialout), Windows auto via Windows Update, macOS needs the CP210x VCP driver with its extension enabled (see [7.3](#73-recovery--usb-flashing)). Use `https://web.esphome.io` (Chrome/Edge) or ESPHome Device Builder → Install → Plug into computer. USB can be connected with or without external power — no backfeed risk. |
+| OT communication verification without HA | — | ESPHome Device Builder → Logs → look for `[opentherm]` lines: `Received response` = OK · `Timeout` = check wiring · `Invalid response` = check for electrical noise on OT line. Add `web_server: port: 80` to YAML for browser interface at `http://<device_ip>`. |
 
 
 <a id="device-behaviour-reference"></a>
@@ -598,7 +596,7 @@ From firmware **1.1.0** the native API is encrypted. Until an API client connect
 <a id="usb-serial-driver--port-access"></a>
 ### 7.3 Recovery — USB flashing
 
-Reflash over USB-C with ESPHome or the ESP flash tool. USB can be connected with or without the external supply. USB alone powers the logic.
+Reflash over USB-C with ESPHome or the ESP flash tool. USB can be connected with or without the external supply. USB on its own is enough to power the logic.
 
 
 The USB Type-C port uses a **Silicon Labs CP2102N** USB-to-UART bridge for serial console, Improv Wi-Fi provisioning over USB Serial, and ESPHome USB flashing.
@@ -669,19 +667,19 @@ The front panel has 1 button and 4 LEDs. The legends are **PWR**, **O.1**, **U.1
 | Relay | Switch | Enabled | Dry-contact relay output (GPIO32) |
 | Heating Automatic | Switch | Enabled, on | When on, the gateway writes the CH setpoint and turns CH on. When off, both are left as set |
 | Weather Compensation | Switch | Enabled, on | Curve from the outside temperature. Off uses Fixed Flow Setpoint inside the comfort window |
-| Comfort Window | Binary Sensor | Enabled | On inside the weekday or weekend window |
+| Comfort Window | Binary Sensor | Enabled | On inside the Monday-to-Friday or Saturday-and-Sunday window |
 | D1 External Contact | Switch | Enabled, off (config) | Off: D1 is 1-Wire. On: D1 is a dry contact. Changing it reboots the device |
 | External Contact | Binary Sensor | Enabled | Closed contact, after a 5 s filter. Unknown while D1 is 1-Wire. Closed disables CH and DHW |
 | Weekday Comfort Start | Datetime | Enabled, 17:00 (config) | Monday–Friday window start |
 | Weekday Comfort End | Datetime | Enabled, 23:00 (config) | Monday–Friday window end |
 | Weekend Comfort Start | Datetime | Enabled, 09:00 (config) | Saturday and Sunday window start |
 | Weekend Comfort End | Datetime | Enabled, 23:00 (config) | Saturday and Sunday window end |
-| Fixed Flow Setpoint | Number | Enabled, 55 °C (config) | Flow when compensation is off or no outside temperature is available |
-| Eco Flow Setpoint | Number | Enabled, 35 °C (config) | Flow outside the comfort window |
+| Fixed Flow Setpoint | Number | Enabled, 55 °C (config) | Flow temperature when compensation is off or no outside temperature is available |
+| Eco Flow Setpoint | Number | Enabled, 35 °C (config) | Flow temperature outside the comfort window |
 | Curve Cold Outside | Number | Enabled, −15 °C (config) | Cold end of the curve |
-| Curve Cold Flow | Number | Enabled, 65 °C (config) | Flow at the cold end |
+| Curve Cold Flow | Number | Enabled, 65 °C (config) | Flow temperature at the cold end |
 | Curve Warm Outside | Number | Enabled, +15 °C (config) | Warm end of the curve |
-| Curve Warm Flow | Number | Enabled, 35 °C (config) | Flow at the warm end |
+| Curve Warm Flow | Number | Enabled, 35 °C (config) | Flow temperature at the warm end |
 | Outside Temperature Source | Select | Enabled (config) | Boiler, then 1-Wire, then Home Assistant |
 | Outside Temperature Input | Number | Enabled (config) | Outside temperature written from Home Assistant. Expires after 30 minutes |
 | Outside Temperature In Use | Sensor | Enabled | Reading the curve is using |
@@ -690,7 +688,7 @@ The front panel has 1 button and 4 LEDs. The legends are **PWR**, **O.1**, **U.1
 | Summer Time | Select | Enabled, Europe (config) | Daylight-saving rule. Home Assistant does not replace this |
 | Boiler CH Enable | Switch | Enabled | Enable central heating |
 | Boiler DHW Enable | Switch | Enabled | Enable domestic hot water |
-| Boiler CH Setpoint | Number | Enabled | CH flow setpoint 20–80 °C. Rewritten every 30 s while Heating Automatic is on |
+| Boiler CH Setpoint | Number | Enabled | CH flow temperature setpoint 20–80 °C. Rewritten every 30 s while Heating Automatic is on |
 | Boiler DHW Setpoint | Number | Enabled | DHW setpoint 35–65 °C |
 | Boiler Water Temperature | Sensor | Enabled | Boiler flow temperature |
 | Boiler Relative Modulation Level | Sensor | Enabled | Burner modulation % |
@@ -1727,13 +1725,6 @@ Home Assistant is licensed under the
 redistribute any Home Assistant code. The module talks to Home Assistant over
 the ESPHome native API, which is an interface, not a copy.
 
-#### Trademarks
-
-HomeMaster® is a registered European Union trademark of ISYSTEMS AUTOMATION
-S.R.L., EUTM No. 019082911. ESPHome and Home Assistant are the marks of their
-respective projects; naming them here describes compatibility and claims no
-endorsement.
-
 Firmware release history: [Firmware/CHANGELOG.md](Firmware/CHANGELOG.md)
 
 
@@ -1751,6 +1742,8 @@ and a signed UK PSTI statement of compliance for Great Britain.
   (Job #1648, 20 April 2026)
 - **Low Voltage Directive 2014/35/EU** — EN 62368-1:2020 + A11:2020; in-house dielectric and isolation
   test by ISYSTEMS AUTOMATION S.R.L. internal compliance laboratory
+- **Radio Equipment Directive 2014/53/EU** — EN 300 328 V2.2.2, EN 301 489-1 V2.2.3,
+  EN 301 489-17 V3.2.4, EN 18031-1:2024
 - **RoHS Directive 2011/65/EU** — EN IEC 63000 technical documentation
 
 #### Compliance documents
